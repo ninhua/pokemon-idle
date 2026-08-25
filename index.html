@@ -16,7 +16,7 @@
         gtag('config', 'G-JR8QR87EH2');
     </script>
     <link rel="stylesheet" href="css/style.css?v=3.10">
-    <link rel="stylesheet" href="css/multiplayer.css?v=3.10">
+    <link rel="stylesheet" href="css/multiplayer.css?v=3.17">
     <style>
         @keyframes bossFloat {
             0%,100% { transform: translateY(0); }
@@ -704,7 +704,7 @@
     <script src="js/game-config.js?v=3.10"></script>
     <script src="js/game-core.js?v=3.10"></script>
     <script src="js/ui.js?v=3.10"></script>
-    <script src="js/multiplayer.js?v=3.10"></script>
+    <script src="js/multiplayer.js?v=3.17"></script>
     <!-- ============ 联机面板 ============ -->
 <div id="mp-status-bar" style="position:fixed;top:0;left:0;right:0;height:3px;z-index:99999;background:#f44336;transition:background 0.5s;"></div>
 <button id="mp-toggle-btn" title="联机大厅" onclick="toggleMPPanel()">👥<span id="mp-online-badge" style="position:absolute;top:-6px;right:-6px;background:#4caf50;color:#fff;border-radius:10px;padding:1px 5px;font-size:10px;display:none;min-width:16px;text-align:center;">0</span></button>
@@ -969,6 +969,7 @@ setInterval(() => {
         kills: state.stats?.totalBattles || 0,
         region: REGION_MAP[state.currentRegion] || '关都',
         maxLevel: maxLevel,
+        gameData: { ...state },
       });
     }
   } catch(e) {}

@@ -9,6 +9,16 @@ class MultiplayerClient {
     this.connected = false;
     this.playerId = null;
     this.playerName = localStorage.getItem('mp_name') || '训练师';
+    // 持久化玩家 ID：首次访问生成 UUID，旧格式(pN)自动升级
+    let savedId = localStorage.getItem('mp_playerId');
+    if (!savedId || /^p\d+$/.test(savedId)) {
+      savedId = crypto.randomUUID ? crypto.randomUUID() : 
+        'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+          const r = Math.random() * 16 | 0;
+          return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+        });
+      localStorage.setItem('mp_playerId', savedId);
+    }
     this.serverUrl = `ws://${location.hostname}:${location.port || '8081'}`;
     this.onlinePlayers = [];
     this.chatMessages = [];
@@ -333,12 +343,13 @@ class MultiplayerClient {
   updateState(state) {
     this.send('state_update', {
       name: this.playerName,
-      pokemon: state.pokemon || 0,
-      level: state.level || 1,
-      gold: state.gold || 0,
-      kills: state.kills || 0,
-      region: state.region || '丰缘',
-      maxLevel: state.maxLevel || 1,
+      pokemon: state.pokemon ?? 0,
+      level: state.level ?? 1,
+      gold: state.gold ?? 0,
+      kills: state.kills ?? 0,
+      region: state.region ?? '丰缘',
+      maxLevel: state.maxLevel ?? 1,
+      gameData: state.gameData ?? null,
     });
   }
 
