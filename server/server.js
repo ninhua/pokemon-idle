@@ -44,6 +44,50 @@ function saveFriendships() {
   } catch (e) { console.error('[好友] 保存失败:', e.message); }
 }
 
+// ============ 组队持久化 ============
+const TEAMS_FILE = path.join(__dirname, 'data/teams.json');
+function loadTeams() {
+  try {
+    if (fs.existsSync(TEAMS_FILE)) {
+      const data = JSON.parse(fs.readFileSync(TEAMS_FILE, 'utf-8'));
+      for (const [id, team] of Object.entries(data)) {
+        teams.set(id, team);
+        const numId = parseInt(id.replace('team', ''));
+        if (numId > teamIdCounter) teamIdCounter = numId;
+      }
+      console.log(`[组队] 已加载 ${teams.size} 个队伍`);
+    }
+  } catch (e) { console.error('[组队] 加载失败:', e.message); }
+}
+function saveTeams() {
+  try {
+    const dir = path.dirname(TEAMS_FILE);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    const obj = {};
+    teams.forEach((team, id) => { obj[id] = { ...team, members: [...team.members] }; });
+    fs.writeFileSync(TEAMS_FILE, JSON.stringify(obj), 'utf-8');
+  } catch (e) { console.error('[组队] 保存失败:', e.message); }
+}
+
+// ============ 好友请求持久化 ============
+const FRIEND_REQUESTS_FILE = path.join(__dirname, 'data/friend_requests.json');
+function loadFriendRequests() {
+  try {
+    if (fs.existsSync(FRIEND_REQUESTS_FILE)) {
+      const data = JSON.parse(fs.readFileSync(FRIEND_REQUESTS_FILE, 'utf-8'));
+      friendRequests.push(...data);
+      console.log(`[好友请求] 已加载 ${data.length} 条`);
+    }
+  } catch (e) { console.error('[好友请求] 加载失败:', e.message); }
+}
+function saveFriendRequests() {
+  try {
+    const dir = path.dirname(FRIEND_REQUESTS_FILE);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(FRIEND_REQUESTS_FILE, JSON.stringify(friendRequests), 'utf-8');
+  } catch (e) { console.error('[好友请求] 保存失败:', e.message); }
+}
+
 // 聊天历史
 const chatHistory = [];
 const MAX_CHAT = 100;
@@ -847,6 +891,13 @@ function findPlayerById(playerId) {
   return null;
 }
 
+function findPlayerByName(name) {
+  for (const [, data] of players) {
+    if (data.name === name) return data;
+  }
+  return null;
+}
+
 // 发送给指定玩家
 function sendToPlayer(playerId, type, data) {
   const ws = findWsByPlayerId(playerId);
@@ -905,6 +956,7 @@ function joinTeam(playerId, teamId) {
   }
   
   team.members.push(playerId);
+  saveTeams();
   broadcastAll('team_update', { type: 'joined', team, playerId, playerName: playerData.name });
   addChatMessage('系统', `${playerData.name} 加入了「${team.name}」`, 'system');
   
@@ -923,6 +975,7 @@ function restoreTeamMembership(newPlayerId, playerName) {
       console.log(`[恢复] ${playerName} 重连，队伍 ${team.name} 中旧ID ${oldId} → ${newPlayerId}`);
       team.members[oldIdx] = newPlayerId;
       if (team.leaderId === oldId) team.leaderId = newPlayerId;
+      saveTeams();
       // 合并 Boss 伤害
       if (currentBoss && currentBoss.attackers) {
         if (currentBoss.attackers[oldId]) {
@@ -943,12 +996,14 @@ function leaveTeam(playerId) {
       team.members.splice(idx, 1);
       if (team.members.length === 0) {
         teams.delete(teamId);
+        saveTeams();
         broadcastAll('team_update', { type: 'disbanded', teamId });
         addChatMessage('系统', `「${team.name}」已解散`, 'system');
       } else {
         if (team.leaderId === playerId) {
           team.leaderId = team.members[0];
         }
+        saveTeams();
         broadcastAll('team_update', { type: 'left', team, playerId });
         addChatMessage('系统', `${playerData.name} 离开了「${team.name}」`, 'system');
       }
@@ -980,22 +1035,25 @@ function cleanPlayerFromTeams(playerId) {
 // ============ 好友 ============
 function sendFriendRequest(fromId, toId) {
   const fromData = findPlayerById(fromId);
-  const toData = findPlayerById(toId);
-  if (!fromData || !toData) return { error: '玩家不在线' };
+  if (!fromData) return { error: '你不在线' };
+  // 目标玩家可以在线或离线（通过名字查找）
+  const toName = findPlayerById(toId)?.name || playerNames.get(toId) || null;
+  if (!toName) return { error: '玩家不存在' };
   if (fromId === toId) return { error: '不能加自己' };
-  if (fromData.name === toData.name) return { error: '不能加自己' };
+  if (fromData.name === toName) return { error: '不能加自己' };
   
   // 检查是否已是好友（按名字查）
-  if (friendships.has(fromData.name) && friendships.get(fromData.name).has(toData.name)) {
+  if (friendships.has(fromData.name) && friendships.get(fromData.name).has(toName)) {
     return { error: '已经是好友了' };
   }
   
   // 检查是否有待处理的请求（按名字）
-  const existing = friendRequests.find(r => r.fromName === fromData.name && r.toName === toData.name && r.status === 'pending');
+  const existing = friendRequests.find(r => r.fromName === fromData.name && r.toName === toName && r.status === 'pending');
   if (existing) return { error: '已发送过好友请求' };
   
-  const request = { fromName: fromData.name, toName: toData.name, status: 'pending', time: Date.now() };
+  const request = { fromName: fromData.name, toName: toName, fromId, toId, status: 'pending', time: Date.now() };
   friendRequests.push(request);
+  saveFriendRequests();
   
   sendToPlayer(toId, 'friend_request', { from: fromId, fromName: fromData.name });
   return { success: true };
@@ -1003,23 +1061,24 @@ function sendFriendRequest(fromId, toId) {
 
 function respondFriendRequest(toId, fromId, accept) {
   const toData = findPlayerById(toId);
-  const fromData = findPlayerById(fromId);
-  if (!toData || !fromData) return { error: '玩家不在线' };
+  if (!toData) return { error: '你不在线' };
   
-  const req = friendRequests.find(r => r.fromName === fromData.name && r.toName === toData.name && r.status === 'pending');
-  if (!req) return { error: '请求不存在' };
+  // 通过请求中的名字查找，不要求发送方在线
+  const req = friendRequests.find(r => r.fromId === fromId && r.toId === toId && r.status === 'pending');
+  if (!req) return { error: '请求不存在或已处理' };
   
   req.status = accept ? 'accepted' : 'rejected';
+  saveFriendRequests();
   
   if (accept) {
-    if (!friendships.has(fromData.name)) friendships.set(fromData.name, new Set());
-    if (!friendships.has(toData.name)) friendships.set(toData.name, new Set());
-    friendships.get(fromData.name).add(toData.name);
-    friendships.get(toData.name).add(fromData.name);
+    if (!friendships.has(req.fromName)) friendships.set(req.fromName, new Set());
+    if (!friendships.has(req.toName)) friendships.set(req.toName, new Set());
+    friendships.get(req.fromName).add(req.toName);
+    friendships.get(req.toName).add(req.fromName);
     saveFriendships();
     
     sendToPlayer(fromId, 'friend_accepted', { playerId: toId, playerName: toData.name });
-    sendToPlayer(toId, 'friend_accepted', { playerId: fromId, playerName: fromData.name });
+    sendToPlayer(toId, 'friend_accepted', { playerId: fromId, playerName: req.fromName });
   }
   
   return { success: true };
@@ -1059,6 +1118,8 @@ server.listen(PORT, '0.0.0.0', () => {
   console.log(`🔌 联机服务器已启动: ws://0.0.0.0:${PORT}`);
   console.log(`📊 状态: http://0.0.0.0:${PORT}/health`);
   loadFriendships();
+loadTeams();
+loadFriendRequests();
   // 生成第一个世界 Boss
   spawnBoss();
 });

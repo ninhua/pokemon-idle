@@ -704,7 +704,7 @@
     <script src="js/game-config.js?v=3.10"></script>
     <script src="js/game-core.js?v=3.10"></script>
     <script src="js/ui.js?v=3.10"></script>
-    <script src="js/multiplayer.js?v=3.17"></script>
+    <script src="js/multiplayer.js?v=3.18"></script>
     <!-- ============ 联机面板 ============ -->
 <div id="mp-status-bar" style="position:fixed;top:0;left:0;right:0;height:3px;z-index:99999;background:#f44336;transition:background 0.5s;"></div>
 <button id="mp-toggle-btn" title="联机大厅" onclick="toggleMPPanel()">👥<span id="mp-online-badge" style="position:absolute;top:-6px;right:-6px;background:#4caf50;color:#fff;border-radius:10px;padding:1px 5px;font-size:10px;display:none;min-width:16px;text-align:center;">0</span></button>
@@ -1435,22 +1435,36 @@ function onMPFriendRequest(data) {
   const container = document.getElementById('mp-friend-requests');
   const area = document.getElementById('mp-friend-requests-area');
   if (area) area.style.display = 'block';
-  container.innerHTML = `
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:6px;background:#252540;border-radius:6px;margin:4px 0;">
-      <span style="color:#fff;font-size:12px;">${escHtml(data.fromName)} 想加你为好友</span>
-      <div style="display:flex;gap:4px;">
-        <button onclick="mpRespondFriend('${data.from}',true)" style="padding:4px 10px;background:#4caf50;border:none;border-radius:4px;color:#fff;font-size:11px;cursor:pointer;">✓</button>
-        <button onclick="mpRespondFriend('${data.from}',false)" style="padding:4px 10px;background:#f44336;border:none;border-radius:4px;color:#fff;font-size:11px;cursor:pointer;">✕</button>
-      </div>
+  // 去重：检查是否已有相同请求
+  if (container.querySelector(`[data-from="${data.from}"]`)) return;
+  const div = document.createElement('div');
+  div.setAttribute('data-from', data.from);
+  div.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:6px;background:#252540;border-radius:6px;margin:4px 0;';
+  div.innerHTML = `
+    <span style="color:#fff;font-size:12px;">${escHtml(data.fromName)} 想加你为好友</span>
+    <div style="display:flex;gap:4px;">
+      <button onclick="mpRespondFriend('${data.from}',true);this.closest('[data-from]').remove();" style="padding:4px 10px;background:#4caf50;border:none;border-radius:4px;color:#fff;font-size:11px;cursor:pointer;">✓</button>
+      <button onclick="mpRespondFriend('${data.from}',false);this.closest('[data-from]').remove();" style="padding:4px 10px;background:#f44336;border:none;border-radius:4px;color:#fff;font-size:11px;cursor:pointer;">✕</button>
     </div>
   `;
+  // 替换"无待处理请求"占位文字
+  if (container.firstChild?.nodeType === 3 || container.querySelector('div')?.textContent === '无待处理请求') {
+    container.innerHTML = '';
+  }
+  container.appendChild(div);
   showMPToast(`💕 ${data.fromName} 想加你为好友`);
 }
 
 function mpRespondFriend(fromId, accept) {
   if (!window.multiplayer) return;
   window.multiplayer.respondFriend(fromId, accept);
-  document.getElementById('mp-friend-requests').innerHTML = '无待处理请求';
+  // 只移除当前请求，保留其他请求
+  const container = document.getElementById('mp-friend-requests');
+  const btn = event?.target?.closest('div[style]');
+  if (btn) btn.parentElement?.remove();
+  if (!container.querySelector('div[style]')) {
+    container.innerHTML = '无待处理请求';
+  }
   showMPToast(accept ? '✅ 已接受好友请求' : '❌ 已拒绝');
 }
 
