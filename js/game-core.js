@@ -614,6 +614,24 @@ class GameCore {
                 inBattle: false,        // 是否正在挑战中
             },
             lastSave: Date.now(),
+            // 道具系统
+            items: {
+                potion: 3,       // 回复 20 HP
+                superPotion: 0,  // 回复 50 HP
+                hyperPotion: 0,  // 回复 200 HP
+                maxPotion: 0,    // 回复全部 HP
+            },
+            // 每日任务
+            dailyQuests: {
+                date: '',        // YYYY-MM-DD
+                quests: [
+                    { id: 'battle_30', desc: '击败30只宝可梦', progress: 0, target: 30, reward: 500, done: false, claimed: false },
+                    { id: 'catch_3', desc: '捕获3只宝可梦', progress: 0, target: 3, reward: 300, done: false, claimed: false },
+                    { id: 'boss_dmg', desc: '对Boss造成5000伤害', progress: 0, target: 5000, reward: 1500, done: false, claimed: false },
+                    { id: 'spend_500', desc: '花费500金币', progress: 0, target: 500, reward: 300, done: false, claimed: false },
+                    { id: 'battle_100', desc: '击败100只宝可梦', progress: 0, target: 100, reward: 2000, done: false, claimed: false },
+                ],
+            },
         };
 
         // 捕获初始皮卡丘（进化链基础ID是25）
@@ -1251,6 +1269,26 @@ class GameCore {
         // 更新实际速率跟踪器
         this._updateRateTracker(expGained, goldGained);
 
+        // 道具掉落（5%概率掉落药水）
+        if (Math.random() < 0.15) {
+            const roll = Math.random();
+            let itemType = 'potion';
+            if (roll < 0.5) itemType = 'potion';
+            else if (roll < 0.8) itemType = 'superPotion';
+            else if (roll < 0.95) itemType = 'hyperPotion';
+            else itemType = 'maxPotion';
+            this.addItem(itemType, 1);
+        }
+
+        // 每日任务进度
+        this.updateQuestProgress('battle_30', 1);
+        if (this.gameState.pokedex[wildPokemon.id] === 'caught' || this.gameState.caughtPokemon[wildPokemon.id]) {
+            this.updateQuestProgress('catch_3', 1);
+        }
+        if (wildPokemon.isShiny) {
+            this.updateQuestProgress('battle_100', 1);
+        }
+
         // 胜利回血
         const gemBonuses = this.getGemBonuses();
         const healPercent = 0.1 * (1 + (gemBonuses.victory_heal || 0) / 100);
@@ -1457,7 +1495,7 @@ class GameCore {
         const wildTypes = POKEMON_DATA[wildPokemon.id]?.types || [];
         const enemyStats = this.calculateStats(wildPokemon);
         const enemyHp = enemyStats.hp;
-        const oneShotStrategy = this.gameState.settings?.oneShotStrategy || 'fastest';
+        const oneShotStrategy = this.gameState.settings?.oneShotStrategy || 'no_change';
 
         const candidates = [];
 
@@ -1872,6 +1910,19 @@ class GameCore {
                     false // not player
                 );
                 this.currentBattle.playerCurrentHp -= result.damage;
+
+                // 自动使用药水：HP低于30%时自动使用最好的药水
+                const hpPct = this.currentBattle.playerCurrentHp / this.currentBattle.playerMaxHp;
+                if (hpPct < 0.3 && this.currentBattle.playerCurrentHp > 0) {
+                    const items = this.gameState.items || {};
+                    const autoOrder = ['hyperPotion', 'superPotion', 'potion'];
+                    for (const t of autoOrder) {
+                        if (items[t] > 0) {
+                            this.usePotion(t);
+                            break;
+                        }
+                    }
+                }
 
                 if (this.onBattleEvent) {
                     this.onBattleEvent('enemyAttack', {
@@ -2515,10 +2566,21 @@ class GameCore {
         return true;
     }
 
+    // 检查某个道路的所有宝可梦是否全部捕获（图鉴完成即切换）
+    isRouteCompletePokedex(routeId) {
+        const route = this.getRoute(routeId);
+        if (!route || !route.pokemon || route.pokemon.length === 0) return false;
+        for (const p of route.pokemon) {
+            if (this.gameState.pokedex[p.id] !== 'caught') return false;
+        }
+        return true;
+    }
+
     // 根据设置检查道路是否完成（自动切换地图用）
     _isRouteCompleteByCondition(routeId) {
-        const condition = this.gameState.settings?.routeSwitchCondition || '6v_shiny';
+        const condition = this.gameState.settings?.routeSwitchCondition || 'pokedex';
         if (condition === '6v_only') return this.isRouteComplete6V(routeId);
+        if (condition === 'pokedex') return this.isRouteCompletePokedex(routeId);
         return this.isRouteComplete6VShiny(routeId);
     }
 
@@ -2941,6 +3003,13 @@ class GameCore {
         this.gameState.stats.totalGold += amount;
     }
 
+    spendGold(amount) {
+        if (this.gameState.gold < amount) return false;
+        this.gameState.gold -= amount;
+        this.updateQuestProgress('spend_500', amount);
+        return true;
+    }
+
     // ===================== 宝石系统 =====================
     getGemQualityById(qualityId) {
         return GEM_QUALITIES.find(q => q.id === qualityId) || null;
@@ -3038,7 +3107,7 @@ class GameCore {
         const price = 1000;
         if (this.gameState.gold < price) return { success: false, message: `金币不足（需要 ${price}）` };
 
-        this.gameState.gold -= price;
+        this.spendGold(price);
         const gem = this.generateGem();
         // 新购宝石标记：用于背包内"NEW"提醒，查看后由UI清除
         gem.isNew = true;
@@ -3062,7 +3131,7 @@ class GameCore {
         }
 
         for (let i = 0; i < count; i++) {
-            this.gameState.gold -= price;
+            this.spendGold(price);
             const gem = this.generateGem();
             gem.isNew = true;
             this.gameState.gems.push(gem);
@@ -3336,7 +3405,7 @@ class GameCore {
 
         if (buyCount > 0) {
             for (let i = 0; i < buyCount; i++) {
-                this.gameState.gold -= price;
+                this.spendGold(price);
                 const gem = this.generateGem();
                 gem.isNew = true;
                 this.gameState.gems.push(gem);
@@ -3435,7 +3504,7 @@ class GameCore {
         const wildTypes = POKEMON_DATA[wildPokemon.id]?.types || [];
         const enemyStats = this.calculateStats(wildPokemon);
         const enemyHp = enemyStats.hp;
-        const oneShotStrategy = this.gameState.settings?.oneShotStrategy || 'fastest';
+        const oneShotStrategy = this.gameState.settings?.oneShotStrategy || 'no_change';
 
         // 收集每只队友的预估数据
         const candidates = [];
@@ -3775,7 +3844,7 @@ class GameCore {
             return { success: false, message: `金币不足，重置需要 ${TALENT_RESET_COST.toLocaleString()} 金币` };
         }
 
-        this.gameState.gold -= TALENT_RESET_COST;
+        this.spendGold(TALENT_RESET_COST);
         // 保留 gemAttrChoice，重置天赋等级
         const gemChoice = this.gameState.talents?.gemAttrChoice;
         this.gameState.talents = {};
@@ -3832,7 +3901,7 @@ class GameCore {
         if (this.gameState.gold < BERRY_SEED_PRICE) {
             return { success: false, message: `金币不足，购买种子需要 ${BERRY_SEED_PRICE.toLocaleString()} 金币` };
         }
-        this.gameState.gold -= BERRY_SEED_PRICE;
+        this.spendGold(BERRY_SEED_PRICE);
         this.gameState.berryPlots.push({ berryId, plantedAt: Date.now() });
         this.save();
         return { success: true };
@@ -4228,5 +4297,74 @@ class GameCore {
     // 获取挑战塔通关加成百分比
     getTowerBonus() {
         return this.gameState.tower?.highestFloor || 0;
+    }
+
+    // ===================== 道具系统 =====================
+    usePotion(type) {
+        if (!this.currentBattle || !this.gameState) return false;
+        const healPct = { potion: 0.20, superPotion: 0.40, hyperPotion: 0.70, maxPotion: 1.0 };
+        const pct = healPct[type];
+        if (pct === undefined) return false;
+        if (!this.gameState.items || !this.gameState.items[type] || this.gameState.items[type] <= 0) return false;
+        if (this.currentBattle.playerCurrentHp >= this.currentBattle.playerMaxHp) return false;
+
+        this.gameState.items[type]--;
+        const actualHeal = Math.floor(this.currentBattle.playerMaxHp * pct);
+        this.currentBattle.playerCurrentHp = Math.min(this.currentBattle.playerMaxHp, this.currentBattle.playerCurrentHp + actualHeal);
+        this.save();
+        return actualHeal;
+    }
+
+    addItem(type, count = 1) {
+        if (!this.gameState.items) this.gameState.items = { potion: 0, superPotion: 0, hyperPotion: 0, maxPotion: 0 };
+        if (this.gameState.items[type] !== undefined) {
+            this.gameState.items[type] += count;
+        }
+    }
+
+    getItemCount(type) {
+        return this.gameState.items?.[type] || 0;
+    }
+
+    // ===================== 每日任务系统 =====================
+    checkDailyReset() {
+        if (!this.gameState.dailyQuests) {
+            this.gameState.dailyQuests = { date: '', quests: [] };
+        }
+        const today = new Date().toISOString().slice(0, 10);
+        if (this.gameState.dailyQuests.date !== today) {
+            this.gameState.dailyQuests.date = today;
+            this.gameState.dailyQuests.quests = [
+                { id: 'battle_30', desc: '击败30只宝可梦', progress: 0, target: 30, reward: 500, done: false, claimed: false },
+                { id: 'catch_3', desc: '捕获3只宝可梦', progress: 0, target: 3, reward: 300, done: false, claimed: false },
+                { id: 'boss_dmg', desc: '对Boss造成5000伤害', progress: 0, target: 5000, reward: 1500, done: false, claimed: false },
+                { id: 'spend_500', desc: '花费500金币', progress: 0, target: 500, reward: 300, done: false, claimed: false },
+                { id: 'battle_100', desc: '击败100只宝可梦', progress: 0, target: 100, reward: 2000, done: false, claimed: false },
+            ];
+        }
+    }
+
+    updateQuestProgress(questId, amount = 1) {
+        this.checkDailyReset();
+        const q = this.gameState.dailyQuests.quests.find(q => q.id === questId);
+        if (q && !q.claimed) {
+            q.progress = Math.min(q.target, q.progress + amount);
+            q.done = q.progress >= q.target;
+        }
+    }
+
+    claimQuestReward(questId) {
+        this.checkDailyReset();
+        const q = this.gameState.dailyQuests.quests.find(q => q.id === questId);
+        if (!q || !q.done || q.claimed) return false;
+        q.claimed = true;
+        this.addGold(q.reward);
+        this.save();
+        return q.reward;
+    }
+
+    getDailyQuests() {
+        this.checkDailyReset();
+        return this.gameState.dailyQuests;
     }
 }

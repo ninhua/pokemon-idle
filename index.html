@@ -2,7 +2,10 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.5">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>宝可梦挂机放置游戏</title>
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JR8QR87EH2"></script>
@@ -12,13 +15,21 @@
         gtag('js', new Date());
         gtag('config', 'G-JR8QR87EH2');
     </script>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=3.10">
+    <link rel="stylesheet" href="css/multiplayer.css?v=3.10">
+    <style>
+        @keyframes bossFloat {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .boss-enemy { animation: bossFloat 2s ease-in-out infinite; }
+    </style>
 </head>
 <body>
     <div id="app">
         <!-- 顶部状态栏 -->
         <header id="header">
-            <h1>宝可梦收集放置 <span class="version-tag">v2.70</span></h1>
+            <h1>宝可梦收集放置 <span class="version-tag">v3.16 联机版</span></h1>
             <span class="author-tag">by: jinwind</span>
         </header>
 
@@ -70,7 +81,39 @@
                                 <div id="player-matchup" class="matchup-indicator"></div>
                             </div>
                         </div>
+                        <div id="potion-buttons" style="display:flex;gap:4px;margin-top:4px;flex-wrap:wrap;">
+                            <button onclick="usePotion('potion')" class="potion-btn" title="回复20%HP" style="background:#4caf50;color:#fff;border:none;border-radius:4px;padding:2px 6px;font-size:10px;cursor:pointer;">🧪 伤药 <span id="potion-count">3</span></button>
+                            <button onclick="usePotion('superPotion')" class="potion-btn" title="回复40%HP" style="background:#2196f3;color:#fff;border:none;border-radius:4px;padding:2px 6px;font-size:10px;cursor:pointer;">🧪 好伤药 <span id="superPotion-count">0</span></button>
+                            <button onclick="usePotion('hyperPotion')" class="potion-btn" title="回复70%HP" style="background:#9c27b0;color:#fff;border:none;border-radius:4px;padding:2px 6px;font-size:10px;cursor:pointer;">🧪 厉害伤药 <span id="hyperPotion-count">0</span></button>
+                            <button onclick="usePotion('maxPotion')" class="potion-btn" title="回复全部HP" style="background:#ff9800;color:#fff;border:none;border-radius:4px;padding:2px 6px;font-size:10px;cursor:pointer;">🧪 全满药 <span id="maxPotion-count">0</span></button>
+                        </div>
                         <div id="type-matchup" class="type-matchup-info"></div>
+                    </div>
+                    <div id="boss-battle-area" style="display:none;margin:6px 0;background:linear-gradient(135deg,rgba(255,152,0,0.15),rgba(244,67,54,0.1));border:1px solid rgba(255,152,0,0.4);border-radius:10px;padding:8px 10px;position:relative;overflow:hidden;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                            <div style="display:flex;align-items:center;gap:6px;">
+                                <img id="boss-battle-icon" style="width:48px;height:48px;image-rendering:pixelated;" src="">
+                                <div>
+                                    <span id="boss-battle-name" style="font-weight:bold;color:#ff9800;font-size:13px;">超梦</span>
+                                    <span id="boss-battle-level" style="font-size:10px;color:#aaa;margin-left:4px;">Lv.1</span>
+                                </div>
+                            </div>
+                            <div style="text-align:right;">
+                                <span id="boss-battle-hp" style="font-size:11px;color:#ff9800;">5000/5000</span>
+                                <span id="boss-battle-pct" style="font-size:9px;color:#aaa;margin-left:4px;">100%</span>
+                            </div>
+                        </div>
+                        <div style="background:#333;border-radius:6px;height:12px;overflow:hidden;margin-bottom:4px;">
+                            <div id="boss-battle-fill" style="background:linear-gradient(90deg,#ff9800,#f44336);height:100%;width:100%;transition:width 0.3s;"></div>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;">
+                            <div style="display:flex;align-items:center;gap:8px;">
+                                <span id="boss-battle-my-dmg" style="color:#ff9800;font-weight:bold;">⚔️ 0</span>
+                                <span id="boss-battle-reward" style="color:#ffd700;">💰 0</span>
+                            </div>
+                            <button id="boss-battle-btn" onclick="toggleBossBattle()" style="background:#ff9800;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:10px;cursor:pointer;font-weight:bold;">⚔️ 挑战BOSS</button>
+                        </div>
+                        <div id="boss-battle-rank" style="color:#aaa;font-size:9px;margin-top:3px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
                     </div>
                     <div id="battle-log">
                         <div id="battle-messages"></div>
@@ -284,6 +327,15 @@
             </div>
 
             <!-- Tab 6: 设置界面 -->
+            <!-- Tab 10: 每日任务 -->
+            <div id="tab-quests" class="tab-content">
+                <div id="quests-container">
+                    <h2>📋 每日任务</h2>
+                    <p style="color:#aaa;font-size:11px;margin-bottom:12px;">每天重置，完成任务领取金币奖励</p>
+                    <div id="quests-list"></div>
+                </div>
+            </div>
+
             <div id="tab-settings" class="tab-content">
                 <div id="settings-container">
                     <h2>⚙️ 设置</h2>
@@ -299,7 +351,7 @@
                             <p class="setting-radio-label">⚡ 一击必杀时优先选择：</p>
                             <label class="setting-radio"><input type="radio" name="oneshot-strategy" value="fastest"> 🏃 速度最快（清怪更快）</label>
                             <label class="setting-radio"><input type="radio" name="oneshot-strategy" value="lowest_level"> 📈 等级最低（练级优先）</label>
-                            <label class="setting-radio"><input type="radio" name="oneshot-strategy" value="no_change"> 🔒 不改变（保持当前出战）</label>
+                            <label class="setting-radio"><input type="radio" name="oneshot-strategy" value="no_change" checked> 🔒 不改变（保持当前出战）</label>
                         </div>
                         <label class="setting-toggle" id="setting-auto-route-wrapper">
                             <input type="checkbox" id="setting-auto-route">
@@ -311,12 +363,13 @@
                             <p class="setting-radio-label">📋 切换条件：</p>
                             <label class="setting-radio"><input type="radio" name="route-switch-condition" value="6v_shiny"> ✨ 全部6V且闪光后切换</label>
                             <label class="setting-radio"><input type="radio" name="route-switch-condition" value="6v_only"> 🎯 全部6V后切换</label>
+                            <label class="setting-radio"><input type="radio" name="route-switch-condition" value="pokedex"> 📋 图鉴全捕获后切换</label>
                         </div>
                         <button id="btn-upgrade-all-skills" class="setting-btn" style="display:none; margin-top: 12px;">⚡ 一键升级技能</button>
                     </div>
                     <div class="settings-section gameplay-entry">
                         <h3>📘 游戏玩法说明</h3>
-                        <p class="gameplay-entry-desc">点击查看名词解释、战斗属性来源与经验分配规则</p>
+                        <p class="gameplay-entry-desc">详细说明：6V个体值、闪光、战力计算、树果、宝石、徽章、技能、天赋、挑战塔、离线挂机、联机功能等全部系统</p>
                         <button id="btn-gameplay-help" class="setting-btn">查看玩法说明</button>
                     </div>
                     <div class="settings-section">
@@ -371,6 +424,180 @@
                     <div class="settings-section">
                         <h3>📝 版本更新记录</h3>
                         <div id="changelog" class="changelog">
+                            <div class="changelog-item">
+                                <div class="changelog-version">v3.16 <span class="changelog-date">2026-08-25</span></div>
+                                <ul class="changelog-list">
+                                    <li>⚖️ Boss 伤害重做：按最大HP百分比计算，高等级不再刮痧</li>
+                                    <li>🧪 药水改为百分比回复（20%/40%/70%/100%），掉落率 5%→15%</li>
+                                    <li>💊 自动吃药：HP<30% 自动使用药水，纯挂机无需手动</li>
+                                    <li>📋 每日任务优化：闪光任务→击败100只，奖励更合理</li>
+                                    <li>🔒 修复自动换出站：默认不改变出战宝可梦</li>
+                                    <li>🐛 修复离线Boss：统一playerId，重连正确停止离线攻击</li>
+                                    <li>📘 玩法说明补全：3→14章节（6V/闪光/树果/宝石/徽章/技能/天赋/挑战岛/联机等）</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v3.15 <span class="changelog-date">2026-08-25</span></div>
+                                <ul class="changelog-list">
+                                    <li>🔥 Boss 狂暴模式：HP&lt;30% 时伤害×1.5，名字变红</li>
+                                    <li>🧪 道具系统：战斗中可使用药水回血，战斗掉落药水</li>
+                                    <li>📋 每日任务：击败/捕获/Boss伤害/花费金币/闪光，领金币奖励</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v3.14 <span class="changelog-date">2026-08-25</span></div>
+                                <ul class="changelog-list">
+                                    <li>⚔️ Boss 反击机制：Boss 每 3 秒攻击玩家宝可梦，伤害基于等级 + 防御力计算</li>
+                                    <li>💀 玩家被击败后自动退出 Boss 战并回血</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v3.13 <span class="changelog-date">2026-08-25</span></div>
+                                <ul class="changelog-list">
+                                    <li>🐛 修复离线攻击伤害显示：从完整排名列表计算 myDamage，不再只显示最后攻击者</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v3.12 <span class="changelog-date">2026-08-25</span></div>
+                                <ul class="changelog-list">
+                                    <li>🔄 重连后自动恢复 Boss 战，不再需要手动重新点击挑战</li>
+                                    <li>💾 Boss 挑战状态持久化到 localStorage，刷新/断线不丢失</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v3.11 <span class="changelog-date">2026-08-25</span></div>
+                                <ul class="changelog-list">
+                                    <li>🗺️ 所有进化型宝可梦补入对应路线，不再因"地图上没有"卡图鉴</li>
+                                    <li>🐛 修复默认切换条件为「图鉴全捕获」，避免旧存档跑 6V+闪光检查卡 99%</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v3.10 <span class="changelog-date">2026-08-25</span></div>
+                                <ul class="changelog-list">
+                                    <li>👊 Boss 机制改版：点击加入才可攻击，离线自动续战</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v3.09 <span class="changelog-date">2026-08-25</span></div>
+                                <ul class="changelog-list">
+                                    <li>📋 自动切换地图新增「图鉴全捕获后切换」条件，抓完当前地图所有宝可梦就自动前进</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v3.08 <span class="changelog-date">2026-08-25</span></div>
+                                <ul class="changelog-list">
+                                    <li>💕 好友关系持久化到文件，服务器重启不再丢失好友</li>
+                                    <li>🔇 移除组队加成每 3 秒刷屏 Toast</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v3.07 <span class="changelog-date">2026-08-25</span></div>
+                                <ul class="changelog-list">
+                                    <li>🐛 修复 Boss 击败显示"undefined被击败"（服务端发错消息格式）</li>
+                                    <li>💰 Boss 击败奖励现在真正加到金币</li>
+                                    <li>💤 离线奖励改用正确 API（gameCore.addGold），不再静默丢失</li>
+                                    <li>📡 attackBossDirect 增加广播，在线玩家能看到离线攻击进度</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v3.06 <span class="changelog-date">2026-08-25</span></div>
+                                <ul class="changelog-list">
+                                    <li>🐛 修复离线攻击不触发（playerId 匹配错误）</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v3.05 <span class="changelog-date">2026-08-25</span></div>
+                                <ul class="changelog-list">
+                                    <li>👥 重连后自动恢复队伍，无需手动重新加入</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v3.04 <span class="changelog-date">2026-08-25</span></div>
+                                <ul class="changelog-list">
+                                    <li>🐛 修复离线攻击伤害计算错误（累计伤害÷10 几乎为 0）</li>
+                                    <li>🐛 修复 bossDefeated 中 bossName 被循环变量覆盖</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v3.03 <span class="changelog-date">2026-08-25</span></div>
+                                <ul class="changelog-list">
+                                    <li>💤 离线自动攻击 Boss：掉线后服务端继续每 3 秒攻击，重连时结算奖励</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v3.02 <span class="changelog-date">2026-08-25</span></div>
+                                <ul class="changelog-list">
+                                    <li>🐉 Boss 血量/奖励翻 10 倍（超梦 500 万，阿尔宙斯 3000 万）</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v2.94 <span class="changelog-date">2026-08-24</span></div>
+                                <ul class="changelog-list">
+                                    <li>💬 移除联机面板内 Boss 区域（臃肿占位），聊天输入框不再被遮挡</li>
+                                    <li>📐 玩家列表高度优化，聊天区获得更多空间</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v2.93 <span class="changelog-date">2026-08-24</span></div>
+                                <ul class="changelog-list">
+                                    <li>👥 组队功能重做：Boss 伤害加成（每多1队友+25%）+ 击败时全队共享金币奖励</li>
+                                    <li>🆔 UID 持久化：刷新/重连后保持同一 ID，不再每次变化</li>
+                                    <li>⚡ 攻击 Boss 时显示组队加成提示</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v2.92 <span class="changelog-date">2026-08-24</span></div>
+                                <ul class="changelog-list">
+                                    <li>🆔 联机大厅玩家列表显示唯一 ID（p1/p2...），避免同名混淆</li>
+                                    <li>🛡️ 服务端重连时强制踢掉旧同名连接，彻底解决"两个我"</li>
+                                    <li>🌑 联机面板打开时背景半透明遮罩，点击遮罩关闭</li>
+                                    <li>📏 玩家列表/聊天消息间距优化，不再拥挤</li>
+                                    <li>🔄 Boss 浮动条与内嵌区域互斥，避免重复显示</li>
+                                    <li>📋 金币用途说明移至玩法说明→联机功能</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v2.91 <span class="changelog-date">2026-08-24</span></div>
+                                <ul class="changelog-list">
+                                    <li>💰 联机大厅在线玩家数据修复：金币/击杀/地区/等级不再显示 0</li>
+                                    <li>📋 联机大厅新增金币用途说明（宝石商店、树果种植、天赋重置）</li>
+                                    <li>⚔ 击杀数改为显示战斗总次数</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v2.87 <span class="changelog-date">2026-08-24</span></div>
+                                <ul class="changelog-list">
+                                    <li>⚔️ Boss 伤害基于实际队伍战力（攻击力 × 等级 × 0.35），不再是等级×8</li>
+                                    <li>🐉 Boss 血量提升 10 倍，适配新伤害公式</li>
+                                    <li>🎯 Boss 直接替换战斗场景中的敌人，实时显示 Boss 血条、浮动动画</li>
+                                    <li>🐛 修复联机面板角色信息全显示 0 的问题（state_update 广播改为 broadcastAll）</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v2.80 <span class="changelog-date">2026-08-24</span></div>
+                                <ul class="changelog-list">
+                                    <li>🎨 Boss 浮动条改为右下角小卡片，不再遮挡底部 UI，可点击 ✕ 关闭</li>
+                                    <li>⚔️ Boss 浮动条增加实时「我的伤害」显示</li>
+                                    <li>👥 联机按钮增加在线人数角标（绿色气泡）</li>
+                                    <li>🕐 聊天消息增加时间戳（时:分）</li>
+                                    <li>📘 玩法说明全面重写：6V 教程、捕获机制、树果、宝石、徽章、天赋、技能、联机等 14 个章节</li>
+                                    <li>🐛 修复 Boss 攻击报错 (playerData is not defined)</li>
+                                    <li>🐛 修复聊天历史不显示、Boss 名显示 undefined</li>
+                                </ul>
+                            </div>
+                            <div class="changelog-item">
+                                <div class="changelog-version">v2.74 <span class="changelog-date">2026-08-24</span></div>
+                                <ul class="changelog-list">
+                                    <li>🌐 联机系统上线！右上角橙色按钮打开联机面板</li>
+                                    <li>💬 公共聊天：大厅与所有在线玩家实时聊天</li>
+                                    <li>👥 组队系统：创建/加入/离开队伍，最多4人，队伍专属聊天</li>
+                                    <li>💚 好友系统：添加好友、好友请求管理</li>
+                                    <li>💬 私聊：点击玩家发起私聊，右下角弹出窗口</li>
+                                    <li>🐉 世界 Boss：自动攻击，合作击败获取金币奖励</li>
+                                    <li>✏️ 改名：联机面板底部可修改昵称，刷新保留</li>
+                                    <li>📘 设置-玩法说明新增联机功能详细介绍</li>
+                                </ul>
+                            </div>
                             <div class="changelog-item">
                                 <div class="changelog-version">v2.70 <span class="changelog-date">2026-04-10</span></div>
                                 <ul class="changelog-list">
@@ -466,16 +693,942 @@
             <button class="tab-btn tower-tab-btn" data-tab="tab-tower"><span class="tab-icon">🏝️</span><span class="tab-label">挑战</span></button>
             <button class="tab-btn" data-tab="tab-pokedex"><span class="tab-icon">📖</span><span class="tab-label">图鉴</span></button>
             <button class="tab-btn" data-tab="tab-settings"><span class="tab-icon">⚙️</span><span class="tab-label">设置</span></button>
+            <button class="tab-btn quest-tab-btn" data-tab="tab-quests"><span class="tab-icon">📋</span><span class="tab-label">任务</span></button>
         </nav>
     </div>
 
 
-    <script src="js/lzstring.min.js"></script>
-    <script src="js/pokemon-data.js"></script>
-    <script src="js/route-data.js"></script>
-    <script src="js/game-config.js"></script>
-    <script src="js/game-core.js"></script>
-    <script src="js/ui.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/lzstring.min.js?v=3.10"></script>
+    <script src="js/pokemon-data.js?v=3.10"></script>
+    <script src="js/route-data.js?v=3.10"></script>
+    <script src="js/game-config.js?v=3.10"></script>
+    <script src="js/game-core.js?v=3.10"></script>
+    <script src="js/ui.js?v=3.10"></script>
+    <script src="js/multiplayer.js?v=3.10"></script>
+    <!-- ============ 联机面板 ============ -->
+<div id="mp-status-bar" style="position:fixed;top:0;left:0;right:0;height:3px;z-index:99999;background:#f44336;transition:background 0.5s;"></div>
+<button id="mp-toggle-btn" title="联机大厅" onclick="toggleMPPanel()">👥<span id="mp-online-badge" style="position:absolute;top:-6px;right:-6px;background:#4caf50;color:#fff;border-radius:10px;padding:1px 5px;font-size:10px;display:none;min-width:16px;text-align:center;">0</span></button>
+<div id="mp-overlay" onclick="toggleMPPanel()"></div>
+<div id="mp-panel">
+  <div class="panel-header">
+    <h3 id="mp-panel-title">联机大厅</h3>
+    <span class="online-count" id="mp-online-count">0 人在线</span>
+    <button class="close-btn" onclick="toggleMPPanel()">✕</button>
+  </div>
+  <!-- 标签页 -->
+  <div class="mp-tabs">
+    <button class="mp-tab active" data-tab="lobby" onclick="switchMPTab('lobby')">🏠 大厅</button>
+    <button class="mp-tab" data-tab="team" onclick="switchMPTab('team')">👥 队伍</button>
+    <button class="mp-tab" data-tab="friend" onclick="switchMPTab('friend')">💚 好友</button>
+  </div>
+  <!-- 大厅 -->
+  <div class="mp-tab-content active" id="mp-tab-lobby">
+    <div class="player-list">
+      <h4>在线玩家 <span style="font-size:10px;color:#888;">(点击玩家互动)</span></h4>
+      <div id="mp-players"></div>
+    </div>
+    <div class="chat-area">
+      <div class="chat-messages" id="mp-chat-messages"></div>
+      <div class="chat-input-area">
+        <input type="text" id="mp-chat-input" placeholder="公共聊天..." maxlength="200" onkeydown="if(event.key==='Enter')sendMPChat()">
+        <button onclick="sendMPChat()">发送</button>
+      </div>
+    </div>
+  </div>
+  <!-- 队伍 -->
+  <div class="mp-tab-content" id="mp-tab-team">
+    <div class="player-list" id="mp-team-info">
+      <h4>我的队伍</h4>
+      <div id="mp-team-members" style="padding:8px;color:#888;text-align:center;">你还没有队伍</div>
+      <div style="display:flex;gap:6px;padding:8px;">
+        <input type="text" id="mp-team-name-input" placeholder="队伍名称" maxlength="12" style="flex:1;padding:6px 8px;border-radius:4px;border:1px solid #4a4a6e;background:#252540;color:#fff;font-size:12px;outline:none;">
+        <button onclick="createMPTeam()" style="padding:6px 12px;border-radius:4px;border:none;background:#4caf50;color:#fff;font-size:11px;cursor:pointer;">创建</button>
+      </div>
+    </div>
+    <div class="player-list" id="mp-team-list-area">
+      <h4>可加入的队伍</h4>
+      <div id="mp-team-list" style="padding:8px;color:#888;text-align:center;">加载中...</div>
+    </div>
+    <div class="chat-area" id="mp-team-chat-area">
+      <div class="chat-messages" id="mp-team-chat-messages"></div>
+      <div class="chat-input-area">
+        <input type="text" id="mp-team-chat-input" placeholder="队伍聊天..." maxlength="200" onkeydown="if(event.key==='Enter')sendMPTeamChat()">
+        <button onclick="sendMPTeamChat()">发送</button>
+      </div>
+    </div>
+  </div>
+  <!-- 好友 -->
+  <div class="mp-tab-content" id="mp-tab-friend">
+    <div class="player-list">
+      <h4>好友列表</h4>
+      <div id="mp-friend-list" style="padding:8px;color:#888;text-align:center;">暂无好友</div>
+    </div>
+    <div class="player-list" id="mp-friend-requests-area">
+      <h4>好友请求</h4>
+      <div id="mp-friend-requests" style="padding:8px;color:#888;text-align:center;">无待处理请求</div>
+    </div>
+  </div>
+  <!-- 底部：改名 + 私聊窗口 -->
+  <div class="name-area" style="padding:6px 12px;display:flex;gap:6px;align-items:center;border-top:1px solid #3a3a5e;">
+    <span style="font-size:11px;color:#888;">昵称:</span>
+    <input type="text" id="mp-name-input" placeholder="输入名字" maxlength="16" style="flex:1;padding:6px 8px;border-radius:4px;border:1px solid #4a4a6e;background:#252540;color:#fff;font-size:12px;outline:none;">
+    <button onclick="changeMPName()" style="padding:6px 12px;border-radius:4px;border:none;background:#4caf50;color:#fff;font-size:11px;cursor:pointer;">改名</button>
+  </div>
+</div>
+<!-- 私聊弹窗 -->
+<div id="mp-private-chat" style="display:none;position:fixed;bottom:80px;right:10px;width:280px;max-height:300px;z-index:99999;background:#1a1a2e;border:1px solid #4a4a6e;border-radius:8px;overflow:hidden;">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#2a2a3e;border-bottom:1px solid #4a4a6e;">
+    <span id="mp-private-chat-title" style="font-size:12px;color:#fff;">私聊</span>
+    <button onclick="closeMPPrivateChat()" style="background:none;border:none;color:#888;font-size:14px;cursor:pointer;">✕</button>
+  </div>
+  <div id="mp-private-chat-messages" style="height:200px;overflow-y:auto;padding:8px;font-size:12px;"></div>
+  <div style="display:flex;padding:6px;border-top:1px solid #3a3a5e;">
+    <input type="text" id="mp-private-chat-input" placeholder="私聊..." maxlength="200" onkeydown="if(event.key==='Enter')sendMPPrivateChat()" style="flex:1;padding:6px;border-radius:4px;border:1px solid #4a4a6e;background:#252540;color:#fff;font-size:11px;outline:none;">
+    <button onclick="sendMPPrivateChat()" style="padding:6px 10px;margin-left:4px;border-radius:4px;border:none;background:#4caf50;color:#fff;font-size:11px;cursor:pointer;">发送</button>
+  </div>
+</div>
+
+<script>
+// ============ 联机面板控制 ============
+let mpPanelOpen = false;
+function toggleMPPanel() {
+  mpPanelOpen = !mpPanelOpen;
+  document.getElementById('mp-panel').classList.toggle('open', mpPanelOpen);
+  const overlay = document.getElementById('mp-overlay');
+  if (overlay) overlay.classList.toggle('show', mpPanelOpen);
+  const btn = document.getElementById('mp-toggle-btn');
+  if (btn) btn.style.right = mpPanelOpen ? '312px' : '8px';
+  if (mpPanelOpen) refreshMPPlayerList();
+}
+
+// 自动连接
+let mpJustConnected = false;
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    if (window.multiplayer) {
+      window.multiplayer.connect();
+      window.multiplayer.onPlayerListUpdate = refreshMPPlayerList;
+      window.multiplayer.onChatMessage = (msg) => {
+        onMPChat(msg);
+        if (!mpPanelOpen && !mpJustConnected) {
+          showMPToast(`${msg.name}: ${msg.text}`);
+        }
+      };
+      window.multiplayer.onConnect = () => {
+        mpJustConnected = true;
+        setTimeout(() => { mpJustConnected = false; }, 3000);
+        document.getElementById('mp-toggle-btn').classList.add('connected');
+        const bar = document.getElementById('mp-status-bar');
+        if (bar) bar.style.background = '#4caf50';
+        const savedName = localStorage.getItem('mp_name');
+        if (savedName) {
+          document.getElementById('mp-name-input').value = savedName;
+          // reconnect 已发送名字，不需要再 setName
+        }
+        // 刷新在线列表
+        refreshMPPlayerList();
+        // 重连后自动恢复 Boss 战
+        if (localStorage.getItem('boss_auto_join') === '1') {
+          setTimeout(() => {
+            window.multiplayer.getBossInfo();
+          }, 1000);
+        }
+      };
+      window.multiplayer.onDisconnect = () => {
+        document.getElementById('mp-toggle-btn').classList.remove('connected');
+        const bar = document.getElementById('mp-status-bar');
+        if (bar) bar.style.background = '#f44336';
+      };
+      window.multiplayer.onCatchEvent = (data) => {
+        showMPToast(`${data.player} 捕获了${data.shiny?'✨':''}${data.pokemon}!`);
+      };
+      window.multiplayer.onBossUpdate = updateMPBoss;
+      window.multiplayer.onBossDefeated = (data) => {
+        // 计算玩家获得的奖励
+        const myReward = (data.allRewards || []).find(r => r.playerId === window.multiplayer.playerId);
+        if (myReward && window.gameCore) {
+          window.gameCore.addGold(myReward.reward);
+          window.gameCore.save();
+          showMPToast(`🏆 ${data.name} 被击败! 你获得 ${myReward.reward.toLocaleString()} 金币!`);
+        } else {
+          showMPToast(`🏆 ${data.name} 被击败! 总奖励 ${data.reward.toLocaleString()} 金币`);
+        }
+        updateMPBoss({ name: '等待刷新...', hp: 0, maxHp: 1, sprite: '⏳', level: 0, reward: 0 });
+      };
+      // 组队
+      window.multiplayer.onTeamUpdate = onMPTeamUpdate;
+      window.multiplayer.onTeamChat = onMPTeamChat;
+      window.multiplayer.onTeamInvite = onMPTeamInvite;
+      // 私聊
+      window.multiplayer.onPrivateChat = onMPPrivateChat;
+      // 好友
+      window.multiplayer.onFriendRequest = onMPFriendRequest;
+      window.multiplayer.onFriendAccepted = onMPFriendAccepted;
+      window.multiplayer.onError = (err) => showMPToast('⚠️ ' + err);
+      // 加载队伍和好友
+      window.multiplayer.getTeamList();
+      window.multiplayer.getFriendList();
+    }
+  }, 2000);
+});
+
+function refreshMPPlayerList(players) {
+  const mp = window.multiplayer;
+  if (!mp) return;
+  const list = players || mp.onlinePlayers;
+  const container = document.getElementById('mp-players');
+  const countEl = document.getElementById('mp-online-count');
+  const badge = document.getElementById('mp-online-badge');
+  
+  countEl.textContent = `${list.length} 人在线`;
+  
+  if (badge) {
+    badge.textContent = list.length;
+    badge.style.display = list.length > 0 ? '' : 'none';
+  }
+  
+  container.innerHTML = list.map(p => `
+    <div class="player-item${p.id === mp.playerId ? ' me' : ''}" onclick="${p.id !== mp.playerId && p.name !== mp.playerName ? `showMPPlayerMenu('${p.id}','${escJs(p.name)}')` : ''}" style="${p.id !== mp.playerId ? 'cursor:pointer;' : ''}">
+      <div class="avatar">${p.id === mp.playerId ? '👤' : '🎮'}</div>
+      <div class="info">
+        <div class="name">${escHtml(p.name)}<span style="font-size:9px;color:#888;margin-left:4px;">${p.id}</span>${p.id === mp.playerId ? ' (我)' : ''}</div>
+        <div class="stats">Lv.${p.level} | 💰${p.gold} | ⚔${p.kills}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function onMPChat(msg) {
+  const container = document.getElementById('mp-chat-messages');
+  const div = document.createElement('div');
+  div.className = `msg ${msg.type}`;
+  const time = new Date(msg.time || Date.now()).toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit'});
+  if (msg.type === 'system') {
+    div.innerHTML = `<span class="msg-time" style="color:#666;font-size:9px;margin-right:4px;">${time}</span>${escHtml(msg.text)}`;
+  } else {
+    div.innerHTML = `<span class="msg-time" style="color:#666;font-size:9px;margin-right:4px;">${time}</span><span class="msg-name">${escHtml(msg.name)}:</span><span class="msg-text">${escHtml(msg.text)}</span>`;
+  }
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function sendMPChat() {
+  const input = document.getElementById('mp-chat-input');
+  const text = input.value.trim();
+  if (!text || !window.multiplayer) return;
+  window.multiplayer.chat(text);
+  input.value = '';
+}
+
+function showMPToast(text) {
+  let toast = document.getElementById('mp-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'mp-toast';
+    toast.className = 'mp-toast';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = text;
+  toast.style.display = 'none';
+  // 强制回流后重新显示，触发 CSS 动画重播
+  void toast.offsetWidth;
+  toast.style.display = 'block';
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => { toast.style.display = 'none'; }, 3000);
+}
+
+function escHtml(s) {
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+function escJs(s) {
+  return (s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'\\"');
+}
+
+// 定时同步状态
+const REGION_MAP = { kanto:'关都', johto:'城都', hoenn:'丰缘', sinnoh:'神奥', unova:'合众', kalos:'卡洛斯', alola:'阿罗拉', galar:'伽勒尔', paldea:'帕底亚' };
+setInterval(() => {
+  if (!window.multiplayer || !window.multiplayer.connected) return;
+  try {
+    const state = window.gameCore?.gameState;
+    const core = window.gameCore;
+    if (state && core) {
+      // 计算队伍最高等级
+      let maxLevel = 1;
+      const team = state.team || [];
+      for (const id of team) {
+        const data = state.caughtPokemon[id];
+        if (data && data.level > maxLevel) maxLevel = data.level;
+      }
+      window.multiplayer.updateState({
+        pokemon: Object.keys(state.caughtPokemon || {}).length,
+        level: maxLevel,
+        gold: state.gold || 0,
+        kills: state.stats?.totalBattles || 0,
+        region: REGION_MAP[state.currentRegion] || '关都',
+        maxLevel: maxLevel,
+      });
+    }
+  } catch(e) {}
+}, 5000);
+
+// ============ Boss 合作 ============
+let bossAutoAttack = true;
+let bossAutoTimer = null;
+let bossMyLastDamage = 0;
+let bossAttackOnPlayerTimer = null; // Boss 攻击玩家的计时器
+
+function updateMPBoss(boss) {
+  updateBattleBoss(boss);
+}
+
+// 更新主战斗页面 Boss 区域
+let bossBattleActive = false;
+let bossLastData = null;
+
+function updateBattleBoss(boss) {
+  const area = document.getElementById('boss-battle-area');
+  bossLastData = boss;
+  if (!area) return;
+  if (!boss || boss.hp <= 0) {
+    area.style.display = 'none';
+    bossBattleActive = false;
+    if (bossHijackActive) toggleBossBattle();
+    restoreNormalEnemy();
+    return;
+  }
+  area.style.display = '';
+  bossBattleActive = true;
+  // 不自动攻击，等玩家点击挑战
+  const pct = Math.max(0, Math.round(boss.hp / boss.maxHp * 100));
+  const barColor = pct > 50 ? '#4caf50' : pct > 20 ? '#ff9800' : '#f44336';
+  
+  document.getElementById('boss-battle-icon').src = boss.sprite || '';
+  document.getElementById('boss-battle-name').textContent = boss.name || '???';
+  document.getElementById('boss-battle-level').textContent = `Lv.${boss.level || 1}`;
+  document.getElementById('boss-battle-hp').textContent = `${(boss.hp||0).toLocaleString()}/${(boss.maxHp||0).toLocaleString()}`;
+  document.getElementById('boss-battle-pct').textContent = `${pct}%`;
+  const fill = document.getElementById('boss-battle-fill');
+  fill.style.width = pct + '%';
+  fill.style.background = `linear-gradient(90deg,${barColor},${barColor === '#4caf50' ? '#2e7d32' : barColor === '#ff9800' ? '#e65100' : '#b71c1c'})`;
+  document.getElementById('boss-battle-reward').textContent = `💰 ${(boss.reward||0).toLocaleString()}`;
+  
+  // 服务器端累计伤害
+  if (boss.myDamage > 0) {
+    const myDmgEl = document.getElementById('boss-battle-my-dmg');
+    if (myDmgEl && !myDmgEl.dataset.serverUpdated) {
+      myDmgEl.textContent = '⚔️ ' + boss.myDamage.toLocaleString();
+      myDmgEl.dataset.serverUpdated = '1';
+      setTimeout(() => { if (myDmgEl) myDmgEl.dataset.serverUpdated = ''; }, 2000);
+    }
+  }
+  
+  // 伤害排名
+  const rankEl = document.getElementById('boss-battle-rank');
+  if (boss.attackers && boss.attackers.length > 0) {
+    const top3 = boss.attackers.slice(0, 3).map((a,i) => {
+      const r = ['🥇','🥈','🥉'][i];
+      return `${r}${escHtml(a.name)}:${a.damage.toLocaleString()}`;
+    }).join(' ');
+    rankEl.textContent = top3;
+  } else {
+    rankEl.textContent = '';
+  }
+  
+  // 如果正在劫持模式，刷新 Boss 显示
+  if (bossHijackActive) applyBossToEnemy(boss);
+}
+
+// 把 Boss 显示为战斗场景的敌人
+let bossHijackTimer = null;
+let bossHijackActive = false;
+
+function hijackEnemyForBoss(boss) {
+  // 不再自动劫持，改为按钮触发
+  if (bossHijackActive) {
+    applyBossToEnemy(boss);
+  }
+}
+
+function toggleBossBattle() {
+  if (bossHijackActive) {
+    // 退出 Boss 战
+    bossHijackActive = false;
+    window._bossAutoJoin = false;
+    localStorage.removeItem('boss_auto_join');
+    stopBossAutoAttack();
+    stopBossAttackOnPlayer();
+    if (window.multiplayer) window.multiplayer.leaveBoss();
+    if (bossHijackTimer) { cancelAnimationFrame(bossHijackTimer); bossHijackTimer = null; }
+    restoreNormalEnemy();
+    const btn = document.getElementById('boss-battle-btn');
+    if (btn) { btn.textContent = '⚔️ 挑战BOSS'; btn.style.background = '#ff9800'; }
+  } else {
+    // 进入 Boss 战
+    if (!bossLastData || bossLastData.hp <= 0) {
+      showMPToast('⚠️ 当前没有 Boss');
+      return;
+    }
+    bossHijackActive = true;
+    window._bossAutoJoin = true;
+    localStorage.setItem('boss_auto_join', '1');
+    if (window.multiplayer) window.multiplayer.joinBoss();
+    startBossAutoAttack();
+    startBossAttackOnPlayer();
+    applyBossToEnemy(bossLastData);
+    // 用 requestAnimationFrame 持续刷新，60fps 不会被普通战斗系统覆盖
+    function hijackLoop() {
+      if (!bossHijackActive || !bossLastData || bossLastData.hp <= 0) {
+        bossHijackActive = false;
+        window._bossAutoJoin = false;
+        localStorage.removeItem('boss_auto_join');
+        stopBossAutoAttack();
+        stopBossAttackOnPlayer();
+        restoreNormalEnemy();
+        const btn = document.getElementById('boss-battle-btn');
+        if (btn) { btn.textContent = '⚔️ 挑战BOSS'; btn.style.background = '#ff9800'; }
+        return;
+      }
+      applyBossToEnemy(bossLastData);
+      bossHijackTimer = requestAnimationFrame(hijackLoop);
+    }
+    bossHijackTimer = requestAnimationFrame(hijackLoop);
+    const btn = document.getElementById('boss-battle-btn');
+    if (btn) { btn.textContent = '↩ 退出BOSS战'; btn.style.background = '#f44336'; }
+  }
+}
+
+function applyBossToEnemy(boss) {
+  try {
+    const enemyName = document.getElementById('enemy-name');
+    const enemyLevel = document.getElementById('enemy-level');
+    const enemyHpBar = document.getElementById('enemy-hp-bar');
+    const enemyHpText = document.getElementById('enemy-hp-text');
+    const enemyTypes = document.getElementById('enemy-types');
+    const enemySprite = document.getElementById('enemy-sprite');
+    const enemyAtkBar = document.getElementById('enemy-atk-bar');
+    
+    if (enemyName) {
+      enemyName.textContent = '👑 ' + (boss.name || '???');
+      enemyName.style.color = '#ff9800';
+    }
+    if (enemyLevel) enemyLevel.textContent = 'Lv.??';
+    if (enemyHpBar) {
+      const pct = Math.max(0, Math.round((boss.hp||0) / (boss.maxHp||1) * 100));
+      enemyHpBar.style.width = pct + '%';
+      enemyHpBar.style.background = pct > 50 ? 'linear-gradient(90deg,#4caf50,#2e7d32)' : pct > 20 ? 'linear-gradient(90deg,#ff9800,#e65100)' : 'linear-gradient(90deg,#f44336,#b71c1c)';
+    }
+    if (enemyHpText) enemyHpText.textContent = `${(boss.hp||0).toLocaleString()}/${(boss.maxHp||0).toLocaleString()}`;
+    if (enemyTypes) enemyTypes.innerHTML = '<span class="type-badge" style="background:#ff9800;color:#000;">BOSS</span>';
+    if (enemySprite) {
+      enemySprite.innerHTML = `<img src="${boss.sprite || ''}" style="width:64px;height:64px;image-rendering:pixelated;animation:bossFloat 2s ease-in-out infinite;">`;
+      enemySprite.classList.add('boss-enemy');
+    }
+    if (enemyAtkBar) enemyAtkBar.style.width = '0%'; // 隐藏攻击条
+  } catch(e) {}
+}
+
+// Boss 攻击时，战斗场景闪一下
+function animateBossHit() {
+  const enemySprite = document.getElementById('enemy-sprite');
+  if (enemySprite) {
+    enemySprite.style.transform = 'scale(1.1)';
+    enemySprite.style.filter = 'brightness(1.5)';
+    setTimeout(() => {
+      if (enemySprite) {
+        enemySprite.style.transform = '';
+        enemySprite.style.filter = '';
+      }
+    }, 200);
+  }
+}
+
+// 恢复普通敌人显示
+function restoreNormalEnemy() {
+  if (bossHijackTimer) { cancelAnimationFrame(bossHijackTimer); bossHijackTimer = null; }
+  const enemyName = document.getElementById('enemy-name');
+  const enemySprite = document.getElementById('enemy-sprite');
+  const enemyAtkBar = document.getElementById('enemy-atk-bar');
+  if (enemyName) enemyName.style.color = '';
+  if (enemySprite) {
+    enemySprite.classList.remove('boss-enemy');
+    enemySprite.style.transform = '';
+    enemySprite.style.filter = '';
+  }
+  if (enemyAtkBar) enemyAtkBar.style.width = '';
+}
+
+// 更新主战斗页面 Boss 实时伤害
+function updateBattleBossDamage(damage) {
+  const el = document.getElementById('boss-battle-my-dmg');
+  if (el) {
+    el.textContent = '⚔️ ' + (damage || 0).toLocaleString();
+    el.style.color = '#ff5722';
+    el.style.fontSize = '12px';
+    setTimeout(() => { if (el) { el.style.color = '#ff9800'; el.style.fontSize = '10px'; } }, 500);
+  }
+  animateBossHit();
+}
+
+// 基于实际队伍战力计算 Boss 伤害
+function calcBossDamage(multiplier) {
+  const state = window.gameCore?.gameState;
+  const gameCore = window.gameCore;
+  const m = multiplier || 1;
+  if (!state || !gameCore || !state.team || state.team.length === 0) {
+    return Math.floor((state?.playerLevel || 1) * 8 * (0.8 + Math.random() * 0.4));
+  }
+  try {
+    const activeIdx = state.activePokemonIndex || 0;
+    const stats = gameCore.calculateBattleStats(activeIdx);
+    if (stats && stats.attack) {
+      const level = state.playerLevel || 1;
+      // 攻击力 × 等级 × 0.35 × 倍率 × 随机波动 —— 真实战力决定伤害
+      return Math.floor(stats.attack * level * 0.35 * m * (0.85 + Math.random() * 0.3));
+    }
+  } catch(e) {}
+  return Math.floor((state?.playerLevel || 1) * 8 * (0.8 + Math.random() * 0.4));
+}
+
+function startBossAutoAttack() {
+  if (bossAutoTimer) return;
+  bossAutoTimer = setInterval(() => {
+    if (!bossAutoAttack) return;
+    if (!window.multiplayer || !window.multiplayer.connected) return;
+    const damage = calcBossDamage(1);
+    window.multiplayer.attackBoss(damage);
+    updateBattleBossDamage(damage);
+    // 追踪每日任务：Boss 伤害
+    if (window.gameCore) window.gameCore.updateQuestProgress('boss_dmg', damage);
+  }, 3000);
+}
+
+function stopBossAutoAttack() {
+  if (bossAutoTimer) { clearInterval(bossAutoTimer); bossAutoTimer = null; }
+}
+
+// Boss 攻击玩家：Boss 每隔一段时间攻击玩家的宝可梦（含狂暴模式）
+function startBossAttackOnPlayer() {
+  if (bossAttackOnPlayerTimer) return;
+  bossAttackOnPlayerTimer = setInterval(() => {
+    if (!bossHijackActive || !bossLastData || bossLastData.hp <= 0) {
+      stopBossAttackOnPlayer();
+      return;
+    }
+    const core = window.gameCore;
+    if (!core || !core.currentBattle || !core.gameState) return;
+    if (core.currentBattle.playerCurrentHp <= 0) {
+      stopBossAttackOnPlayer();
+      return;
+    }
+
+    // Boss 狂暴模式：HP < 30% 时攻击加速 + 伤害提升
+    const hpPct = bossLastData.hp / bossLastData.maxHp;
+    const isRage = hpPct < 0.3;
+    const rageMultiplier = isRage ? 1.5 : 1.0;
+
+    const playerDef = core.currentBattle.playerStats?.defense || 100;
+    const playerMaxHp = core.currentBattle.playerMaxHp || 500;
+    const bossAtk = bossLastData.atk || 30;
+    const bossLevel = bossLastData.level || 1;
+    // Boss 伤害 = 最大HP百分比 × 防御减伤 × 狂暴 × 随机
+    const bossPct = bossAtk * 0.003; // 30→9%, 80→24%
+    const defFactor = 1 + playerDef / 3000;
+    const bossDamage = Math.floor(playerMaxHp * bossPct / defFactor * rageMultiplier * (0.85 + Math.random() * 0.3));
+
+    core.currentBattle.playerCurrentHp -= bossDamage;
+
+    // 自动使用药水：HP低于30%时自动使用最好的药水
+    const playerHpPct = core.currentBattle.playerCurrentHp / core.currentBattle.playerMaxHp;
+    if (playerHpPct < 0.3 && core.currentBattle.playerCurrentHp > 0) {
+        const items = core.gameState.items || {};
+        const autoOrder = ['hyperPotion', 'superPotion', 'potion'];
+        for (const t of autoOrder) {
+            if (items[t] > 0) {
+                core.usePotion(t);
+                break;
+            }
+        }
+    }
+
+    animateBossHit();
+
+    // 狂暴视觉：Boss 名字变红闪烁
+    const enemyName = document.getElementById('enemy-name');
+    if (enemyName && isRage) {
+      enemyName.style.color = '#ff1744';
+      enemyName.style.textShadow = '0 0 8px #ff1744';
+    }
+
+    if (core.onBattleEvent) {
+      core.onBattleEvent('enemyAttack', {
+        damage: bossDamage,
+        critical: false,
+        typeEffectiveness: 1,
+        effectivenessText: isRage ? '🔥狂暴！' : '',
+        hp: core.currentBattle.playerCurrentHp,
+        maxHp: core.currentBattle.playerMaxHp,
+      });
+    }
+
+    if (core.currentBattle.playerCurrentHp <= 0) {
+      core.currentBattle.playerCurrentHp = 0;
+      if (core.onBattleEvent) {
+        core.onBattleEvent('playerFainted', {});
+      }
+      stopBossAttackOnPlayer();
+      setTimeout(() => {
+        if (bossHijackActive) toggleBossBattle();
+      }, 1000);
+    }
+  }, 3000);
+}
+
+function stopBossAttackOnPlayer() {
+  if (bossAttackOnPlayerTimer) {
+    clearInterval(bossAttackOnPlayerTimer);
+    bossAttackOnPlayerTimer = null;
+  }
+}
+
+// 使用药水
+function usePotion(type) {
+  const core = window.gameCore;
+  if (!core) return;
+  const healed = core.usePotion(type);
+  if (healed) {
+    showMPToast(`🧪 回复了 ${healed} HP！`);
+    updatePotionCounts();
+  }
+}
+
+function updatePotionCounts() {
+  const core = window.gameCore;
+  if (!core) return;
+  const el = (id) => document.getElementById(id);
+  if (el('potion-count')) el('potion-count').textContent = core.getItemCount('potion');
+  if (el('superPotion-count')) el('superPotion-count').textContent = core.getItemCount('superPotion');
+  if (el('hyperPotion-count')) el('hyperPotion-count').textContent = core.getItemCount('hyperPotion');
+  if (el('maxPotion-count')) el('maxPotion-count').textContent = core.getItemCount('maxPotion');
+}
+
+// 领取每日任务奖励（全局函数）
+function claimQuest(questId) {
+  if (window._ui) window._ui.claimQuest(questId);
+}
+
+function attackMPBoss(multiplier) {
+  if (!window.multiplayer || !window.multiplayer.connected) {
+    showMPToast('⚠️ 未连接到服务器');
+    return;
+  }
+  const damage = calcBossDamage(multiplier);
+  window.multiplayer.attackBoss(damage);
+  showMPToast(`⚔ 造成 ${damage.toLocaleString()} 点伤害!`);
+}
+
+// 组队Boss攻击结果回调
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    if (window.multiplayer) {
+      window.multiplayer.onBossAttackResult = (data) => {
+        // 不弹 toast，避免每3秒刷屏
+      };
+    }
+  }, 2000);
+});
+
+// 改名
+function changeMPName() {
+  const input = document.getElementById('mp-name-input');
+  const name = input.value.trim();
+  if (!name) return;
+  if (!window.multiplayer) return;
+  window.multiplayer.setName(name);
+  localStorage.setItem('mp_name', name);
+  showMPToast(`✅ 已改名为 ${name}`);
+  // 立即刷新本地显示
+  refreshMPPlayerList();
+}
+
+// ============ 标签页切换 ============
+function switchMPTab(tab) {
+  document.querySelectorAll('.mp-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.mp-tab-content').forEach(c => c.classList.remove('active'));
+  document.querySelector(`.mp-tab[data-tab="${tab}"]`).classList.add('active');
+  document.getElementById(`mp-tab-${tab}`).classList.add('active');
+  if (tab === 'team') { window.multiplayer.getTeamList(); }
+  if (tab === 'friend') { window.multiplayer.getFriendList(); }
+}
+
+// ============ 玩家交互菜单 ============
+let mpPrivateTarget = null;
+function showMPPlayerMenu(playerId, playerName) {
+  // 防止私聊自己
+  if (playerId === window.multiplayer.playerId) return;
+  const menu = document.createElement('div');
+  menu.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:99999;background:#1a1a2e;border:1px solid #4a4a6e;border-radius:8px;padding:12px;min-width:180px;';
+  menu.innerHTML = `
+    <div style="font-weight:bold;color:#fff;margin-bottom:10px;text-align:center;">${escHtml(playerName)}</div>
+    <button onclick="mpOpenPrivateChat('${escJs(playerId)}','${escJs(playerName)}');this.parentElement.remove();" style="display:block;width:100%;padding:8px;margin:4px 0;background:#252540;border:1px solid #4a4a6e;border-radius:6px;color:#fff;font-size:12px;cursor:pointer;">💬 私聊</button>
+    <button onclick="mpAddFriend('${escJs(playerId)}');this.parentElement.remove();" style="display:block;width:100%;padding:8px;margin:4px 0;background:#252540;border:1px solid #4a4a6e;border-radius:6px;color:#fff;font-size:12px;cursor:pointer;">💕 加好友</button>
+    <button onclick="mpInviteTeam('${escJs(playerId)}');this.parentElement.remove();" style="display:block;width:100%;padding:8px;margin:4px 0;background:#252540;border:1px solid #4a4a6e;border-radius:6px;color:#fff;font-size:12px;cursor:pointer;">👥 邀请组队</button>
+    <button onclick="this.parentElement.remove();" style="display:block;width:100%;padding:8px;margin-top:6px;background:#f44336;border:none;border-radius:6px;color:#fff;font-size:12px;cursor:pointer;">关闭</button>
+  `;
+  document.body.appendChild(menu);
+  menu.onclick = (e) => { if (e.target === menu) menu.remove(); };
+}
+
+// ============ 私聊 ============
+function mpOpenPrivateChat(playerId, playerName) {
+  mpPrivateTarget = playerId;
+  document.getElementById('mp-private-chat-title').textContent = `💬 ${playerName}`;
+  document.getElementById('mp-private-chat-messages').innerHTML = '';
+  document.getElementById('mp-private-chat').style.display = 'block';
+}
+
+function closeMPPrivateChat() {
+  document.getElementById('mp-private-chat').style.display = 'none';
+  mpPrivateTarget = null;
+}
+
+function sendMPPrivateChat() {
+  const input = document.getElementById('mp-private-chat-input');
+  const text = input.value.trim();
+  if (!text || !mpPrivateTarget || !window.multiplayer) return;
+  window.multiplayer.privateChat(mpPrivateTarget, text);
+  // 本地显示
+  const msgs = document.getElementById('mp-private-chat-messages');
+  const div = document.createElement('div');
+  div.style.cssText = 'text-align:right;padding:2px 0;';
+  div.innerHTML = `<span style="background:#4caf50;color:#fff;padding:4px 8px;border-radius:8px;font-size:11px;">${escHtml(text)}</span>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  input.value = '';
+}
+
+function onMPPrivateChat(data) {
+  if (mpPrivateTarget && mpPrivateTarget === data.from) {
+    const msgs = document.getElementById('mp-private-chat-messages');
+    const div = document.createElement('div');
+    div.style.cssText = 'text-align:left;padding:2px 0;';
+    div.innerHTML = `<span style="background:#333;color:#fff;padding:4px 8px;border-radius:8px;font-size:11px;">${escHtml(data.text)}</span>`;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  } else {
+    showMPToast(`💬 ${data.fromName}: ${data.text}`);
+  }
+}
+
+// ============ 好友 ============
+function mpAddFriend(playerId) {
+  if (!window.multiplayer) return;
+  if (!window.multiplayer.connected) { showMPToast('⚠️ 未连接，请等待重连'); return; }
+  window.multiplayer.addFriend(playerId);
+  showMPToast('✅ 好友请求已发送');
+}
+
+function onMPFriendRequest(data) {
+  const container = document.getElementById('mp-friend-requests');
+  const area = document.getElementById('mp-friend-requests-area');
+  if (area) area.style.display = 'block';
+  container.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:6px;background:#252540;border-radius:6px;margin:4px 0;">
+      <span style="color:#fff;font-size:12px;">${escHtml(data.fromName)} 想加你为好友</span>
+      <div style="display:flex;gap:4px;">
+        <button onclick="mpRespondFriend('${data.from}',true)" style="padding:4px 10px;background:#4caf50;border:none;border-radius:4px;color:#fff;font-size:11px;cursor:pointer;">✓</button>
+        <button onclick="mpRespondFriend('${data.from}',false)" style="padding:4px 10px;background:#f44336;border:none;border-radius:4px;color:#fff;font-size:11px;cursor:pointer;">✕</button>
+      </div>
+    </div>
+  `;
+  showMPToast(`💕 ${data.fromName} 想加你为好友`);
+}
+
+function mpRespondFriend(fromId, accept) {
+  if (!window.multiplayer) return;
+  window.multiplayer.respondFriend(fromId, accept);
+  document.getElementById('mp-friend-requests').innerHTML = '无待处理请求';
+  showMPToast(accept ? '✅ 已接受好友请求' : '❌ 已拒绝');
+}
+
+function onMPFriendAccepted(data) {
+  if (data.type === 'list') {
+    const container = document.getElementById('mp-friend-list');
+    if (data.friends.length === 0) {
+      container.innerHTML = '暂无好友';
+    } else {
+      container.innerHTML = data.friends.map(f => `
+        <div style="display:flex;align-items:center;padding:6px;background:#252540;border-radius:6px;margin:4px 0;cursor:pointer;" onclick="showMPPlayerMenu('${escJs(f.id)}','${escJs(f.name)}')">
+          <span style="font-size:16px;margin-right:8px;">${f.online ? '🟢' : '⚫'}</span>
+          <div>
+            <div style="color:#fff;font-size:12px;">${escHtml(f.name)}</div>
+            <div style="color:#888;font-size:10px;">${f.online ? '在线' : '离线'}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+  } else {
+    showMPToast(`💕 ${data.playerName} 已成为好友!`);
+    window.multiplayer.getFriendList();
+  }
+}
+
+// ============ 组队 ============
+function createMPTeam() {
+  const input = document.getElementById('mp-team-name-input');
+  const name = input.value.trim() || '未命名队伍';
+  if (!window.multiplayer) return;
+  if (!window.multiplayer.connected) {
+    showMPToast('⚠️ 未连接到服务器，请等待重连...');
+    return;
+  }
+  window.multiplayer.createTeam(name);
+  input.value = '';
+  showMPToast(`✅ 队伍「${name}」创建成功!`);
+}
+
+function mpInviteTeam(playerId) {
+  if (!window.multiplayer) return;
+  if (!window.multiplayer.connected) { showMPToast('⚠️ 未连接'); return; }
+  window.multiplayer.inviteToTeam(playerId);
+  showMPToast('📢 队伍邀请已发送');
+}
+
+function mpJoinTeam() {
+  window.multiplayer.getTeamList();
+  showMPToast('📋 队伍列表已刷新，在队伍标签页查看');
+}
+
+// 收到队伍邀请
+function onMPTeamInvite(data) {
+  // 弹出邀请提示
+  const container = document.getElementById('mp-friend-requests-area');
+  const reqEl = document.getElementById('mp-friend-requests');
+  if (container) container.style.display = 'block';
+  if (reqEl) reqEl.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:6px;background:#252540;border-radius:6px;margin:4px 0;">
+      <span style="color:#fff;font-size:12px;">👥 ${escHtml(data.fromName)} 邀请你加入「${escHtml(data.teamName)}」</span>
+      <div style="display:flex;gap:4px;">
+        <button onclick="mpAcceptTeamInvite('${data.teamId}',this.parentElement.parentElement)" style="padding:4px 10px;background:#4caf50;border:none;border-radius:4px;color:#fff;font-size:11px;cursor:pointer;">同意</button>
+        <button onclick="this.parentElement.parentElement.remove()" style="padding:4px 10px;background:#f44336;border:none;border-radius:4px;color:#fff;font-size:11px;cursor:pointer;">拒绝</button>
+      </div>
+    </div>
+  `;
+  showMPToast(`👥 ${data.fromName} 邀请你加入队伍`);
+}
+
+function mpAcceptTeamInvite(teamId, el) {
+  if (!window.multiplayer) return;
+  window.multiplayer.acceptTeamInvite(teamId);
+  if (el) el.remove();
+  showMPToast('✅ 已加入队伍');
+}
+
+function onMPTeamUpdate(data) {
+  if (data.type === 'list') {
+    // 队伍列表
+    const container = document.getElementById('mp-team-list');
+    if (data.teams.length === 0) {
+      container.innerHTML = '暂无队伍';
+    } else {
+      container.innerHTML = data.teams.map(t => `
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:6px;background:#252540;border-radius:6px;margin:4px 0;">
+          <div>
+            <div style="color:#fff;font-size:12px;">${escHtml(t.name)}</div>
+            <div style="color:#888;font-size:10px;">${t.memberCount}/4 人</div>
+          </div>
+          <button onclick="mpDoJoinTeam('${t.id}')" style="padding:4px 10px;background:#2196f3;border:none;border-radius:4px;color:#fff;font-size:11px;cursor:pointer;">加入</button>
+        </div>
+      `).join('');
+    }
+    // 更新我的队伍
+    updateMyTeamPanel(data.teams);
+  } else {
+    // 队伍状态更新
+    refreshMPTeamInfo();
+    window.multiplayer.getTeamList();
+  }
+}
+
+function updateMyTeamPanel(teams) {
+  const pid = window.multiplayer && window.multiplayer.playerId;
+  const container = document.getElementById('mp-team-members');
+  if (!container) return;
+  if (!pid) { container.innerHTML = '你还没有队伍'; return; }
+  
+  // 找到玩家所在的队伍
+  let myTeam = null;
+  for (const t of teams) {
+    if (t.members && t.members.includes(pid)) {
+      myTeam = t;
+      break;
+    }
+  }
+  
+  if (myTeam) {
+    const members = (myTeam.memberDetails || (myTeam.members || []).map(id => ({ id, name: '未知' })));
+    const memberList = members.map(m => `
+      <div style="color:#aaa;font-size:11px;padding:2px 0;">${m.id === myTeam.leaderId ? '👑' : '🔹'} ${escHtml(m.name)}${m.id === pid ? ' (你)' : ''}</div>
+    `).join('');
+    container.innerHTML = `
+      <div style="background:#1a3a2a;border-radius:6px;padding:8px;margin:4px 0;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div style="color:#4caf50;font-size:13px;font-weight:bold;">${escHtml(myTeam.name)}</div>
+          <button onclick="mpLeaveTeam()" style="padding:4px 10px;background:#f44336;border:none;border-radius:4px;color:#fff;font-size:11px;cursor:pointer;">🚪 离开</button>
+        </div>
+        <div style="color:#888;font-size:10px;margin:4px 0;">${myTeam.memberCount || myTeam.members.length}/4 人</div>
+        <div style="margin-top:6px;border-top:1px solid #2a4a3a;padding-top:4px;">${memberList}</div>
+      </div>
+    `;
+  } else {
+    container.innerHTML = '你还没有队伍';
+  }
+}
+
+function mpLeaveTeam() {
+  if (!window.multiplayer) return;
+  if (!window.multiplayer.connected) { showMPToast('⚠️ 未连接，请等待重连'); return; }
+  window.multiplayer.leaveTeam();
+  showMPToast('✅ 已离开队伍');
+  // 延迟刷新
+  setTimeout(() => { window.multiplayer.getTeamList(); }, 500);
+}
+
+function mpDoJoinTeam(teamId) {
+  if (!window.multiplayer) return;
+  if (!window.multiplayer.connected) { showMPToast('⚠️ 未连接，请等待重连'); return; }
+  window.multiplayer.joinTeam(teamId);
+  showMPToast('✅ 已加入队伍');
+}
+
+function refreshMPTeamInfo() {
+  // 简单刷新 - 通过 getTeamList 重新获取
+  window.multiplayer.getTeamList();
+}
+
+function sendMPTeamChat() {
+  const input = document.getElementById('mp-team-chat-input');
+  const text = input.value.trim();
+  if (!text || !window.multiplayer) return;
+  window.multiplayer.teamChat(text);
+  input.value = '';
+}
+
+function onMPTeamChat(data) {
+  const container = document.getElementById('mp-team-chat-messages');
+  if (!container) return;
+  const div = document.createElement('div');
+  div.className = 'msg chat';
+  const time = new Date(data.time || Date.now()).toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit'});
+  div.innerHTML = `<span class="msg-time" style="color:#666;font-size:9px;margin-right:4px;">${time}</span><span class="msg-name">${escHtml(data.name)}:</span><span class="msg-text">${escHtml(data.text)}</span>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+  showMPToast(`👥 [队伍] ${data.name}: ${data.text}`);
+}
+</script>
+
+<script src="js/main.js?v=3.10"></script>
 </body>
 </html>

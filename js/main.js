@@ -8,6 +8,7 @@ let gameUI;
 window.addEventListener('DOMContentLoaded', () => {
     // 初始化游戏核心
     game = new GameCore();
+    window.gameCore = game; // 暴露给联机模块使用
 
     // 尝试加载存档
     let loaded = false;

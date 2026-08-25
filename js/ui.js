@@ -5,6 +5,7 @@
 class GameUI {
     constructor(game) {
         this.game = game;
+        window._ui = this;
         this.currentTab = 'tab-battle';
         this.pokedexFilter = 'all';
         this.pokedexRegionFilter = 'all'; // 地区筛选：all, kanto, johto, hoenn, sinnoh, unova, kalos, alola, galar, paldea
@@ -361,6 +362,7 @@ class GameUI {
         if (tabId === 'tab-tower') this.renderTowerPage();
         if (tabId === 'tab-pokedex') this.renderPokedex();
         if (tabId === 'tab-settings') this.renderSettings();
+        if (tabId === 'tab-quests') this.renderQuests();
         if (tabId === 'tab-battle') {
             this.renderTeam();
         }
@@ -380,6 +382,7 @@ class GameUI {
                 break;
             case 'tick':
                 this.updateBattleHP(data);
+                if (typeof updatePotionCounts === 'function') updatePotionCounts();
                 break;
             case 'enemyDefeated':
                 this.onEnemyDefeated(data);
@@ -507,8 +510,8 @@ class GameUI {
                 break;
             }
             case 'autoRouteSwitch': {
-                const condition = this.game.gameState.settings?.routeSwitchCondition || '6v_shiny';
-                const condText = condition === '6v_only' ? '全部6V' : '全部6V+闪光';
+                const condition = this.game.gameState.settings?.routeSwitchCondition || 'pokedex';
+                const condText = condition === '6v_only' ? '全部6V' : (condition === 'pokedex' ? '图鉴全部捕获' : '全部6V+闪光');
                 this.addBattleLog(`💎 当前地图已${condText}！自动前往 ${data.regionName} · ${data.routeName}`, 'evolution');
                 this.showToast(`💎 自动切换到 ${data.routeName}`);
                 break;
@@ -943,7 +946,7 @@ class GameUI {
     _initRouteSwitchCondition() {
         const radios = document.querySelectorAll('input[name="route-switch-condition"]');
         if (!radios.length) return;
-        const saved = this.game.gameState.settings?.routeSwitchCondition || '6v_shiny';
+        const saved = this.game.gameState.settings?.routeSwitchCondition || 'pokedex';
         radios.forEach(radio => {
             radio.checked = radio.value === saved;
             radio.addEventListener('change', () => {
@@ -951,7 +954,7 @@ class GameUI {
                 this.game.gameState.settings = this.game.gameState.settings || {};
                 this.game.gameState.settings.routeSwitchCondition = radio.value;
                 this.game.save();
-                const labels = { '6v_shiny': '✨ 6V且闪光后切换', '6v_only': '🎯 6V后切换' };
+                const labels = { '6v_shiny': '✨ 6V且闪光后切换', '6v_only': '🎯 6V后切换', 'pokedex': '📋 图鉴全捕获后切换' };
                 this.showToast(`📋 切换条件: ${labels[radio.value]}`);
             });
         });
@@ -1906,7 +1909,7 @@ class GameUI {
 
         // 同步地图切换条件
         this._syncRouteSwitchConditionVisibility();
-        const savedCondition = this.game.gameState.settings?.routeSwitchCondition || '6v_shiny';
+        const savedCondition = this.game.gameState.settings?.routeSwitchCondition || 'pokedex';
         const condRadios = document.querySelectorAll('input[name="route-switch-condition"]');
         condRadios.forEach(r => { r.checked = r.value === savedCondition; });
 
@@ -2205,36 +2208,95 @@ class GameUI {
                 <div class="gameplay-modal-body">
                     <p>核心目标：不断捕获、培养并集齐图鉴，解锁更多地区与系统。</p>
 
-                    <div class="help-group">
-                        <h4>📖 名词解释</h4>
-                        <ul>
-                            <li><strong>战力</strong>：当前属性综合强度，按（生命+攻击×技能威力系数+防御+速度）/10 计算。技能等级越高，攻击力在战力中的权重越大。</li>
-                            <li><strong>潜力</strong>：养成上限评估分，综合经验组与成长属性评分。</li>
-                            <li><strong>个体值（IV）</strong>：每只宝可梦的隐藏属性（0~31），影响最终属性。</li>
-                            <li><strong>图鉴</strong>：记录见过/捕获状态；地区解锁与徽章获取都依赖图鉴进度。</li>
-                            <li><strong>徽章与宝石</strong>：地区徽章提供功能与加成，宝石可进一步强化战斗词条。</li>
-                        </ul>
-                    </div>
+                    <div class="help-group"><h4>📖 名词解释</h4><ul>
+<li><strong>战力</strong>：（生命+攻击×技能威力系数+防御+速度）/10，技能等级越高攻击权重越大。</li>
+<li><strong>个体值 IV</strong>：0~31 隐藏属性，决定最终面板上限。全部 31 即为「6V」。</li>
+<li><strong>闪光</strong>：1/4096 概率异色，外观稀有，可随进化传递。</li>
+<li><strong>图鉴</strong>：记录见过/捕获状态，地区解锁与徽章获取都依赖图鉴进度。</li>
+</ul></div>
 
-                    <div class="help-group">
-                        <h4>⚔️ 战斗属性来源</h4>
-                        <ul>
-                            <li><strong>基础面板</strong>：由种族值、等级、个体值共同决定。</li>
-                            <li><strong>队伍加成</strong>：队伍其他成员按比例提供属性支援。</li>
-                            <li><strong>图鉴加成</strong>：已捕获且不在队伍中的宝可梦也会提供小比例加成。</li>
-                            <li><strong>宝石/徽章词条</strong>：会心、闪避、伤害修正、胜利回复等额外效果。</li>
-                            <li><strong>属性克制</strong>：攻击与防御属性关系会改变最终伤害。</li>
-                        </ul>
-                    </div>
+<div class="help-group"><h4>⚔️ 战斗属性</h4><ul>
+<li>基础面板：种族值 + 等级 + 个体值</li>
+<li>队伍加成：队友提供 20% 属性支援</li>
+<li>图鉴加成：已捕获不在队伍的宝可梦提供 1%</li>
+<li>宝石/徽章：会心、闪避、伤害修正、回复等</li>
+<li>属性克制：影响伤害倍率（0×/0.25×/0.5×/1×/2×/4×）</li>
+</ul></div>
 
-                    <div class="help-group">
-                        <h4>📈 经验分配规则</h4>
-                        <ul>
-                            <li><strong>出战宝可梦</strong>：获得100%经验。</li>
-                            <li><strong>同队其他宝可梦</strong>：每只获得50%经验。</li>
-                            <li><strong>图鉴中已捕获且不在队伍的宝可梦</strong>：每只获得1%经验（向上取整）。</li>
-                        </ul>
-                    </div>
+<div class="help-group"><h4>📈 经验分配</h4><ul>
+<li>出战宝可梦：100% 经验</li>
+<li>同队其他：每只 50%</li>
+<li>图鉴中已捕获不在队：每只 1%（向上取整）</li>
+</ul></div>
+
+<div class="help-group"><h4>✨ 6V 与闪光</h4><ul>
+<li>每只宝可梦有 HP/攻击/防御/特攻/特防/速度 6 项个体值，0~31</li>
+<li>6 项全 31 = 6V，战斗面板最大化</li>
+<li>闪光概率 1/4096，闪光宝可梦进化后保持闪光</li>
+<li>队伍中闪光宝可梦可传播闪光给同编号新捕获</li>
+</ul></div>
+
+<div class="help-group"><h4>🎯 捕获机制</h4><ul>
+<li>击败野生宝可梦后概率触发捕获</li>
+<li>捕获率受图鉴完成度、徽章、宝石加成</li>
+<li>已捕获的宝可梦可重复捕获，用于刷个体值和闪光</li>
+<li>自动切换地图：完成当前地图所有目标后自动跳转</li>
+</ul></div>
+
+<div class="help-group"><h4>🍒 树果系统</h4><ul>
+<li>完成丰缘图鉴后解锁，可种植树果</li>
+<li>树果喂给宝可梦提升个体值（每项最多 +31）</li>
+<li>种植需要种子（金币购买），成熟后收获</li>
+</ul></div>
+
+<div class="help-group"><h4>💎 宝石系统</h4><ul>
+<li>战斗中随机掉落宝石（会心、闪避、吸血、反击等）</li>
+<li>宝石有等级（1~5），高级效果更强</li>
+<li>金币可购买宝石，可合成升级</li>
+</ul></div>
+
+<div class="help-group"><h4>🏅 徽章系统</h4><ul>
+<li>通关关都后解锁，每个地区有对应徽章</li>
+<li>徽章提供解锁功能（金币、树果、技能等）</li>
+<li>部分徽章提供战斗加成（金币+25%、经验+25%等）</li>
+</ul></div>
+
+<div class="help-group"><h4>⚡ 技能系统</h4><ul>
+<li>完成合众图鉴后解锁，宝可梦 ≥50 级可升级技能</li>
+<li>升级后等级重置为1，技能等级+1，解锁更高威力技能</li>
+<li>双属性宝可梦自动选择克制更好的属性攻击</li>
+<li>技能等级越高，攻击在战力中的权重越大</li>
+</ul></div>
+
+<div class="help-group"><h4>🌟 天赋系统</h4><ul>
+<li>完成阿罗拉图鉴后解锁，消耗金币重置天赋</li>
+<li>天赋提供经验、金币、捕获率、闪光率等加成</li>
+<li>每次重置随机刷新天赋词条和数值</li>
+</ul></div>
+
+<div class="help-group"><h4>🏝️ 挑战岛</h4><ul>
+<li>完成帕底亚图鉴后解锁，逐层挑战高难度闪光宝可梦</li>
+<li>通关层数提供经验/金币/闪光概率 % 加成</li>
+<li>每层有多只敌人，全部击败后进入下一层</li>
+</ul></div>
+
+<div class="help-group"><h4>💊 药水与道具</h4><ul>
+<li>战斗中掉落药水：伤药(20%)/好伤药(40%)/厉害伤药(70%)/全满药(100%)</li>
+<li>HP 低于 30% 自动使用药水（优先高级）</li>
+<li>Boss 战 HP<30% 狂暴，伤害×1.5</li>
+</ul></div>
+
+<div class="help-group"><h4>📋 每日任务</h4><ul>
+<li>击败30只/捕获3只/Boss伤害5000/花费500金币/击败100只</li>
+<li>奖励 300~2000 金币，每日重置</li>
+</ul></div>
+
+<div class="help-group"><h4>🌐 联机功能</h4><ul>
+<li>多人同服，Boss 共享血量，组队有伤害加成</li>
+<li>离线自动挂机（80% 伤害），重连领取离线奖励</li>
+<li>好友系统、聊天、组队协作</li>
+<li>金币用途：买宝石、天赋重置、树果种子、技能升级</li>
+</ul></div>
                 </div>
                 <div class="modal-buttons">
                     <button class="cancel-btn gameplay-close-btn">我知道了</button>
@@ -3499,6 +3561,44 @@ class GameUI {
                 this.showToast('🏃 已撤退，返回主线战斗');
                 this.renderTowerPage();
             });
+        }
+    }
+
+    // ===================== 每日任务 =====================
+    renderQuests() {
+        const container = document.getElementById('quests-list');
+        if (!container) return;
+        const dq = this.game.getDailyQuests();
+        let html = '';
+        for (const q of dq.quests) {
+            const pct = Math.min(100, Math.round(q.progress / q.target * 100));
+            const done = q.done && !q.claimed;
+            const claimed = q.claimed;
+            html += `<div style="background:#1e1e2e;border-radius:8px;padding:8px 10px;margin-bottom:6px;border:1px solid ${claimed ? '#4caf50' : done ? '#ff9800' : '#333'};">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:12px;${claimed ? 'text-decoration:line-through;color:#666;' : ''}">${q.desc}</span>
+                    <span style="font-size:11px;color:#ffd700;">💰 ${q.reward.toLocaleString()}</span>
+                </div>
+                <div style="background:#333;border-radius:4px;height:6px;margin:4px 0;overflow:hidden;">
+                    <div style="background:${claimed ? '#4caf50' : done ? '#ff9800' : '#2196f3'};height:100%;width:${pct}%;transition:width 0.3s;"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#888;">
+                    <span>${q.progress}/${q.target}</span>
+                    ${claimed ? '<span style="color:#4caf50;">✅ 已领取</span>' :
+                      done ? `<button onclick="window._ui.claimQuest('${q.id}')" style="background:#ff9800;color:#fff;border:none;border-radius:3px;padding:1px 8px;font-size:10px;cursor:pointer;">领取</button>` :
+                      '<span>进行中</span>'}
+                </div>
+            </div>`;
+        }
+        container.innerHTML = html;
+    }
+
+    claimQuest(questId) {
+        const reward = this.game.claimQuestReward(questId);
+        if (reward) {
+            this.showToast(`✅ 领取了 ${reward.toLocaleString()} 金币！`);
+            this.renderQuests();
+            this.updateGoldDisplay();
         }
     }
 }

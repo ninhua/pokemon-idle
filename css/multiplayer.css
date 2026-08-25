@@ -1,0 +1,285 @@
+/* ============================================================ */
+/* 口袋挂机 - 联机面板样式                                     */
+/* ============================================================ */
+
+/* 联机按钮 */
+#mp-toggle-btn {
+  position: fixed;
+  top: 50px;
+  right: 8px;
+  z-index: 99999;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ff9800;
+  border: 2px solid #ff9800;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+#mp-toggle-btn:hover { background: #ffb74d; transform: scale(1.1); }
+#mp-toggle-btn.connected { background: #4caf50; border-color: #4caf50; }
+#mp-toggle-btn .badge,
+#mp-online-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #f44336;
+  color: #fff;
+  font-size: 10px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+}
+
+/* 遮罩层 */
+#mp-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.4);
+  z-index: 9997;
+  display: none;
+  transition: opacity 0.3s;
+}
+#mp-overlay.show { display: block; }
+
+/* 侧边面板 */
+#mp-panel {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 300px;
+  height: 100vh;
+  background: #1a1a2e;
+  border-left: 2px solid #4a4a6e;
+  z-index: 9998;
+  transition: right 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Microsoft YaHei', sans-serif;
+  color: #ccc;
+  font-size: 13px;
+}
+#mp-panel.open { right: 0; }
+
+#mp-panel .panel-header {
+  padding: 12px 15px;
+  background: #2a2a3e;
+  border-bottom: 1px solid #3a3a5e;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#mp-panel .panel-header h3 {
+  margin: 0;
+  font-size: 15px;
+  color: #fff;
+}
+#mp-panel .panel-header .online-count {
+  font-size: 12px;
+  color: #4caf50;
+}
+#mp-panel .panel-header .close-btn {
+  cursor: pointer;
+  font-size: 18px;
+  color: #888;
+  background: none;
+  border: none;
+}
+#mp-panel .panel-header .close-btn:hover { color: #fff; }
+
+/* 玩家列表 */
+#mp-panel .player-list {
+  padding: 10px;
+  overflow-y: auto;
+  flex-shrink: 0;
+  max-height: 35%;
+  border-bottom: 1px solid #3a3a5e;
+}
+#mp-panel .player-list h4 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: #888;
+  text-transform: uppercase;
+}
+#mp-panel .player-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  background: #252540;
+  gap: 10px;
+}
+#mp-panel .player-item.me { background: #2a3a2a; border: 1px solid #4caf50; }
+#mp-panel .player-item .avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #4a4a6e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+#mp-panel .player-item .info {
+  flex: 1;
+  min-width: 0;
+}
+#mp-panel .player-item .info .name {
+  font-weight: bold;
+  color: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 2px;
+}
+#mp-panel .player-item .info .stats {
+  font-size: 11px;
+  color: #999;
+  letter-spacing: 0.5px;
+}
+
+/* 聊天区 */
+#mp-panel .chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#mp-panel .chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#mp-panel .chat-messages .msg {
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 2px;
+}
+#mp-panel .chat-messages .msg.system {
+  text-align: center;
+  color: #888;
+  font-size: 11px;
+}
+#mp-panel .chat-messages .msg .msg-time {
+  margin-right: 6px;
+}
+#mp-panel .chat-messages .msg .msg-name {
+  color: #ff9800;
+  font-weight: bold;
+  margin-right: 6px;
+}
+#mp-panel .chat-messages .msg .msg-text {
+  color: #ddd;
+}
+#mp-panel .chat-input-area {
+  display: flex;
+  padding: 8px;
+  border-top: 1px solid #3a3a5e;
+  gap: 6px;
+}
+#mp-panel .chat-input-area input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #4a4a6e;
+  background: #252540;
+  color: #fff;
+  font-size: 12px;
+  outline: none;
+}
+#mp-panel .chat-input-area input:focus { border-color: #4caf50; }
+#mp-panel .chat-input-area button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  background: #4caf50;
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+}
+#mp-panel .chat-input-area button:hover { background: #45a049; }
+
+/* 横幅通知 */
+.mp-toast {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2a2a3e;
+  color: #ff9800;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 13px;
+  z-index: 10000;
+  animation: mpToastIn 0.4s ease, mpToastOut 0.4s ease 2.5s forwards;
+  pointer-events: none;
+  border: 1px solid #ff9800;
+}
+@keyframes mpToastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+@keyframes mpToastOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+  #mp-panel { width: 260px; right: -270px; }
+  #mp-panel.open { right: 0; }
+}
+
+/* Boss 区域 */
+/* 标签页 */
+#mp-panel .mp-tabs {
+  display: flex;
+  border-bottom: 1px solid #3a3a5e;
+  flex-shrink: 0;
+}
+#mp-panel .mp-tab {
+  flex: 1;
+  padding: 10px 8px;
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 12px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+#mp-panel .mp-tab:hover { color: #ccc; }
+#mp-panel .mp-tab.active { color: #4caf50; border-bottom-color: #4caf50; font-weight: bold; }
+#mp-panel .mp-tab-content { 
+  display: none; 
+  flex-direction: column; 
+  flex: 1; 
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+#mp-panel .mp-tab-content.active { display: flex; }
+
+/* 面板底部 */
+#mp-panel .name-area {
+  flex-shrink: 0;
+}

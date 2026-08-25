@@ -39,6 +39,11 @@ const REGIONS = {
                 pokemon: [
                     { id: 19, weight: 55, levelRange: [1, 4] },  // 小拉达
                     { id: 16, weight: 45, levelRange: [1, 5] },  // 波波
+                    { id: 20, weight: 55, levelRange: [20, 25] },  // 拉达
+                    { id: 17, weight: 45, levelRange: [18, 23] },  // 比比鸟
+                
+                
+                    { id: 18, weight: 45, levelRange: [36, 41] },  // 大比鸟
                 ]
             },
             {
@@ -51,6 +56,15 @@ const REGIONS = {
                     { id: 19, weight: 30, levelRange: [6, 10] },  // 小拉达
                     { id: 10, weight: 20, levelRange: [6, 10] },  // 绿毛虫
                     { id: 13, weight: 20, levelRange: [6, 10] },  // 独角虫
+                    { id: 17, weight: 30, levelRange: [18, 23] },  // 比比鸟
+                    { id: 20, weight: 30, levelRange: [20, 25] },  // 拉达
+                    { id: 11, weight: 20, levelRange: [7, 12] },  // 铁甲蛹
+                    { id: 14, weight: 20, levelRange: [7, 12] },  // 铁壳蛹
+                
+                
+                    { id: 18, weight: 30, levelRange: [36, 41] },  // 大比鸟
+                    { id: 12, weight: 20, levelRange: [10, 15] },  // 巴大蝶
+                    { id: 15, weight: 20, levelRange: [10, 15] },  // 大针蜂
                 ]
             },
             {
@@ -65,6 +79,11 @@ const REGIONS = {
                     { id: 11, weight: 10, levelRange: [11, 15] },  // 铁甲蛹
                     { id: 14, weight: 10, levelRange: [11, 15] },  // 铁壳蛹
                     { id: 25, weight: 5, levelRange: [11, 15] },   // 皮卡丘（稀有）
+                    { id: 47, weight: 25, levelRange: [24, 29] },  // 派拉斯特
+                    { id: 12, weight: 10, levelRange: [11, 16] },  // 巴大蝶
+                    { id: 15, weight: 10, levelRange: [11, 16] },  // 大针蜂
+                    { id: 26, weight: 5, levelRange: [22, 27] },  // 雷丘
+                
                 ]
             },
             {
@@ -78,6 +97,15 @@ const REGIONS = {
                     { id: 32, weight: 20, levelRange: [16, 20] }, // 尼多朗
                     { id: 29, weight: 20, levelRange: [16, 20] }, // 尼多兰
                     { id: 39, weight: 10, levelRange: [16, 20] },  // 胖丁
+                    { id: 22, weight: 30, levelRange: [20, 25] },  // 大嘴雀
+                    { id: 28, weight: 20, levelRange: [22, 27] },  // 穿山王
+                    { id: 33, weight: 20, levelRange: [16, 21] },  // 尼多力诺
+                    { id: 30, weight: 20, levelRange: [16, 21] },  // 尼多娜
+                    { id: 40, weight: 10, levelRange: [25, 30] },  // 胖可丁
+                
+                
+                    { id: 34, weight: 20, levelRange: [36, 41] },  // 尼多王
+                    { id: 31, weight: 20, levelRange: [36, 41] },  // 尼多后
                 ]
             },
             {
@@ -91,6 +119,15 @@ const REGIONS = {
                     { id: 46, weight: 15, levelRange: [21, 25] }, // 派拉斯
                     { id: 27, weight: 15, levelRange: [21, 25] }, // 穿山鼠
                     { id: 35, weight: 10, levelRange: [21, 25] }, // 皮皮（稀有）
+                    { id: 42, weight: 35, levelRange: [22, 27] },  // 大嘴蝠
+                    { id: 75, weight: 25, levelRange: [25, 30] },  // 隆隆石
+                    { id: 47, weight: 15, levelRange: [24, 29] },  // 派拉斯特
+                    { id: 28, weight: 15, levelRange: [22, 27] },  // 穿山王
+                    { id: 36, weight: 10, levelRange: [25, 30] },  // 皮可西
+                
+                
+                    { id: 169, weight: 35, levelRange: [42, 47] },  // 叉字蝠
+                    { id: 76, weight: 25, levelRange: [36, 41] },  // 隆隆岩
                 ]
             },
             {
@@ -104,6 +141,14 @@ const REGIONS = {
                     { id: 27, weight: 20, levelRange: [26, 30] },  // 穿山鼠
                     { id: 56, weight: 20, levelRange: [26, 30] },  // 猴怪
                     { id: 48, weight: 15, levelRange: [26, 30] },  // 毛球
+                    { id: 22, weight: 25, levelRange: [26, 31] },  // 大嘴雀
+                    { id: 24, weight: 20, levelRange: [26, 31] },  // 阿柏怪
+                    { id: 28, weight: 20, levelRange: [26, 31] },  // 穿山王
+                    { id: 57, weight: 20, levelRange: [28, 33] },  // 火爆猴
+                    { id: 49, weight: 15, levelRange: [31, 36] },  // 摩鲁蛾
+                
+                
+                    { id: 979, weight: 20, levelRange: [35, 40] },  // 弃世猴
                 ]
             },
             {
@@ -117,6 +162,17 @@ const REGIONS = {
                     { id: 16, weight: 20, levelRange: [31, 35] }, // 波波
                     { id: 10, weight: 15, levelRange: [31, 35] }, // 绿毛虫
                     { id: 63, weight: 15, levelRange: [31, 35] }, // 凯西
+                    { id: 44, weight: 25, levelRange: [31, 36] },  // 臭臭花
+                    { id: 70, weight: 25, levelRange: [31, 36] },  // 口呆花
+                    { id: 17, weight: 20, levelRange: [31, 36] },  // 比比鸟
+                    { id: 11, weight: 15, levelRange: [31, 36] },  // 铁甲蛹
+                    { id: 64, weight: 15, levelRange: [31, 36] },  // 勇基拉
+                
+                
+                    { id: 71, weight: 25, levelRange: [36, 41] },  // 大食花
+                    { id: 18, weight: 20, levelRange: [36, 41] },  // 大比鸟
+                    { id: 12, weight: 15, levelRange: [31, 36] },  // 巴大蝶
+                    { id: 65, weight: 15, levelRange: [36, 41] },  // 胡地
                 ]
             },
             {
@@ -131,6 +187,17 @@ const REGIONS = {
                     { id: 56, weight: 12, levelRange: [36, 40] }, // 猴怪
                     { id: 63, weight: 12, levelRange: [36, 40] }, // 凯西
                     { id: 1, weight: 6, levelRange: [36, 40] },   // 妙蛙种子（稀有）
+                    { id: 44, weight: 25, levelRange: [36, 41] },  // 臭臭花
+                    { id: 17, weight: 20, levelRange: [36, 41] },  // 比比鸟
+                    { id: 57, weight: 12, levelRange: [36, 41] },  // 火爆猴
+                    { id: 64, weight: 12, levelRange: [36, 41] },  // 勇基拉
+                    { id: 2, weight: 6, levelRange: [36, 41] },  // 妙蛙草
+                
+                
+                    { id: 18, weight: 20, levelRange: [36, 41] },  // 大比鸟
+                    { id: 979, weight: 12, levelRange: [36, 41] },  // 弃世猴
+                    { id: 65, weight: 12, levelRange: [36, 41] },  // 胡地
+                    { id: 3, weight: 6, levelRange: [36, 41] },  // 妙蛙花
                 ]
             },
             {
@@ -145,6 +212,18 @@ const REGIONS = {
                     { id: 56, weight: 13, levelRange: [41, 45] }, // 猴怪
                     { id: 63, weight: 13, levelRange: [41, 45] }, // 凯西
                     { id: 7, weight: 6, levelRange: [41, 45] },   // 杰尼龟（稀有）
+                    { id: 70, weight: 25, levelRange: [41, 46] },  // 口呆花
+                    { id: 17, weight: 18, levelRange: [41, 46] },  // 比比鸟
+                    { id: 57, weight: 13, levelRange: [41, 46] },  // 火爆猴
+                    { id: 64, weight: 13, levelRange: [41, 46] },  // 勇基拉
+                    { id: 8, weight: 6, levelRange: [41, 46] },  // 卡咪龟
+                
+                
+                    { id: 71, weight: 25, levelRange: [41, 46] },  // 大食花
+                    { id: 18, weight: 18, levelRange: [41, 46] },  // 大比鸟
+                    { id: 979, weight: 13, levelRange: [41, 46] },  // 弃世猴
+                    { id: 65, weight: 13, levelRange: [41, 46] },  // 胡地
+                    { id: 9, weight: 6, levelRange: [41, 46] },  // 水箭龟
                 ]
             },
             {
@@ -158,6 +237,12 @@ const REGIONS = {
                     { id: 23, weight: 20, levelRange: [46, 50] }, // 阿柏蛇
                     { id: 48, weight: 20, levelRange: [46, 50] }, // 毛球
                     { id: 100, weight: 15, levelRange: [46, 50] }, // 霹雳电球
+                    { id: 22, weight: 25, levelRange: [46, 51] },  // 大嘴雀
+                    { id: 20, weight: 20, levelRange: [46, 51] },  // 拉达
+                    { id: 24, weight: 20, levelRange: [46, 51] },  // 阿柏怪
+                    { id: 49, weight: 20, levelRange: [46, 51] },  // 摩鲁蛾
+                    { id: 101, weight: 15, levelRange: [46, 51] },  // 顽皮雷弹
+                
                 ]
             },
             {
@@ -171,6 +256,16 @@ const REGIONS = {
                     { id: 66, weight: 20, levelRange: [51, 55] }, // 腕力
                     { id: 104, weight: 20, levelRange: [51, 55] }, // 卡拉卡拉
                     { id: 95, weight: 10, levelRange: [51, 55] }, // 大岩蛇
+                    { id: 42, weight: 25, levelRange: [51, 56] },  // 大嘴蝠
+                    { id: 75, weight: 25, levelRange: [51, 56] },  // 隆隆石
+                    { id: 67, weight: 20, levelRange: [51, 56] },  // 豪力
+                    { id: 105, weight: 20, levelRange: [51, 56] },  // 嘎啦嘎啦
+                    { id: 208, weight: 10, levelRange: [51, 56] },  // 大钢蛇
+                
+                
+                    { id: 169, weight: 25, levelRange: [51, 56] },  // 叉字蝠
+                    { id: 76, weight: 25, levelRange: [51, 56] },  // 隆隆岩
+                    { id: 68, weight: 20, levelRange: [51, 56] },  // 怪力
                 ]
             },
             {
@@ -185,6 +280,14 @@ const REGIONS = {
                     { id: 43, weight: 17, levelRange: [56, 60] }, // 走路草
                     { id: 17, weight: 12, levelRange: [56, 60] }, // 比比鸟
                     { id: 4, weight: 6, levelRange: [56, 60] },   // 小火龙（稀有）
+                    { id: 38, weight: 20, levelRange: [56, 61] },  // 九尾
+                    { id: 59, weight: 20, levelRange: [56, 61] },  // 风速狗
+                    { id: 44, weight: 17, levelRange: [56, 61] },  // 臭臭花
+                    { id: 18, weight: 12, levelRange: [56, 61] },  // 大比鸟
+                    { id: 5, weight: 6, levelRange: [56, 61] },  // 火恐龙
+                
+                
+                    { id: 6, weight: 6, levelRange: [56, 61] },  // 喷火龙
                 ]
             },
             {
@@ -199,6 +302,15 @@ const REGIONS = {
                     { id: 69, weight: 15, levelRange: [61, 65] }, // 喇叭芽
                     { id: 25, weight: 15, levelRange: [61, 65] }, // 皮卡丘
                     { id: 122, weight: 5, levelRange: [61, 65] }, // 魔墙人偶（稀有）
+                    { id: 97, weight: 25, levelRange: [61, 66] },  // 引梦貘人
+                    { id: 38, weight: 20, levelRange: [61, 66] },  // 九尾
+                    { id: 59, weight: 20, levelRange: [61, 66] },  // 风速狗
+                    { id: 70, weight: 15, levelRange: [61, 66] },  // 口呆花
+                    { id: 26, weight: 15, levelRange: [61, 66] },  // 雷丘
+                    { id: 866, weight: 5, levelRange: [61, 66] },  // 踏冰人偶
+                
+                
+                    { id: 71, weight: 15, levelRange: [61, 66] },  // 大食花
                 ]
             },
             {
@@ -211,6 +323,12 @@ const REGIONS = {
                     { id: 104, weight: 25, levelRange: [66, 70] }, // 卡拉卡拉
                     { id: 41, weight: 25, levelRange: [66, 70] }, // 超音蝠
                     { id: 93, weight: 15, levelRange: [66, 70] }, // 鬼斯通
+                    { id: 105, weight: 25, levelRange: [66, 71] },  // 嘎啦嘎啦
+                    { id: 42, weight: 25, levelRange: [66, 71] },  // 大嘴蝠
+                    { id: 94, weight: 15, levelRange: [66, 71] },  // 耿鬼
+                
+                
+                    { id: 169, weight: 25, levelRange: [66, 71] },  // 叉字蝠
                 ]
             },
             {
@@ -225,6 +343,14 @@ const REGIONS = {
                     { id: 23, weight: 15, levelRange: [71, 75] },  // 阿柏蛇
                     { id: 125, weight: 6, levelRange: [71, 75] },  // 电击兽（稀有）
                     { id: 145, weight: 3, levelRange: [75, 75] },  // 闪电鸟（传说）
+                    { id: 101, weight: 30, levelRange: [71, 76] },  // 顽皮雷弹
+                    { id: 82, weight: 28, levelRange: [71, 76] },  // 三合一磁怪
+                    { id: 22, weight: 20, levelRange: [71, 76] },  // 大嘴雀
+                    { id: 24, weight: 15, levelRange: [71, 76] },  // 阿柏怪
+                    { id: 466, weight: 6, levelRange: [71, 76] },  // 电击魔兽
+                
+                
+                    { id: 462, weight: 28, levelRange: [71, 76] },  // 自爆磁怪
                 ]
             },
             {
@@ -239,6 +365,13 @@ const REGIONS = {
                     { id: 96, weight: 15, levelRange: [76, 80] }, // 催眠貘
                     { id: 19, weight: 15, levelRange: [76, 80] }, // 小拉达
                     { id: 138, weight: 5, levelRange: [76, 80] },  // 菊石兽（稀有）
+                    { id: 24, weight: 25, levelRange: [76, 81] },  // 阿柏怪
+                    { id: 85, weight: 20, levelRange: [76, 81] },  // 嘟嘟利
+                    { id: 51, weight: 20, levelRange: [76, 81] },  // 三地鼠
+                    { id: 97, weight: 15, levelRange: [76, 81] },  // 引梦貘人
+                    { id: 20, weight: 15, levelRange: [76, 81] },  // 拉达
+                    { id: 139, weight: 5, levelRange: [76, 81] },  // 多刺菊石兽
+                
                 ]
             },
             {
@@ -253,6 +386,11 @@ const REGIONS = {
                     { id: 72, weight: 15, levelRange: [81, 85] }, // 玛瑙水母
                     { id: 83, weight: 7, levelRange: [81, 85] },  // 大葱鸭（稀有）
                     { id: 143, weight: 3, levelRange: [85, 85] }, // 卡比兽（稀有）
+                    { id: 130, weight: 25, levelRange: [81, 86] },  // 暴鲤龙
+                    { id: 49, weight: 20, levelRange: [81, 86] },  // 摩鲁蛾
+                    { id: 73, weight: 15, levelRange: [81, 86] },  // 毒刺水母
+                    { id: 865, weight: 7, levelRange: [81, 86] },  // 葱游兵
+                
                 ]
             },
             {
@@ -267,6 +405,14 @@ const REGIONS = {
                     { id: 17, weight: 20, levelRange: [86, 90] }, // 比比鸟
                     { id: 84, weight: 15, levelRange: [86, 90] }, // 嘟嘟
                     { id: 133, weight: 5, levelRange: [86, 90] },  // 伊布（稀有）
+                    { id: 44, weight: 20, levelRange: [86, 91] },  // 臭臭花
+                    { id: 70, weight: 20, levelRange: [86, 91] },  // 口呆花
+                    { id: 55, weight: 20, levelRange: [86, 91] },  // 哥达鸭
+                    { id: 18, weight: 20, levelRange: [86, 91] },  // 大比鸟
+                    { id: 85, weight: 15, levelRange: [86, 91] },  // 嘟嘟利
+                
+                
+                    { id: 71, weight: 20, levelRange: [86, 91] },  // 大食花
                 ]
             },
             {
@@ -285,6 +431,17 @@ const REGIONS = {
                     { id: 115, weight: 8, levelRange: [91, 95] },  // 袋兽
                     { id: 128, weight: 8, levelRange: [91, 95] },  // 肯泰罗
                     { id: 113, weight: 5, levelRange: [91, 95] },  // 吉利蛋
+                    { id: 465, weight: 13, levelRange: [91, 96] },  // 巨蔓藤
+                    { id: 30, weight: 12, levelRange: [91, 96] },  // 尼多娜
+                    { id: 33, weight: 12, levelRange: [91, 96] },  // 尼多力诺
+                    { id: 103, weight: 12, levelRange: [91, 96] },  // 椰蛋树
+                    { id: 112, weight: 10, levelRange: [91, 96] },  // 钻角犀兽
+                    { id: 242, weight: 5, levelRange: [91, 96] },  // 幸福蛋
+                
+                
+                    { id: 31, weight: 12, levelRange: [91, 96] },  // 尼多后
+                    { id: 34, weight: 12, levelRange: [91, 96] },  // 尼多王
+                    { id: 464, weight: 10, levelRange: [91, 96] },  // 超甲狂犀
                 ]
             },
             {
@@ -299,6 +456,12 @@ const REGIONS = {
                     { id: 88, weight: 20, levelRange: [96, 100] }, // 臭泥
                     { id: 109, weight: 15, levelRange: [96, 100] }, // 瓦斯弹
                     { id: 140, weight: 5, levelRange: [96, 100] }, // 化石盔（稀有）
+                    { id: 85, weight: 20, levelRange: [96, 101] },  // 嘟嘟利
+                    { id: 51, weight: 20, levelRange: [96, 101] },  // 三地鼠
+                    { id: 89, weight: 20, levelRange: [96, 101] },  // 臭臭泥
+                    { id: 110, weight: 15, levelRange: [96, 101] },  // 双弹瓦斯
+                    { id: 141, weight: 5, levelRange: [96, 101] },  // 镰刀盔
+                
                 ]
             },
             {
@@ -312,6 +475,14 @@ const REGIONS = {
                     { id: 60, weight: 20, levelRange: [101, 105] }, // 蚊香蝌蚪
                     { id: 120, weight: 15, levelRange: [101, 105] }, // 海星星
                     { id: 86, weight: 15, levelRange: [101, 105] }, // 小海狮
+                    { id: 73, weight: 30, levelRange: [101, 106] },  // 毒刺水母
+                    { id: 117, weight: 20, levelRange: [101, 106] },  // 海刺龙
+                    { id: 61, weight: 20, levelRange: [101, 106] },  // 蚊香君
+                    { id: 121, weight: 15, levelRange: [101, 106] },  // 宝石海星
+                    { id: 87, weight: 15, levelRange: [101, 106] },  // 白海狮
+                
+                
+                    { id: 230, weight: 20, levelRange: [101, 106] },  // 刺龙王
                 ]
             },
             {
@@ -327,6 +498,9 @@ const REGIONS = {
                     { id: 131, weight: 8, levelRange: [106, 110] }, // 拉普拉斯（稀有）
                     { id: 124, weight: 6, levelRange: [106, 110] }, // 迷唇姐（稀有）
                     { id: 144, weight: 3, levelRange: [110, 110] }, // 急冻鸟（传说）
+                    { id: 91, weight: 25, levelRange: [106, 111] },  // 刺甲贝
+                    { id: 99, weight: 20, levelRange: [106, 111] },  // 巨钳蟹
+                
                 ]
             },
             {
@@ -341,6 +515,12 @@ const REGIONS = {
                     { id: 132, weight: 20, levelRange: [111, 115] }, // 百变怪
                     { id: 108, weight: 8, levelRange: [111, 115] }, // 大舌头（稀有）
                     { id: 126, weight: 7, levelRange: [111, 115] }, // 鸭嘴火兽（稀有）
+                    { id: 78, weight: 25, levelRange: [111, 116] },  // 烈焰马
+                    { id: 59, weight: 20, levelRange: [111, 116] },  // 风速狗
+                    { id: 110, weight: 20, levelRange: [111, 116] },  // 双弹瓦斯
+                    { id: 463, weight: 8, levelRange: [111, 116] },  // 大舌舔
+                    { id: 467, weight: 7, levelRange: [111, 116] },  // 鸭嘴炎兽
+                
                 ]
             },
             {
@@ -355,6 +535,13 @@ const REGIONS = {
                     { id: 118, weight: 15, levelRange: [116, 120] }, // 角金鱼
                     { id: 90, weight: 15, levelRange: [116, 120] }, // 大舌贝
                     { id: 73, weight: 10, levelRange: [116, 120] }, // 毒刺水母
+                    { id: 130, weight: 20, levelRange: [116, 121] },  // 暴鲤龙
+                    { id: 117, weight: 15, levelRange: [116, 121] },  // 海刺龙
+                    { id: 119, weight: 15, levelRange: [116, 121] },  // 金鱼王
+                    { id: 91, weight: 15, levelRange: [116, 121] },  // 刺甲贝
+                
+                
+                    { id: 230, weight: 15, levelRange: [116, 121] },  // 刺龙王
                 ]
             },
             {
@@ -369,6 +556,17 @@ const REGIONS = {
                     { id: 29, weight: 15, levelRange: [121, 125] }, // 尼多兰
                     { id: 32, weight: 15, levelRange: [121, 125] }, // 尼多朗
                     { id: 50, weight: 15, levelRange: [121, 125] }, // 地鼠
+                    { id: 22, weight: 20, levelRange: [121, 126] },  // 大嘴雀
+                    { id: 57, weight: 20, levelRange: [121, 126] },  // 火爆猴
+                    { id: 20, weight: 15, levelRange: [121, 126] },  // 拉达
+                    { id: 30, weight: 15, levelRange: [121, 126] },  // 尼多娜
+                    { id: 33, weight: 15, levelRange: [121, 126] },  // 尼多力诺
+                    { id: 51, weight: 15, levelRange: [121, 126] },  // 三地鼠
+                
+                
+                    { id: 979, weight: 20, levelRange: [121, 126] },  // 弃世猴
+                    { id: 31, weight: 15, levelRange: [121, 126] },  // 尼多后
+                    { id: 34, weight: 15, levelRange: [121, 126] },  // 尼多王
                 ]
             },
             {
@@ -384,6 +582,10 @@ const REGIONS = {
                     { id: 107, weight: 8, levelRange: [126, 130] }, // 快拳郎（稀有）
                     { id: 142, weight: 6, levelRange: [126, 130] }, // 化石翼龙（稀有）
                     { id: 146, weight: 3, levelRange: [130, 130] }, // 火焰鸟（传说）
+                    { id: 68, weight: 27, levelRange: [126, 131] },  // 怪力
+                    { id: 76, weight: 27, levelRange: [126, 131] },  // 隆隆岩
+                    { id: 208, weight: 23, levelRange: [126, 131] },  // 大钢蛇
+                
                 ]
             },
             {
@@ -394,11 +596,18 @@ const REGIONS = {
                 pokemon: [
                     { id: 64, weight: 28, levelRange: [131, 135] },  // 勇基拉
                     { id: 147, weight: 25, levelRange: [131, 135] }, // 迷你龙
+                    { id: 148, weight: 15, levelRange: [131, 135] }, // 哈克龙
                     { id: 82, weight: 22, levelRange: [131, 135] },  // 三合一磁怪
                     { id: 137, weight: 14, levelRange: [131, 135] }, // 多边兽（稀有）
                     { id: 149, weight: 8, levelRange: [131, 135] },  // 快龙（稀有）
                     { id: 150, weight: 2, levelRange: [135, 135] },  // 超梦（传说）
                     { id: 151, weight: 1, levelRange: [135, 135] },  // 梦幻（幻之宝可梦）
+                    { id: 65, weight: 28, levelRange: [131, 136] },  // 胡地
+                    { id: 462, weight: 22, levelRange: [131, 136] },  // 自爆磁怪
+                    { id: 233, weight: 14, levelRange: [131, 136] },  // 多边兽2
+                
+                
+                    { id: 474, weight: 14, levelRange: [131, 136] },  // 多边兽Ｚ
                 ]
             },
         ]
@@ -420,6 +629,14 @@ const REGIONS = {
                     { id: 163, weight: 30, levelRange: [136, 140] },  // 咕咕
                     { id: 187, weight: 20, levelRange: [136, 140] },  // 毽子草
                     { id: 172, weight: 15, levelRange: [136, 140] },  // 皮丘
+                    { id: 162, weight: 35, levelRange: [136, 141] },  // 大尾立
+                    { id: 164, weight: 30, levelRange: [136, 141] },  // 猫头夜鹰
+                    { id: 188, weight: 20, levelRange: [136, 141] },  // 毽子花
+                    { id: 25, weight: 15, levelRange: [136, 141] },  // 皮卡丘
+                
+                
+                    { id: 189, weight: 20, levelRange: [136, 141] },  // 毽子棉
+                    { id: 26, weight: 15, levelRange: [136, 141] },  // 雷丘
                 ]
             },
             {
@@ -434,6 +651,17 @@ const REGIONS = {
                     { id: 175, weight: 10, levelRange: [141, 145] },  // 波克比
                     { id: 173, weight: 10, levelRange: [141, 145] },  // 皮宝宝
                     { id: 174, weight: 10, levelRange: [141, 145] },  // 宝宝丁
+                    { id: 166, weight: 25, levelRange: [141, 146] },  // 安瓢虫
+                    { id: 168, weight: 25, levelRange: [141, 146] },  // 阿利多斯
+                    { id: 162, weight: 20, levelRange: [141, 146] },  // 大尾立
+                    { id: 176, weight: 10, levelRange: [141, 146] },  // 波克基古
+                    { id: 35, weight: 10, levelRange: [141, 146] },  // 皮皮
+                    { id: 39, weight: 10, levelRange: [141, 146] },  // 胖丁
+                
+                
+                    { id: 468, weight: 10, levelRange: [141, 146] },  // 波克基斯
+                    { id: 36, weight: 10, levelRange: [141, 146] },  // 皮可西
+                    { id: 40, weight: 10, levelRange: [141, 146] },  // 胖可丁
                 ]
             },
             {
@@ -448,6 +676,15 @@ const REGIONS = {
                     { id: 163, weight: 15, levelRange: [146, 150] },  // 咕咕
                     { id: 201, weight: 10, levelRange: [146, 150] },  // 未知图腾
                     { id: 200, weight: 10, levelRange: [146, 150] },  // 梦妖
+                    { id: 93, weight: 25, levelRange: [146, 151] },  // 鬼斯通
+                    { id: 70, weight: 20, levelRange: [146, 151] },  // 口呆花
+                    { id: 178, weight: 20, levelRange: [146, 151] },  // 天然鸟
+                    { id: 164, weight: 15, levelRange: [146, 151] },  // 猫头夜鹰
+                    { id: 429, weight: 10, levelRange: [146, 151] },  // 梦妖魔
+                
+                
+                    { id: 94, weight: 25, levelRange: [146, 151] },  // 耿鬼
+                    { id: 71, weight: 20, levelRange: [146, 151] },  // 大食花
                 ]
             },
             {
@@ -462,6 +699,16 @@ const REGIONS = {
                     { id: 190, weight: 15, levelRange: [151, 155] },  // 长尾怪手
                     { id: 206, weight: 10, levelRange: [151, 155] },  // 土龙弟弟
                     { id: 152, weight: 5, levelRange: [151, 155] },   // 菊草叶（稀有）
+                    { id: 180, weight: 28, levelRange: [151, 156] },  // 茸茸羊
+                    { id: 188, weight: 20, levelRange: [151, 156] },  // 毽子花
+                    { id: 424, weight: 15, levelRange: [151, 156] },  // 双尾怪手
+                    { id: 982, weight: 10, levelRange: [151, 156] },  // 土龙节节
+                    { id: 153, weight: 5, levelRange: [151, 156] },  // 月桂叶
+                
+                
+                    { id: 181, weight: 28, levelRange: [151, 156] },  // 电龙
+                    { id: 189, weight: 20, levelRange: [151, 156] },  // 毽子棉
+                    { id: 154, weight: 5, levelRange: [151, 156] },  // 大竺葵
                 ]
             },
             {
@@ -476,6 +723,13 @@ const REGIONS = {
                     { id: 231, weight: 15, levelRange: [156, 160] },  // 小小象
                     { id: 95, weight: 12, levelRange: [156, 160] },   // 大岩蛇
                     { id: 236, weight: 12, levelRange: [156, 160] },  // 无畏小子
+                    { id: 75, weight: 25, levelRange: [156, 161] },  // 隆隆石
+                    { id: 205, weight: 18, levelRange: [156, 161] },  // 佛烈托斯
+                    { id: 232, weight: 15, levelRange: [156, 161] },  // 顿甲
+                    { id: 208, weight: 12, levelRange: [156, 161] },  // 大钢蛇
+                
+                
+                    { id: 76, weight: 25, levelRange: [156, 161] },  // 隆隆岩
                 ]
             },
             {
@@ -490,6 +744,14 @@ const REGIONS = {
                     { id: 203, weight: 18, levelRange: [161, 165] },  // 麒麟奇
                     { id: 185, weight: 15, levelRange: [161, 165] },  // 胡说树
                     { id: 155, weight: 5, levelRange: [161, 165] },   // 火球鼠（稀有）
+                    { id: 184, weight: 22, levelRange: [161, 166] },  // 玛力露丽
+                    { id: 210, weight: 22, levelRange: [161, 166] },  // 布鲁皇
+                    { id: 192, weight: 18, levelRange: [161, 166] },  // 向日花怪
+                    { id: 981, weight: 18, levelRange: [161, 166] },  // 奇麒麟
+                    { id: 156, weight: 5, levelRange: [161, 166] },  // 火岩鼠
+                
+                
+                    { id: 157, weight: 5, levelRange: [161, 166] },  // 火暴兽
                 ]
             },
             {
@@ -504,6 +766,9 @@ const REGIONS = {
                     { id: 127, weight: 15, levelRange: [166, 170] },  // 凯罗斯
                     { id: 214, weight: 15, levelRange: [166, 170] },  // 赫拉克罗斯
                     { id: 213, weight: 10, levelRange: [166, 170] },  // 壶壶（稀有）
+                    { id: 166, weight: 25, levelRange: [166, 171] },  // 安瓢虫
+                    { id: 469, weight: 20, levelRange: [166, 171] },  // 远古巨蜓
+                
                 ]
             },
             {
@@ -518,6 +783,13 @@ const REGIONS = {
                     { id: 234, weight: 15, levelRange: [171, 175] },  // 惊角鹿
                     { id: 202, weight: 15, levelRange: [171, 175] },  // 果然翁
                     { id: 235, weight: 10, levelRange: [171, 175] },  // 图图犬（稀有）
+                    { id: 424, weight: 20, levelRange: [171, 176] },  // 双尾怪手
+                    { id: 217, weight: 20, levelRange: [171, 176] },  // 圈圈熊
+                    { id: 430, weight: 20, levelRange: [171, 176] },  // 乌鸦头头
+                    { id: 899, weight: 15, levelRange: [171, 176] },  // 诡角鹿
+                
+                
+                    { id: 901, weight: 20, levelRange: [171, 176] },  // 月月熊
                 ]
             },
             {
@@ -532,6 +804,14 @@ const REGIONS = {
                     { id: 228, weight: 17, levelRange: [176, 180] },  // 戴鲁比
                     { id: 218, weight: 15, levelRange: [176, 180] },  // 熔岩虫
                     { id: 158, weight: 5, levelRange: [176, 180] },   // 小锯鳄（稀有）
+                    { id: 429, weight: 20, levelRange: [176, 181] },  // 梦妖魔
+                    { id: 94, weight: 18, levelRange: [176, 181] },  // 耿鬼
+                    { id: 229, weight: 17, levelRange: [176, 181] },  // 黑鲁加
+                    { id: 219, weight: 15, levelRange: [176, 181] },  // 熔岩蜗牛
+                    { id: 159, weight: 5, levelRange: [176, 181] },  // 蓝鳄
+                
+                
+                    { id: 160, weight: 5, levelRange: [176, 181] },  // 大力鳄
                 ]
             },
             {
@@ -546,6 +826,8 @@ const REGIONS = {
                     { id: 241, weight: 15, levelRange: [181, 185] },  // 大奶罐
                     { id: 164, weight: 15, levelRange: [181, 185] },  // 猫头夜鹰
                     { id: 162, weight: 15, levelRange: [181, 185] },  // 大尾立
+                    { id: 59, weight: 20, levelRange: [181, 186] },  // 风速狗
+                
                 ]
             },
             {
@@ -560,6 +842,12 @@ const REGIONS = {
                     { id: 170, weight: 20, levelRange: [186, 190] },  // 灯笼鱼
                     { id: 211, weight: 10, levelRange: [186, 190] },  // 千针鱼
                     { id: 226, weight: 5, levelRange: [186, 190] },   // 巨翅飞鱼（稀有）
+                    { id: 73, weight: 25, levelRange: [186, 191] },  // 毒刺水母
+                    { id: 864, weight: 20, levelRange: [186, 191] },  // 魔灵珊瑚
+                    { id: 224, weight: 20, levelRange: [186, 191] },  // 章鱼桶
+                    { id: 171, weight: 20, levelRange: [186, 191] },  // 电灯怪
+                    { id: 904, weight: 10, levelRange: [186, 191] },  // 万针鱼
+                
                 ]
             },
             {
@@ -574,6 +862,14 @@ const REGIONS = {
                     { id: 238, weight: 15, levelRange: [191, 195] },  // 迷唇娃
                     { id: 240, weight: 15, levelRange: [191, 195] },  // 小鸭嘴龙
                     { id: 239, weight: 13, levelRange: [191, 195] },  // 电击怪
+                    { id: 472, weight: 22, levelRange: [191, 196] },  // 天蝎王
+                    { id: 124, weight: 15, levelRange: [191, 196] },  // 迷唇姐
+                    { id: 126, weight: 15, levelRange: [191, 196] },  // 鸭嘴火兽
+                    { id: 125, weight: 13, levelRange: [191, 196] },  // 电击兽
+                
+                
+                    { id: 467, weight: 15, levelRange: [191, 196] },  // 鸭嘴炎兽
+                    { id: 466, weight: 13, levelRange: [191, 196] },  // 电击魔兽
                 ]
             },
             {
@@ -588,6 +884,12 @@ const REGIONS = {
                     { id: 234, weight: 16, levelRange: [196, 200] },  // 惊角鹿
                     { id: 164, weight: 15, levelRange: [196, 200] },  // 猫头夜鹰
                     { id: 198, weight: 15, levelRange: [196, 200] },  // 黑暗鸦
+                    { id: 24, weight: 18, levelRange: [196, 201] },  // 阿柏怪
+                    { id: 97, weight: 18, levelRange: [196, 201] },  // 引梦貘人
+                    { id: 130, weight: 18, levelRange: [196, 201] },  // 暴鲤龙
+                    { id: 899, weight: 16, levelRange: [196, 201] },  // 诡角鹿
+                    { id: 430, weight: 15, levelRange: [196, 201] },  // 乌鸦头头
+                
                 ]
             },
             {
@@ -602,6 +904,8 @@ const REGIONS = {
                     { id: 195, weight: 15, levelRange: [201, 210] },  // 沼王
                     { id: 130, weight: 12, levelRange: [201, 210] },  // 暴鲤龙
                     { id: 119, weight: 12, levelRange: [201, 210] },  // 金鱼王
+                    { id: 184, weight: 15, levelRange: [201, 210] },  // 玛力露丽
+                
                 ]
             },
             {
@@ -616,6 +920,14 @@ const REGIONS = {
                     { id: 207, weight: 17, levelRange: [211, 220] },  // 天蝎
                     { id: 178, weight: 12, levelRange: [211, 220] },  // 天然鸟
                     { id: 176, weight: 8, levelRange: [211, 220] },   // 波克基古（稀有）
+                    { id: 221, weight: 25, levelRange: [211, 220] },  // 长毛猪
+                    { id: 217, weight: 20, levelRange: [211, 220] },  // 圈圈熊
+                    { id: 472, weight: 17, levelRange: [211, 220] },  // 天蝎王
+                    { id: 468, weight: 8, levelRange: [211, 220] },  // 波克基斯
+                
+                
+                    { id: 473, weight: 25, levelRange: [211, 220] },  // 象牙猪
+                    { id: 901, weight: 20, levelRange: [211, 220] },  // 月月熊
                 ]
             },
             {
@@ -630,6 +942,8 @@ const REGIONS = {
                     { id: 225, weight: 15, levelRange: [221, 230] },  // 信使鸟
                     { id: 124, weight: 13, levelRange: [221, 230] },  // 迷唇姐
                     { id: 87, weight: 12, levelRange: [221, 230] },   // 白海狮
+                    { id: 473, weight: 15, levelRange: [221, 230] },  // 象牙猪
+                
                 ]
             },
             {
@@ -644,6 +958,16 @@ const REGIONS = {
                     { id: 231, weight: 17, levelRange: [231, 240] },  // 小小象
                     { id: 246, weight: 10, levelRange: [231, 240] },  // 幼基拉斯
                     { id: 227, weight: 7, levelRange: [231, 240] },   // 盔甲鸟（稀有）
+                    { id: 75, weight: 22, levelRange: [231, 240] },  // 隆隆石
+                    { id: 472, weight: 22, levelRange: [231, 240] },  // 天蝎王
+                    { id: 112, weight: 22, levelRange: [231, 240] },  // 钻角犀兽
+                    { id: 232, weight: 17, levelRange: [231, 240] },  // 顿甲
+                    { id: 247, weight: 10, levelRange: [231, 240] },  // 沙基拉斯
+                
+                
+                    { id: 76, weight: 22, levelRange: [231, 240] },  // 隆隆岩
+                    { id: 464, weight: 22, levelRange: [231, 240] },  // 超甲狂犀
+                    { id: 248, weight: 10, levelRange: [231, 240] },  // 班基拉斯
                 ]
             },
             {
@@ -658,6 +982,14 @@ const REGIONS = {
                     { id: 204, weight: 15, levelRange: [241, 250] },  // 榛果球
                     { id: 206, weight: 15, levelRange: [241, 250] },  // 土龙弟弟
                     { id: 202, weight: 10, levelRange: [241, 250] },  // 果然翁
+                    { id: 75, weight: 20, levelRange: [241, 250] },  // 隆隆石
+                    { id: 429, weight: 20, levelRange: [241, 250] },  // 梦妖魔
+                    { id: 229, weight: 20, levelRange: [241, 250] },  // 黑鲁加
+                    { id: 205, weight: 15, levelRange: [241, 250] },  // 佛烈托斯
+                    { id: 982, weight: 15, levelRange: [241, 250] },  // 土龙节节
+                
+                
+                    { id: 76, weight: 20, levelRange: [241, 250] },  // 隆隆岩
                 ]
             },
             {
@@ -672,6 +1004,8 @@ const REGIONS = {
                     { id: 232, weight: 18, levelRange: [251, 260] },  // 顿甲
                     { id: 205, weight: 18, levelRange: [251, 260] },  // 佛烈托斯
                     { id: 224, weight: 10, levelRange: [251, 260] },  // 章鱼桶
+                    { id: 901, weight: 18, levelRange: [251, 260] },  // 月月熊
+                
                 ]
             },
             {
@@ -686,6 +1020,11 @@ const REGIONS = {
                     { id: 219, weight: 15, levelRange: [261, 270] },  // 熔岩蜗牛
                     { id: 246, weight: 12, levelRange: [261, 270] },  // 幼基拉斯
                     { id: 247, weight: 12, levelRange: [261, 270] },  // 沙基拉斯
+                    { id: 473, weight: 25, levelRange: [261, 270] },  // 象牙猪
+                    { id: 68, weight: 18, levelRange: [261, 270] },  // 怪力
+                    { id: 76, weight: 18, levelRange: [261, 270] },  // 隆隆岩
+                    { id: 248, weight: 12, levelRange: [261, 270] },  // 班基拉斯
+                
                 ]
             },
             {
@@ -701,6 +1040,8 @@ const REGIONS = {
                     { id: 131, weight: 12, levelRange: [271, 280] },  // 拉普拉斯
                     { id: 245, weight: 3, levelRange: [280, 280] },   // 水君（传说）
                     { id: 249, weight: 2, levelRange: [280, 280] },   // 洛奇亚（传说）
+                    { id: 230, weight: 20, levelRange: [271, 280] },  // 刺龙王
+                
                 ]
             },
             {
@@ -717,6 +1058,9 @@ const REGIONS = {
                     { id: 243, weight: 4, levelRange: [290, 290] },   // 雷公（传说）
                     { id: 244, weight: 4, levelRange: [290, 290] },   // 炎帝（传说）
                     { id: 250, weight: 2, levelRange: [290, 290] },   // 凤王（传说）
+                    { id: 94, weight: 18, levelRange: [281, 290] },  // 耿鬼
+                    { id: 429, weight: 18, levelRange: [281, 290] },  // 梦妖魔
+                
                 ]
             },
             {
@@ -732,6 +1076,11 @@ const REGIONS = {
                     { id: 246, weight: 15, levelRange: [291, 300] },   // 幼基拉斯
                     { id: 247, weight: 15, levelRange: [291, 300] },   // 沙基拉斯
                     { id: 251, weight: 1, levelRange: [300, 300] },    // 时拉比（幻之宝可梦）
+                    { id: 473, weight: 18, levelRange: [291, 300] },  // 象牙猪
+                    { id: 901, weight: 18, levelRange: [291, 300] },  // 月月熊
+                    { id: 169, weight: 15, levelRange: [291, 300] },  // 叉字蝠
+                    { id: 248, weight: 15, levelRange: [291, 300] },  // 班基拉斯
+                
                 ]
             },
         ]
@@ -753,6 +1102,12 @@ const REGIONS = {
                     { id: 261, weight: 30, levelRange: [301, 315] },  // 土狼犬
                     { id: 265, weight: 20, levelRange: [301, 315] },  // 刺尾虫
                     { id: 276, weight: 15, levelRange: [301, 315] },  // 傲骨燕
+                    { id: 264, weight: 35, levelRange: [301, 315] },  // 直冲熊
+                    { id: 262, weight: 30, levelRange: [301, 315] },  // 大狼犬
+                    { id: 277, weight: 15, levelRange: [301, 315] },  // 大王燕
+                
+                
+                    { id: 862, weight: 35, levelRange: [301, 315] },  // 堵拦熊
                 ]
             },
             {
@@ -766,6 +1121,16 @@ const REGIONS = {
                     { id: 280, weight: 20, levelRange: [316, 330] },  // 拉鲁拉丝
                     { id: 283, weight: 15, levelRange: [316, 330] },  // 溜溜糖球
                     { id: 298, weight: 15, levelRange: [316, 330] },  // 露力丽
+                    { id: 271, weight: 25, levelRange: [316, 330] },  // 莲帽小童
+                    { id: 274, weight: 25, levelRange: [316, 330] },  // 长鼻叶
+                    { id: 281, weight: 20, levelRange: [316, 330] },  // 奇鲁莉安
+                    { id: 284, weight: 15, levelRange: [316, 330] },  // 雨翅蛾
+                    { id: 183, weight: 15, levelRange: [316, 330] },  // 玛力露
+                
+                
+                    { id: 272, weight: 25, levelRange: [316, 330] },  // 乐天河童
+                    { id: 275, weight: 25, levelRange: [316, 330] },  // 狡猾天狗
+                    { id: 184, weight: 15, levelRange: [316, 330] },  // 玛力露丽
                 ]
             },
             {
@@ -780,6 +1145,15 @@ const REGIONS = {
                     { id: 266, weight: 15, levelRange: [331, 345] },  // 甲壳茧
                     { id: 268, weight: 15, levelRange: [331, 345] },  // 盾甲茧
                     { id: 252, weight: 10, levelRange: [331, 345] },  // 木守宫（稀有）
+                    { id: 286, weight: 20, levelRange: [331, 345] },  // 斗笠菇
+                    { id: 288, weight: 15, levelRange: [331, 345] },  // 过动猿
+                    { id: 267, weight: 15, levelRange: [331, 345] },  // 狩猎凤蝶
+                    { id: 269, weight: 15, levelRange: [331, 345] },  // 毒粉蛾
+                    { id: 253, weight: 10, levelRange: [331, 345] },  // 森林蜥蜴
+                
+                
+                    { id: 289, weight: 15, levelRange: [331, 345] },  // 请假王
+                    { id: 254, weight: 10, levelRange: [331, 345] },  // 蜥蜴王
                 ]
             },
             {
@@ -794,6 +1168,16 @@ const REGIONS = {
                     { id: 300, weight: 15, levelRange: [346, 360] },  // 向尾喵
                     { id: 183, weight: 10, levelRange: [346, 360] },  // 玛力露
                     { id: 255, weight: 10, levelRange: [346, 360] },  // 火稚鸡（稀有）
+                    { id: 279, weight: 25, levelRange: [346, 360] },  // 大嘴鸥
+                    { id: 277, weight: 20, levelRange: [346, 360] },  // 大王燕
+                    { id: 264, weight: 20, levelRange: [346, 360] },  // 直冲熊
+                    { id: 301, weight: 15, levelRange: [346, 360] },  // 优雅猫
+                    { id: 184, weight: 10, levelRange: [346, 360] },  // 玛力露丽
+                    { id: 256, weight: 10, levelRange: [346, 360] },  // 力壮鸡
+                
+                
+                    { id: 862, weight: 20, levelRange: [346, 360] },  // 堵拦熊
+                    { id: 257, weight: 10, levelRange: [346, 360] },  // 火焰鸡
                 ]
             },
             {
@@ -808,6 +1192,14 @@ const REGIONS = {
                     { id: 299, weight: 15, levelRange: [361, 375] },  // 朝北鼻
                     { id: 290, weight: 10, levelRange: [361, 375] },  // 土居忍士
                     { id: 303, weight: 10, levelRange: [361, 375] },  // 大嘴娃（稀有）
+                    { id: 305, weight: 25, levelRange: [361, 375] },  // 可多拉
+                    { id: 297, weight: 20, levelRange: [361, 375] },  // 铁掌力士
+                    { id: 75, weight: 20, levelRange: [361, 375] },  // 隆隆石
+                    { id: 476, weight: 15, levelRange: [361, 375] },  // 大朝北鼻
+                
+                
+                    { id: 306, weight: 25, levelRange: [361, 375] },  // 波士可多拉
+                    { id: 76, weight: 20, levelRange: [361, 375] },  // 隆隆岩
                 ]
             },
             {
@@ -822,6 +1214,14 @@ const REGIONS = {
                     { id: 293, weight: 15, levelRange: [376, 390] },  // 咕妞妞
                     { id: 316, weight: 15, levelRange: [376, 390] },  // 溶食兽
                     { id: 258, weight: 15, levelRange: [376, 390] },  // 水跃鱼（稀有）
+                    { id: 310, weight: 25, levelRange: [376, 390] },  // 雷电兽
+                    { id: 294, weight: 15, levelRange: [376, 390] },  // 吼爆弹
+                    { id: 317, weight: 15, levelRange: [376, 390] },  // 吞食兽
+                    { id: 259, weight: 15, levelRange: [376, 390] },  // 沼跃鱼
+                
+                
+                    { id: 295, weight: 15, levelRange: [376, 390] },  // 爆音怪
+                    { id: 260, weight: 15, levelRange: [376, 390] },  // 巨沼怪
                 ]
             },
             {
@@ -836,6 +1236,14 @@ const REGIONS = {
                     { id: 343, weight: 15, levelRange: [391, 405] },  // 天秤偶
                     { id: 327, weight: 10, levelRange: [391, 405] },  // 晃晃斑
                     { id: 345, weight: 10, levelRange: [391, 405] },  // 触手百合（稀有）
+                    { id: 329, weight: 25, levelRange: [391, 405] },  // 超音波幼虫
+                    { id: 323, weight: 20, levelRange: [391, 405] },  // 喷火驼
+                    { id: 332, weight: 20, levelRange: [391, 405] },  // 梦歌仙人掌
+                    { id: 344, weight: 15, levelRange: [391, 405] },  // 念力土偶
+                    { id: 346, weight: 10, levelRange: [391, 405] },  // 摇篮百合
+                
+                
+                    { id: 330, weight: 25, levelRange: [391, 405] },  // 沙漠蜻蜓
                 ]
             },
             {
@@ -850,6 +1258,12 @@ const REGIONS = {
                     { id: 325, weight: 15, levelRange: [406, 420] },  // 跳跳猪
                     { id: 261, weight: 15, levelRange: [406, 420] },  // 土狼犬
                     { id: 347, weight: 15, levelRange: [406, 420] },  // 太古羽虫（稀有）
+                    { id: 323, weight: 25, levelRange: [406, 420] },  // 喷火驼
+                    { id: 308, weight: 15, levelRange: [406, 420] },  // 恰雷姆
+                    { id: 326, weight: 15, levelRange: [406, 420] },  // 噗噗猪
+                    { id: 262, weight: 15, levelRange: [406, 420] },  // 大狼犬
+                    { id: 348, weight: 15, levelRange: [406, 420] },  // 太古盔甲
+                
                 ]
             },
             {
@@ -864,6 +1278,8 @@ const REGIONS = {
                     { id: 314, weight: 15, levelRange: [421, 435] },  // 甜甜萤
                     { id: 336, weight: 15, levelRange: [421, 435] },  // 饭匙蛇
                     { id: 335, weight: 15, levelRange: [421, 435] },  // 猫鼬斩
+                    { id: 407, weight: 20, levelRange: [421, 435] },  // 罗丝雷朵
+                
                 ]
             },
             {
@@ -878,6 +1294,9 @@ const REGIONS = {
                     { id: 338, weight: 15, levelRange: [436, 450] },  // 太阳岩
                     { id: 302, weight: 15, levelRange: [436, 450] },  // 勾魂眼
                     { id: 351, weight: 10, levelRange: [436, 450] },  // 飘浮泡泡（稀有）
+                    { id: 334, weight: 25, levelRange: [436, 450] },  // 七夕青鸟
+                    { id: 340, weight: 20, levelRange: [436, 450] },  // 鲶鱼王
+                
                 ]
             },
             {
@@ -892,6 +1311,16 @@ const REGIONS = {
                     { id: 337, weight: 15, levelRange: [451, 465] },  // 月石
                     { id: 338, weight: 15, levelRange: [451, 465] },  // 太阳岩
                     { id: 374, weight: 10, levelRange: [451, 465] },  // 铁哑铃（稀有）
+                    { id: 372, weight: 25, levelRange: [451, 465] },  // 甲壳龙
+                    { id: 305, weight: 20, levelRange: [451, 465] },  // 可多拉
+                    { id: 42, weight: 15, levelRange: [451, 465] },  // 大嘴蝠
+                    { id: 375, weight: 10, levelRange: [451, 465] },  // 金属怪
+                
+                
+                    { id: 373, weight: 25, levelRange: [451, 465] },  // 暴飞龙
+                    { id: 306, weight: 20, levelRange: [451, 465] },  // 波士可多拉
+                    { id: 169, weight: 15, levelRange: [451, 465] },  // 叉字蝠
+                    { id: 376, weight: 10, levelRange: [451, 465] },  // 巨金怪
                 ]
             },
             {
@@ -906,6 +1335,11 @@ const REGIONS = {
                     { id: 318, weight: 15, levelRange: [466, 480] },  // 利牙鱼
                     { id: 352, weight: 15, levelRange: [466, 480] },  // 变隐龙
                     { id: 359, weight: 10, levelRange: [466, 480] },  // 阿勃梭鲁（稀有）
+                    { id: 310, weight: 20, levelRange: [466, 480] },  // 雷电兽
+                    { id: 279, weight: 20, levelRange: [466, 480] },  // 大嘴鸥
+                    { id: 342, weight: 20, levelRange: [466, 480] },  // 铁螯龙虾
+                    { id: 319, weight: 15, levelRange: [466, 480] },  // 巨牙鲨
+                
                 ]
             },
             {
@@ -920,6 +1354,11 @@ const REGIONS = {
                     { id: 261, weight: 15, levelRange: [481, 495] },  // 土狼犬
                     { id: 315, weight: 15, levelRange: [481, 495] },  // 毒蔷薇
                     { id: 349, weight: 15, levelRange: [481, 495] },  // 丑丑鱼（稀有）
+                    { id: 284, weight: 15, levelRange: [481, 495] },  // 雨翅蛾
+                    { id: 262, weight: 15, levelRange: [481, 495] },  // 大狼犬
+                    { id: 407, weight: 15, levelRange: [481, 495] },  // 罗丝雷朵
+                    { id: 350, weight: 15, levelRange: [481, 495] },  // 美纳斯
+                
                 ]
             },
             {
@@ -934,6 +1373,11 @@ const REGIONS = {
                     { id: 302, weight: 16, levelRange: [496, 510] },  // 勾魂眼
                     { id: 358, weight: 15, levelRange: [496, 510] },  // 风铃铃
                     { id: 327, weight: 15, levelRange: [496, 510] },  // 晃晃斑
+                    { id: 354, weight: 18, levelRange: [496, 510] },  // 诅咒娃娃
+                    { id: 356, weight: 18, levelRange: [496, 510] },  // 彷徨夜灵
+                
+                
+                    { id: 477, weight: 18, levelRange: [496, 510] },  // 黑夜魔灵
                 ]
             },
             {
@@ -948,6 +1392,14 @@ const REGIONS = {
                     { id: 370, weight: 17, levelRange: [511, 525] },  // 爱心鱼
                     { id: 261, weight: 15, levelRange: [511, 525] },  // 土狼犬
                     { id: 278, weight: 15, levelRange: [511, 525] },  // 长翅鸥
+                    { id: 354, weight: 18, levelRange: [511, 525] },  // 诅咒娃娃
+                    { id: 356, weight: 18, levelRange: [511, 525] },  // 彷徨夜灵
+                    { id: 321, weight: 17, levelRange: [511, 525] },  // 吼鲸王
+                    { id: 262, weight: 15, levelRange: [511, 525] },  // 大狼犬
+                    { id: 279, weight: 15, levelRange: [511, 525] },  // 大嘴鸥
+                
+                
+                    { id: 477, weight: 18, levelRange: [511, 525] },  // 黑夜魔灵
                 ]
             },
             {
@@ -963,6 +1415,13 @@ const REGIONS = {
                     { id: 307, weight: 12, levelRange: [526, 540] },  // 玛沙那
                     { id: 358, weight: 10, levelRange: [526, 540] },  // 风铃铃
                     { id: 383, weight: 4, levelRange: [539, 540] },   // 固拉多（传说）
+                    { id: 354, weight: 20, levelRange: [526, 540] },  // 诅咒娃娃
+                    { id: 356, weight: 20, levelRange: [526, 540] },  // 彷徨夜灵
+                    { id: 94, weight: 14, levelRange: [526, 540] },  // 耿鬼
+                    { id: 308, weight: 12, levelRange: [526, 540] },  // 恰雷姆
+                
+                
+                    { id: 477, weight: 20, levelRange: [526, 540] },  // 黑夜魔灵
                 ]
             },
             {
@@ -977,6 +1436,12 @@ const REGIONS = {
                     { id: 370, weight: 15, levelRange: [541, 555] },  // 爱心鱼
                     { id: 363, weight: 15, levelRange: [541, 555] },  // 海豹球
                     { id: 369, weight: 12, levelRange: [541, 555] },  // 古空棘鱼
+                    { id: 321, weight: 22, levelRange: [541, 555] },  // 吼鲸王
+                    { id: 319, weight: 18, levelRange: [541, 555] },  // 巨牙鲨
+                    { id: 364, weight: 15, levelRange: [541, 555] },  // 海魔狮
+                
+                
+                    { id: 365, weight: 15, levelRange: [541, 555] },  // 帝牙海狮
                 ]
             },
             {
@@ -991,6 +1456,14 @@ const REGIONS = {
                     { id: 339, weight: 15, levelRange: [556, 570] },  // 泥泥鳅
                     { id: 360, weight: 13, levelRange: [556, 570] },  // 小果然
                     { id: 362, weight: 10, levelRange: [556, 570] },  // 冰鬼护（稀有）
+                    { id: 364, weight: 25, levelRange: [556, 570] },  // 海魔狮
+                    { id: 42, weight: 15, levelRange: [556, 570] },  // 大嘴蝠
+                    { id: 340, weight: 15, levelRange: [556, 570] },  // 鲶鱼王
+                    { id: 202, weight: 13, levelRange: [556, 570] },  // 果然翁
+                
+                
+                    { id: 365, weight: 25, levelRange: [556, 570] },  // 帝牙海狮
+                    { id: 169, weight: 15, levelRange: [556, 570] },  // 叉字蝠
                 ]
             },
             {
@@ -1006,6 +1479,12 @@ const REGIONS = {
                     { id: 170, weight: 14, levelRange: [571, 585] },  // 灯笼鱼
                     { id: 369, weight: 10, levelRange: [571, 585] },  // 古空棘鱼
                     { id: 382, weight: 4, levelRange: [584, 585] },   // 盖欧卡（传说）
+                    { id: 342, weight: 20, levelRange: [571, 585] },  // 铁螯龙虾
+                    { id: 319, weight: 17, levelRange: [571, 585] },  // 巨牙鲨
+                    { id: 321, weight: 17, levelRange: [571, 585] },  // 吼鲸王
+                    { id: 73, weight: 15, levelRange: [571, 585] },  // 毒刺水母
+                    { id: 171, weight: 14, levelRange: [571, 585] },  // 电灯怪
+                
                 ]
             },
             {
@@ -1037,6 +1516,12 @@ const REGIONS = {
                     { id: 372, weight: 12, levelRange: [601, 615] },  // 甲壳龙
                     { id: 375, weight: 11, levelRange: [601, 615] },  // 金属怪（稀有）
                     { id: 381, weight: 3, levelRange: [613, 615] },   // 拉帝欧斯（传说）
+                    { id: 306, weight: 17, levelRange: [601, 615] },  // 波士可多拉
+                    { id: 330, weight: 16, levelRange: [601, 615] },  // 沙漠蜻蜓
+                    { id: 477, weight: 12, levelRange: [601, 615] },  // 黑夜魔灵
+                    { id: 373, weight: 12, levelRange: [601, 615] },  // 暴飞龙
+                    { id: 376, weight: 11, levelRange: [601, 615] },  // 巨金怪
+                
                 ]
             },
             {
@@ -1068,6 +1553,8 @@ const REGIONS = {
                     { id: 332, weight: 14, levelRange: [631, 645] },  // 梦歌仙人掌
                     { id: 334, weight: 12, levelRange: [631, 645] },  // 七夕青鸟
                     { id: 384, weight: 4, levelRange: [645, 645] },   // 烈空坐（传说）
+                    { id: 477, weight: 15, levelRange: [631, 645] },  // 黑夜魔灵
+                
                 ]
             },
             {
@@ -1106,6 +1593,14 @@ const REGIONS = {
                     { id: 399, weight: 30, levelRange: [661, 680] },  // 大牙狸
                     { id: 401, weight: 20, levelRange: [661, 680] },  // 圆法师
                     { id: 403, weight: 15, levelRange: [661, 680] },  // 小猫怪
+                    { id: 397, weight: 35, levelRange: [661, 680] },  // 姆克鸟
+                    { id: 400, weight: 30, levelRange: [661, 680] },  // 大尾狸
+                    { id: 402, weight: 20, levelRange: [661, 680] },  // 音箱蟀
+                    { id: 404, weight: 15, levelRange: [661, 680] },  // 勒克猫
+                
+                
+                    { id: 398, weight: 35, levelRange: [661, 680] },  // 姆克鹰
+                    { id: 405, weight: 15, levelRange: [661, 680] },  // 伦琴猫
                 ]
             },
             {
@@ -1119,6 +1614,17 @@ const REGIONS = {
                     { id: 406, weight: 20, levelRange: [681, 700] },  // 含羞苞
                     { id: 399, weight: 20, levelRange: [681, 700] },  // 大牙狸
                     { id: 387, weight: 15, levelRange: [681, 700] },  // 草苗龟（稀有）
+                    { id: 397, weight: 25, levelRange: [681, 700] },  // 姆克鸟
+                    { id: 404, weight: 20, levelRange: [681, 700] },  // 勒克猫
+                    { id: 315, weight: 20, levelRange: [681, 700] },  // 毒蔷薇
+                    { id: 400, weight: 20, levelRange: [681, 700] },  // 大尾狸
+                    { id: 388, weight: 15, levelRange: [681, 700] },  // 林龟
+                
+                
+                    { id: 398, weight: 25, levelRange: [681, 700] },  // 姆克鹰
+                    { id: 405, weight: 20, levelRange: [681, 700] },  // 伦琴猫
+                    { id: 407, weight: 20, levelRange: [681, 700] },  // 罗丝雷朵
+                    { id: 389, weight: 15, levelRange: [681, 700] },  // 土台龟
                 ]
             },
             {
@@ -1133,6 +1639,17 @@ const REGIONS = {
                     { id: 396, weight: 18, levelRange: [701, 720] },  // 姆克儿
                     { id: 412, weight: 10, levelRange: [701, 720] },  // 结草儿
                     { id: 390, weight: 10, levelRange: [701, 720] },  // 小火焰猴（稀有）
+                    { id: 315, weight: 22, levelRange: [701, 720] },  // 毒蔷薇
+                    { id: 402, weight: 20, levelRange: [701, 720] },  // 音箱蟀
+                    { id: 419, weight: 20, levelRange: [701, 720] },  // 浮潜鼬
+                    { id: 397, weight: 18, levelRange: [701, 720] },  // 姆克鸟
+                    { id: 413, weight: 10, levelRange: [701, 720] },  // 结草贵妇
+                    { id: 391, weight: 10, levelRange: [701, 720] },  // 猛火猴
+                
+                
+                    { id: 407, weight: 22, levelRange: [701, 720] },  // 罗丝雷朵
+                    { id: 398, weight: 18, levelRange: [701, 720] },  // 姆克鹰
+                    { id: 392, weight: 10, levelRange: [701, 720] },  // 烈焰猴
                 ]
             },
             {
@@ -1147,6 +1664,17 @@ const REGIONS = {
                     { id: 410, weight: 15, levelRange: [721, 740] },  // 盾甲龙
                     { id: 393, weight: 10, levelRange: [721, 740] },  // 波加曼（稀有）
                     { id: 436, weight: 10, levelRange: [721, 740] },  // 铜镜怪
+                    { id: 42, weight: 25, levelRange: [721, 740] },  // 大嘴蝠
+                    { id: 75, weight: 20, levelRange: [721, 740] },  // 隆隆石
+                    { id: 409, weight: 20, levelRange: [721, 740] },  // 战槌龙
+                    { id: 411, weight: 15, levelRange: [721, 740] },  // 护城龙
+                    { id: 394, weight: 10, levelRange: [721, 740] },  // 波皇子
+                    { id: 437, weight: 10, levelRange: [721, 740] },  // 青铜钟
+                
+                
+                    { id: 169, weight: 25, levelRange: [721, 740] },  // 叉字蝠
+                    { id: 76, weight: 20, levelRange: [721, 740] },  // 隆隆岩
+                    { id: 395, weight: 10, levelRange: [721, 740] },  // 帝王拿波
                 ]
             },
             {
@@ -1162,6 +1690,13 @@ const REGIONS = {
                     { id: 415, weight: 10, levelRange: [741, 760] },  // 三蜜蜂
                     { id: 414, weight: 10, levelRange: [741, 760] },  // 绅士蛾
                     { id: 458, weight: 8, levelRange: [741, 760] },   // 小球飞鱼
+                    { id: 419, weight: 22, levelRange: [741, 760] },  // 浮潜鼬
+                    { id: 423, weight: 22, levelRange: [741, 760] },  // 海兔兽
+                    { id: 421, weight: 18, levelRange: [741, 760] },  // 樱花儿
+                    { id: 398, weight: 18, levelRange: [741, 760] },  // 姆克鹰
+                    { id: 416, weight: 10, levelRange: [741, 760] },  // 蜂女王
+                    { id: 226, weight: 8, levelRange: [741, 760] },  // 巨翅飞鱼
+                
                 ]
             },
             {
@@ -1178,6 +1713,15 @@ const REGIONS = {
                     { id: 442, weight: 10, levelRange: [761, 780] },  // 花岩怪（稀有）
                     { id: 440, weight: 10, levelRange: [761, 780] },  // 小福蛋
                     { id: 417, weight: 8, levelRange: [761, 780] },  // 帕奇利兹
+                    { id: 315, weight: 20, levelRange: [761, 780] },  // 毒蔷薇
+                    { id: 413, weight: 15, levelRange: [761, 780] },  // 结草贵妇
+                    { id: 416, weight: 15, levelRange: [761, 780] },  // 蜂女王
+                    { id: 426, weight: 15, levelRange: [761, 780] },  // 附和气球
+                    { id: 113, weight: 10, levelRange: [761, 780] },  // 吉利蛋
+                
+                
+                    { id: 407, weight: 20, levelRange: [761, 780] },  // 罗丝雷朵
+                    { id: 242, weight: 10, levelRange: [761, 780] },  // 幸福蛋
                 ]
             },
             {
@@ -1192,6 +1736,13 @@ const REGIONS = {
                     { id: 432, weight: 15, levelRange: [781, 800] },  // 东施喵
                     { id: 431, weight: 15, levelRange: [781, 800] },  // 魅力喵
                     { id: 433, weight: 10, levelRange: [781, 800] },  // 铃铛响
+                    { id: 435, weight: 22, levelRange: [781, 800] },  // 坦克臭鼬
+                    { id: 404, weight: 20, levelRange: [781, 800] },  // 勒克猫
+                    { id: 398, weight: 18, levelRange: [781, 800] },  // 姆克鹰
+                    { id: 358, weight: 10, levelRange: [781, 800] },  // 风铃铃
+                
+                
+                    { id: 405, weight: 20, levelRange: [781, 800] },  // 伦琴猫
                 ]
             },
             {
@@ -1206,6 +1757,18 @@ const REGIONS = {
                     { id: 438, weight: 17, levelRange: [801, 820] },  // 盆才怪
                     { id: 439, weight: 15, levelRange: [801, 820] },  // 魔尼尼
                     { id: 443, weight: 12, levelRange: [801, 820] },  // 圆陆鲨（稀有）
+                    { id: 75, weight: 20, levelRange: [801, 820] },  // 隆隆石
+                    { id: 42, weight: 18, levelRange: [801, 820] },  // 大嘴蝠
+                    { id: 437, weight: 18, levelRange: [801, 820] },  // 青铜钟
+                    { id: 185, weight: 17, levelRange: [801, 820] },  // 胡说树
+                    { id: 122, weight: 15, levelRange: [801, 820] },  // 魔墙人偶
+                    { id: 444, weight: 12, levelRange: [801, 820] },  // 尖牙陆鲨
+                
+                
+                    { id: 76, weight: 20, levelRange: [801, 820] },  // 隆隆岩
+                    { id: 169, weight: 18, levelRange: [801, 820] },  // 叉字蝠
+                    { id: 866, weight: 15, levelRange: [801, 820] },  // 踏冰人偶
+                    { id: 445, weight: 12, levelRange: [801, 820] },  // 烈咬陆鲨
                 ]
             },
             {
@@ -1221,6 +1784,14 @@ const REGIONS = {
                     { id: 440, weight: 12, levelRange: [821, 840] },  // 小福蛋
                     { id: 442, weight: 8, levelRange: [821, 840] },   // 花岩怪（稀有）
                     { id: 429, weight: 6, levelRange: [840, 840] },   // 梦妖魔（稀有）
+                    { id: 432, weight: 20, levelRange: [821, 840] },  // 东施喵
+                    { id: 398, weight: 18, levelRange: [821, 840] },  // 姆克鹰
+                    { id: 426, weight: 18, levelRange: [821, 840] },  // 附和气球
+                    { id: 428, weight: 18, levelRange: [821, 840] },  // 长耳兔
+                    { id: 113, weight: 12, levelRange: [821, 840] },  // 吉利蛋
+                
+                
+                    { id: 242, weight: 12, levelRange: [821, 840] },  // 幸福蛋
                 ]
             },
             {
@@ -1235,6 +1806,13 @@ const REGIONS = {
                     { id: 425, weight: 17, levelRange: [841, 860] },  // 飘飘球
                     { id: 200, weight: 15, levelRange: [841, 860] },  // 梦妖
                     { id: 442, weight: 10, levelRange: [841, 860] },  // 花岩怪（稀有）
+                    { id: 94, weight: 18, levelRange: [841, 860] },  // 耿鬼
+                    { id: 356, weight: 18, levelRange: [841, 860] },  // 彷徨夜灵
+                    { id: 426, weight: 17, levelRange: [841, 860] },  // 附和气球
+                    { id: 429, weight: 15, levelRange: [841, 860] },  // 梦妖魔
+                
+                
+                    { id: 477, weight: 18, levelRange: [841, 860] },  // 黑夜魔灵
                 ]
             },
             {
@@ -1249,6 +1827,10 @@ const REGIONS = {
                     { id: 419, weight: 16, levelRange: [861, 880] },  // 浮潜鼬
                     { id: 433, weight: 15, levelRange: [861, 880] },  // 铃铛响
                     { id: 441, weight: 15, levelRange: [861, 880] },  // 聒噪鸟
+                    { id: 398, weight: 18, levelRange: [861, 880] },  // 姆克鹰
+                    { id: 435, weight: 18, levelRange: [861, 880] },  // 坦克臭鼬
+                    { id: 358, weight: 15, levelRange: [861, 880] },  // 风铃铃
+                
                 ]
             },
             {
@@ -1263,6 +1845,12 @@ const REGIONS = {
                     { id: 449, weight: 15, levelRange: [881, 900] },  // 沙河马
                     { id: 455, weight: 15, levelRange: [881, 900] },  // 尖牙笼（稀有）
                     { id: 415, weight: 13, levelRange: [881, 900] },  // 三蜜蜂
+                    { id: 454, weight: 22, levelRange: [881, 900] },  // 毒骷蛙
+                    { id: 423, weight: 20, levelRange: [881, 900] },  // 海兔兽
+                    { id: 398, weight: 15, levelRange: [881, 900] },  // 姆克鹰
+                    { id: 450, weight: 15, levelRange: [881, 900] },  // 河马兽
+                    { id: 416, weight: 13, levelRange: [881, 900] },  // 蜂女王
+                
                 ]
             },
             {
@@ -1278,6 +1866,9 @@ const REGIONS = {
                     { id: 400, weight: 12, levelRange: [901, 920] },  // 大尾狸
                     { id: 416, weight: 12, levelRange: [901, 920] },  // 蜂女王（稀有）
                     { id: 454, weight: 10, levelRange: [901, 920] },  // 毒骷蛙（稀有）
+                    { id: 452, weight: 18, levelRange: [901, 920] },  // 龙王蝎
+                    { id: 450, weight: 15, levelRange: [901, 920] },  // 河马兽
+                
                 ]
             },
             {
@@ -1293,6 +1884,10 @@ const REGIONS = {
                     { id: 435, weight: 12, levelRange: [921, 940] },  // 坦克臭鼬
                     { id: 450, weight: 10, levelRange: [921, 940] },  // 河马兽（稀有）
                     { id: 446, weight: 7, levelRange: [921, 940] },   // 小卡比兽（稀有）
+                    { id: 454, weight: 18, levelRange: [921, 940] },  // 毒骷蛙
+                    { id: 405, weight: 15, levelRange: [921, 940] },  // 伦琴猫
+                    { id: 143, weight: 7, levelRange: [921, 940] },  // 卡比兽
+                
                 ]
             },
             {
@@ -1307,6 +1902,10 @@ const REGIONS = {
                     { id: 434, weight: 18, levelRange: [941, 960] },  // 臭鼬噗
                     { id: 428, weight: 12, levelRange: [941, 960] },  // 长耳兔（稀有）
                     { id: 448, weight: 12, levelRange: [941, 960] },  // 路卡利欧（稀有）
+                    { id: 405, weight: 22, levelRange: [941, 960] },  // 伦琴猫
+                    { id: 398, weight: 18, levelRange: [941, 960] },  // 姆克鹰
+                    { id: 435, weight: 18, levelRange: [941, 960] },  // 坦克臭鼬
+                
                 ]
             },
             {
@@ -1323,6 +1922,15 @@ const REGIONS = {
                     { id: 408, weight: 10, levelRange: [961, 980] },  // 头盖龙
                     { id: 410, weight: 10, levelRange: [961, 980] },  // 盾甲龙
                     { id: 482, weight: 3, levelRange: [980, 980] },   // 亚克诺姆（传说）
+                    { id: 75, weight: 18, levelRange: [961, 980] },  // 隆隆石
+                    { id: 448, weight: 15, levelRange: [961, 980] },  // 路卡利欧
+                    { id: 444, weight: 12, levelRange: [961, 980] },  // 尖牙陆鲨
+                    { id: 409, weight: 10, levelRange: [961, 980] },  // 战槌龙
+                    { id: 411, weight: 10, levelRange: [961, 980] },  // 护城龙
+                
+                
+                    { id: 76, weight: 18, levelRange: [961, 980] },  // 隆隆岩
+                    { id: 445, weight: 12, levelRange: [961, 980] },  // 烈咬陆鲨
                 ]
             },
             {
@@ -1337,6 +1945,11 @@ const REGIONS = {
                     { id: 397, weight: 17, levelRange: [981, 1000] },  // 姆克鸟
                     { id: 461, weight: 10, levelRange: [981, 1000] },  // 玛狃拉（稀有）
                     { id: 460, weight: 10, levelRange: [981, 1000] },  // 暴雪王（稀有）
+                    { id: 221, weight: 18, levelRange: [981, 1000] },  // 长毛猪
+                    { id: 398, weight: 17, levelRange: [981, 1000] },  // 姆克鹰
+                
+                
+                    { id: 473, weight: 18, levelRange: [981, 1000] },  // 象牙猪
                 ]
             },
             {
@@ -1369,6 +1982,8 @@ const REGIONS = {
                     { id: 456, weight: 10, levelRange: [1021, 1040] },  // 荧光鱼
                     { id: 479, weight: 7, levelRange: [1040, 1040] },   // 洛托姆（稀有）
                     { id: 489, weight: 1, levelRange: [1040, 1040] },   // 霏欧纳（传说）
+                    { id: 490, weight: 1, levelRange: [1040, 1045] },  // 玛纳霏
+                
                 ]
             },
             {
@@ -1385,6 +2000,8 @@ const REGIONS = {
                     { id: 485, weight: 7, levelRange: [1059, 1060] },   // 席多蓝恩（传说）
                     { id: 483, weight: 2, levelRange: [1060, 1060] },   // 帝牙卢卡（传说）
                     { id: 484, weight: 2, levelRange: [1060, 1060] },   // 帕路奇亚（传说）
+                    { id: 445, weight: 20, levelRange: [1041, 1060] },  // 烈咬陆鲨
+                
                 ]
             },
             {
@@ -1471,6 +2088,14 @@ const REGIONS = {
                     { id: 519, weight: 30, levelRange: [1141, 1165] },  // 豆豆鸽
                     { id: 506, weight: 20, levelRange: [1141, 1165] },  // 小约克
                     { id: 509, weight: 15, levelRange: [1141, 1165] },  // 扒手猫
+                    { id: 505, weight: 35, levelRange: [1141, 1165] },  // 步哨鼠
+                    { id: 520, weight: 30, levelRange: [1141, 1165] },  // 咕咕鸽
+                    { id: 507, weight: 20, levelRange: [1141, 1165] },  // 哈约克
+                    { id: 510, weight: 15, levelRange: [1141, 1165] },  // 酷豹
+                
+                
+                    { id: 521, weight: 30, levelRange: [1141, 1165] },  // 高傲雉鸡
+                    { id: 508, weight: 20, levelRange: [1141, 1165] },  // 长毛狗
                 ]
             },
             {
@@ -1485,6 +2110,15 @@ const REGIONS = {
                     { id: 511, weight: 12, levelRange: [1166, 1190] },  // 花椰猴
                     { id: 513, weight: 12, levelRange: [1166, 1190] },  // 爆香猴
                     { id: 515, weight: 11, levelRange: [1166, 1190] },  // 冷水猴
+                    { id: 507, weight: 25, levelRange: [1166, 1190] },  // 哈约克
+                    { id: 505, weight: 20, levelRange: [1166, 1190] },  // 步哨鼠
+                    { id: 510, weight: 20, levelRange: [1166, 1190] },  // 酷豹
+                    { id: 512, weight: 12, levelRange: [1166, 1190] },  // 花椰猿
+                    { id: 514, weight: 12, levelRange: [1166, 1190] },  // 爆香猿
+                    { id: 516, weight: 11, levelRange: [1166, 1190] },  // 冷水猿
+                
+                
+                    { id: 508, weight: 25, levelRange: [1166, 1190] },  // 长毛狗
                 ]
             },
             {
@@ -1499,6 +2133,18 @@ const REGIONS = {
                     { id: 519, weight: 15, levelRange: [1191, 1215] },  // 豆豆鸽
                     { id: 546, weight: 10, levelRange: [1191, 1215] },  // 木棉球
                     { id: 495, weight: 10, levelRange: [1191, 1215] },  // 藤藤蛇（稀有）
+                    { id: 518, weight: 25, levelRange: [1191, 1215] },  // 梦梦蚀
+                    { id: 544, weight: 20, levelRange: [1191, 1215] },  // 车轮球
+                    { id: 541, weight: 20, levelRange: [1191, 1215] },  // 宝包茧
+                    { id: 520, weight: 15, levelRange: [1191, 1215] },  // 咕咕鸽
+                    { id: 547, weight: 10, levelRange: [1191, 1215] },  // 风妖精
+                    { id: 496, weight: 10, levelRange: [1191, 1215] },  // 青藤蛇
+                
+                
+                    { id: 545, weight: 20, levelRange: [1191, 1215] },  // 蜈蚣王
+                    { id: 542, weight: 20, levelRange: [1191, 1215] },  // 保姆虫
+                    { id: 521, weight: 15, levelRange: [1191, 1215] },  // 高傲雉鸡
+                    { id: 497, weight: 10, levelRange: [1191, 1215] },  // 君主蛇
                 ]
             },
             {
@@ -1514,6 +2160,16 @@ const REGIONS = {
                     { id: 505, weight: 15, levelRange: [1216, 1240] },  // 步哨鼠
                     { id: 550, weight: 12, levelRange: [1216, 1240] },  // 野蛮鲈鱼
                     { id: 498, weight: 10, levelRange: [1216, 1240] },  // 暖暖猪（稀有）
+                    { id: 523, weight: 22, levelRange: [1216, 1240] },  // 雷电斑马
+                    { id: 521, weight: 20, levelRange: [1216, 1240] },  // 高傲雉鸡
+                    { id: 549, weight: 18, levelRange: [1216, 1240] },  // 裙儿小姐
+                    { id: 536, weight: 15, levelRange: [1216, 1240] },  // 蓝蟾蜍
+                    { id: 902, weight: 12, levelRange: [1216, 1240] },  // 幽尾玄鱼
+                    { id: 499, weight: 10, levelRange: [1216, 1240] },  // 炒炒猪
+                
+                
+                    { id: 537, weight: 15, levelRange: [1216, 1240] },  // 蟾蜍王
+                    { id: 500, weight: 10, levelRange: [1216, 1240] },  // 炎武王
                 ]
             },
             {
@@ -1528,6 +2184,18 @@ const REGIONS = {
                     { id: 535, weight: 15, levelRange: [1241, 1265] },  // 圆蝌蚪
                     { id: 529, weight: 10, levelRange: [1241, 1265] },  // 螺钉地鼠
                     { id: 501, weight: 10, levelRange: [1241, 1265] },  // 水水獭（稀有）
+                    { id: 525, weight: 25, levelRange: [1241, 1265] },  // 地幔岩
+                    { id: 533, weight: 22, levelRange: [1241, 1265] },  // 铁骨土人
+                    { id: 528, weight: 18, levelRange: [1241, 1265] },  // 心蝙蝠
+                    { id: 536, weight: 15, levelRange: [1241, 1265] },  // 蓝蟾蜍
+                    { id: 530, weight: 10, levelRange: [1241, 1265] },  // 龙头地鼠
+                    { id: 502, weight: 10, levelRange: [1241, 1265] },  // 双刃丸
+                
+                
+                    { id: 526, weight: 25, levelRange: [1241, 1265] },  // 庞岩怪
+                    { id: 534, weight: 22, levelRange: [1241, 1265] },  // 修建老匠
+                    { id: 537, weight: 15, levelRange: [1241, 1265] },  // 蟾蜍王
+                    { id: 503, weight: 10, levelRange: [1241, 1265] },  // 大剑鬼
                 ]
             },
             {
@@ -1542,6 +2210,14 @@ const REGIONS = {
                     { id: 557, weight: 15, levelRange: [1266, 1290] },  // 石居蟹
                     { id: 572, weight: 15, levelRange: [1266, 1290] },  // 泡沫栗鼠
                     { id: 570, weight: 12, levelRange: [1266, 1290] },  // 索罗亚（稀有）
+                    { id: 552, weight: 25, levelRange: [1266, 1290] },  // 混混鳄
+                    { id: 555, weight: 18, levelRange: [1266, 1290] },  // 达摩狒狒
+                    { id: 558, weight: 15, levelRange: [1266, 1290] },  // 岩殿居蟹
+                    { id: 573, weight: 15, levelRange: [1266, 1290] },  // 奇诺栗鼠
+                    { id: 571, weight: 12, levelRange: [1266, 1290] },  // 索罗亚克
+                
+                
+                    { id: 553, weight: 25, levelRange: [1266, 1290] },  // 流氓鳄
                 ]
             },
             {
@@ -1557,6 +2233,16 @@ const REGIONS = {
                     { id: 585, weight: 15, levelRange: [1291, 1315] },  // 四季鹿
                     { id: 636, weight: 10, levelRange: [1291, 1315] },  // 燃烧虫（稀有）
                     { id: 531, weight: 7, levelRange: [1291, 1315] },   // 差不多娃娃（稀有）
+                    { id: 541, weight: 20, levelRange: [1291, 1315] },  // 宝包茧
+                    { id: 544, weight: 18, levelRange: [1291, 1315] },  // 车轮球
+                    { id: 547, weight: 15, levelRange: [1291, 1315] },  // 风妖精
+                    { id: 549, weight: 15, levelRange: [1291, 1315] },  // 裙儿小姐
+                    { id: 586, weight: 15, levelRange: [1291, 1315] },  // 萌芽鹿
+                    { id: 637, weight: 10, levelRange: [1291, 1315] },  // 火神蛾
+                
+                
+                    { id: 542, weight: 20, levelRange: [1291, 1315] },  // 保姆虫
+                    { id: 545, weight: 18, levelRange: [1291, 1315] },  // 蜈蚣王
                 ]
             },
             {
@@ -1572,6 +2258,12 @@ const REGIONS = {
                     { id: 507, weight: 13, levelRange: [1316, 1340] },  // 哈约克
                     { id: 594, weight: 10, levelRange: [1316, 1340] },  // 保姆曼波
                     { id: 587, weight: 10, levelRange: [1316, 1340] },  // 电飞鼠（稀有）
+                    { id: 521, weight: 22, levelRange: [1316, 1340] },  // 高傲雉鸡
+                    { id: 581, weight: 22, levelRange: [1316, 1340] },  // 舞天鹅
+                    { id: 569, weight: 18, levelRange: [1316, 1340] },  // 灰尘山
+                    { id: 596, weight: 15, levelRange: [1316, 1340] },  // 电蜘蛛
+                    { id: 508, weight: 13, levelRange: [1316, 1340] },  // 长毛狗
+                
                 ]
             },
             {
@@ -1587,6 +2279,14 @@ const REGIONS = {
                     { id: 538, weight: 12, levelRange: [1341, 1365] },  // 投摔鬼
                     { id: 559, weight: 10, levelRange: [1341, 1365] },  // 滑滑小子
                     { id: 574, weight: 7, levelRange: [1341, 1365] },   // 哥德宝宝（稀有）
+                    { id: 573, weight: 18, levelRange: [1341, 1365] },  // 奇诺栗鼠
+                    { id: 596, weight: 18, levelRange: [1341, 1365] },  // 电蜘蛛
+                    { id: 569, weight: 15, levelRange: [1341, 1365] },  // 灰尘山
+                    { id: 560, weight: 10, levelRange: [1341, 1365] },  // 头巾混混
+                    { id: 575, weight: 7, levelRange: [1341, 1365] },  // 哥德小童
+                
+                
+                    { id: 576, weight: 7, levelRange: [1341, 1365] },  // 哥德小姐
                 ]
             },
             {
@@ -1603,6 +2303,15 @@ const REGIONS = {
                     { id: 564, weight: 10, levelRange: [1366, 1390] },  // 原盖海龟（稀有）
                     { id: 566, weight: 8, levelRange: [1366, 1390] },   // 始祖小鸟（稀有）
                     { id: 618, weight: 5, levelRange: [1366, 1390] },   // 泥巴鱼（稀有）
+                    { id: 552, weight: 20, levelRange: [1366, 1390] },  // 混混鳄
+                    { id: 563, weight: 15, levelRange: [1366, 1390] },  // 死神棺
+                    { id: 623, weight: 15, levelRange: [1366, 1390] },  // 泥偶巨人
+                    { id: 555, weight: 12, levelRange: [1366, 1390] },  // 达摩狒狒
+                    { id: 565, weight: 10, levelRange: [1366, 1390] },  // 肋骨海龟
+                    { id: 567, weight: 8, levelRange: [1366, 1390] },  // 始祖大鸟
+                
+                
+                    { id: 553, weight: 20, levelRange: [1366, 1390] },  // 流氓鳄
                 ]
             },
             {
@@ -1618,6 +2327,18 @@ const REGIONS = {
                     { id: 590, weight: 15, levelRange: [1391, 1415] },  // 哎呀球菇
                     { id: 597, weight: 10, levelRange: [1391, 1415] },  // 种子铁球（稀有）
                     { id: 607, weight: 7, levelRange: [1391, 1415] },   // 烛光灵（稀有）
+                    { id: 586, weight: 20, levelRange: [1391, 1415] },  // 萌芽鹿
+                    { id: 578, weight: 18, levelRange: [1391, 1415] },  // 双卵细胞球
+                    { id: 537, weight: 15, levelRange: [1391, 1415] },  // 蟾蜍王
+                    { id: 600, weight: 15, levelRange: [1391, 1415] },  // 齿轮组
+                    { id: 591, weight: 15, levelRange: [1391, 1415] },  // 败露球菇
+                    { id: 598, weight: 10, levelRange: [1391, 1415] },  // 坚果哑铃
+                    { id: 608, weight: 7, levelRange: [1391, 1415] },  // 灯火幽灵
+                
+                
+                    { id: 579, weight: 18, levelRange: [1391, 1415] },  // 人造细胞卵
+                    { id: 601, weight: 15, levelRange: [1391, 1415] },  // 齿轮怪
+                    { id: 609, weight: 7, levelRange: [1391, 1415] },  // 水晶灯火灵
                 ]
             },
             {
@@ -1633,6 +2354,17 @@ const REGIONS = {
                     { id: 527, weight: 12, levelRange: [1416, 1440] },  // 滚滚蝙蝠
                     { id: 588, weight: 10, levelRange: [1416, 1440] },  // 盖盖虫（稀有）
                     { id: 616, weight: 5, levelRange: [1416, 1440] },   // 小嘴蜗（稀有）
+                    { id: 600, weight: 22, levelRange: [1416, 1440] },  // 齿轮组
+                    { id: 603, weight: 18, levelRange: [1416, 1440] },  // 麻麻鳗
+                    { id: 526, weight: 18, levelRange: [1416, 1440] },  // 庞岩怪
+                    { id: 530, weight: 15, levelRange: [1416, 1440] },  // 龙头地鼠
+                    { id: 528, weight: 12, levelRange: [1416, 1440] },  // 心蝙蝠
+                    { id: 589, weight: 10, levelRange: [1416, 1440] },  // 骑士蜗牛
+                    { id: 617, weight: 5, levelRange: [1416, 1440] },  // 敏捷虫
+                
+                
+                    { id: 601, weight: 22, levelRange: [1416, 1440] },  // 齿轮怪
+                    { id: 604, weight: 18, levelRange: [1416, 1440] },  // 麻麻鳗鱼王
                 ]
             },
             {
@@ -1648,6 +2380,11 @@ const REGIONS = {
                     { id: 569, weight: 15, levelRange: [1441, 1465] },  // 灰尘山
                     { id: 582, weight: 10, levelRange: [1441, 1465] },  // 迷你冰（稀有）
                     { id: 629, weight: 10, levelRange: [1441, 1465] },  // 秃鹰丫头
+                    { id: 583, weight: 10, levelRange: [1441, 1465] },  // 多多冰
+                    { id: 630, weight: 10, levelRange: [1441, 1465] },  // 秃鹰娜
+                
+                
+                    { id: 584, weight: 10, levelRange: [1441, 1465] },  // 双倍多多冰
                 ]
             },
             {
@@ -1663,6 +2400,11 @@ const REGIONS = {
                     { id: 528, weight: 12, levelRange: [1466, 1490] },  // 心蝙蝠
                     { id: 605, weight: 10, levelRange: [1466, 1490] },  // 小灰怪
                     { id: 569, weight: 10, levelRange: [1466, 1490] },  // 灰尘山
+                    { id: 593, weight: 20, levelRange: [1466, 1490] },  // 胖嘟嘟
+                    { id: 563, weight: 18, levelRange: [1466, 1490] },  // 死神棺
+                    { id: 609, weight: 15, levelRange: [1466, 1490] },  // 水晶灯火灵
+                    { id: 606, weight: 10, levelRange: [1466, 1490] },  // 大宇怪
+                
                 ]
             },
             {
@@ -1680,6 +2422,8 @@ const REGIONS = {
                     { id: 591, weight: 10, levelRange: [1491, 1515] },  // 败露球菇
                     { id: 606, weight: 7, levelRange: [1491, 1515] },   // 大宇怪（稀有）
                     { id: 642, weight: 3, levelRange: [1515, 1515] },   // 雷电云（传说·风云神）
+                    { id: 614, weight: 18, levelRange: [1491, 1515] },  // 冻原熊
+                
                 ]
             },
             {
@@ -1696,6 +2440,11 @@ const REGIONS = {
                     { id: 631, weight: 10, levelRange: [1516, 1540] },  // 熔蚁兽（稀有）
                     { id: 632, weight: 10, levelRange: [1516, 1540] },  // 铁蚁（稀有）
                     { id: 645, weight: 3, levelRange: [1540, 1540] },   // 土地云（传说·风云神）
+                    { id: 614, weight: 15, levelRange: [1516, 1540] },  // 冻原熊
+                    { id: 625, weight: 12, levelRange: [1516, 1540] },  // 劈斩司令
+                
+                
+                    { id: 983, weight: 12, levelRange: [1516, 1540] },  // 仆刀将军
                 ]
             },
             {
@@ -1713,6 +2462,12 @@ const REGIONS = {
                     { id: 626, weight: 8, levelRange: [1541, 1565] },   // 爆炸头水牛（稀有）
                     { id: 610, weight: 5, levelRange: [1541, 1565] },   // 牙牙（稀有）
                     { id: 647, weight: 2, levelRange: [1565, 1565] },   // 凯路迪欧（幻之宝可梦）
+                    { id: 553, weight: 18, levelRange: [1541, 1565] },  // 流氓鳄
+                    { id: 620, weight: 12, levelRange: [1541, 1565] },  // 师父鼬
+                    { id: 611, weight: 5, levelRange: [1541, 1565] },  // 斧牙龙
+                
+                
+                    { id: 612, weight: 5, levelRange: [1541, 1565] },  // 双斧战龙
                 ]
             },
             {
@@ -1731,6 +2486,12 @@ const REGIONS = {
                     { id: 633, weight: 8, levelRange: [1566, 1590] },   // 单首龙（稀有）
                     { id: 638, weight: 3, levelRange: [1590, 1590] },   // 勾帕路翁（传说）
                     { id: 639, weight: 2, levelRange: [1590, 1590] },   // 代拉基翁（传说）
+                    { id: 611, weight: 20, levelRange: [1566, 1590] },  // 斧牙龙
+                    { id: 634, weight: 8, levelRange: [1566, 1590] },  // 双首暴龙
+                
+                
+                    { id: 612, weight: 20, levelRange: [1566, 1590] },  // 双斧战龙
+                    { id: 635, weight: 8, levelRange: [1566, 1590] },  // 三首恶龙
                 ]
             },
             {
@@ -1748,6 +2509,9 @@ const REGIONS = {
                     { id: 596, weight: 10, levelRange: [1591, 1615] },  // 电蜘蛛
                     { id: 640, weight: 3, levelRange: [1615, 1615] },   // 毕力吉翁（传说）
                     { id: 641, weight: 3, levelRange: [1615, 1615] },   // 龙卷云（传说）
+                    { id: 628, weight: 12, levelRange: [1591, 1615] },  // 勇士雄鹰
+                    { id: 630, weight: 10, levelRange: [1591, 1615] },  // 秃鹰娜
+                
                 ]
             },
             {
@@ -1766,6 +2530,10 @@ const REGIONS = {
                     { id: 628, weight: 8, levelRange: [1616, 1640] },   // 勇士雄鹰（稀有）
                     { id: 630, weight: 4, levelRange: [1616, 1640] },   // 秃鹰娜（稀有）
                     { id: 648, weight: 2, levelRange: [1640, 1640] },   // 美洛耶塔（幻之宝可梦）
+                    { id: 612, weight: 16, levelRange: [1616, 1640] },  // 双斧战龙
+                    { id: 983, weight: 14, levelRange: [1616, 1640] },  // 仆刀将军
+                    { id: 635, weight: 10, levelRange: [1616, 1640] },  // 三首恶龙
+                
                 ]
             },
             {
@@ -1818,6 +2586,8 @@ const REGIONS = {
                     { id: 628, weight: 8, levelRange: [1691, 1715] },   // 勇士雄鹰
                     { id: 494, weight: 2, levelRange: [1715, 1715] },   // 比克提尼（幻之宝可梦）
                     { id: 649, weight: 1, levelRange: [1664, 1665] },   // 盖诺赛克特（幻之宝可梦）
+                    { id: 983, weight: 10, levelRange: [1691, 1715] },  // 仆刀将军
+                
                 ]
             },
         ]
@@ -1840,6 +2610,17 @@ const REGIONS = {
                     { id: 664, weight: 20, levelRange: [1716, 1745] },  // 粉蝶虫
                     { id: 650, weight: 15, levelRange: [1716, 1745] },  // 哈力栗
                     { id: 656, weight: 10, levelRange: [1716, 1745] },  // 呱呱泡蛙（稀有）
+                    { id: 660, weight: 30, levelRange: [1716, 1745] },  // 掘地兔
+                    { id: 662, weight: 25, levelRange: [1716, 1745] },  // 火箭雀
+                    { id: 665, weight: 20, levelRange: [1716, 1745] },  // 粉蝶蛹
+                    { id: 651, weight: 15, levelRange: [1716, 1745] },  // 胖胖哈力
+                    { id: 657, weight: 10, levelRange: [1716, 1745] },  // 呱头蛙
+                
+                
+                    { id: 663, weight: 25, levelRange: [1716, 1745] },  // 烈箭鹰
+                    { id: 666, weight: 20, levelRange: [1716, 1745] },  // 彩粉蝶
+                    { id: 652, weight: 15, levelRange: [1716, 1745] },  // 布里卡隆
+                    { id: 658, weight: 10, levelRange: [1716, 1745] },  // 甲贺忍蛙
                 ]
             },
             {
@@ -1854,6 +2635,13 @@ const REGIONS = {
                     { id: 659, weight: 15, levelRange: [1746, 1775] },  // 掘掘兔
                     { id: 653, weight: 10, levelRange: [1746, 1775] },  // 火狐狸（稀有）
                     { id: 666, weight: 10, levelRange: [1746, 1775] },  // 彩粉蝶（稀有）
+                    { id: 662, weight: 20, levelRange: [1746, 1775] },  // 火箭雀
+                    { id: 660, weight: 15, levelRange: [1746, 1775] },  // 掘地兔
+                    { id: 654, weight: 10, levelRange: [1746, 1775] },  // 长尾火狐
+                
+                
+                    { id: 663, weight: 20, levelRange: [1746, 1775] },  // 烈箭鹰
+                    { id: 655, weight: 10, levelRange: [1746, 1775] },  // 妖火红狐
                 ]
             },
             {
@@ -1868,6 +2656,11 @@ const REGIONS = {
                     { id: 661, weight: 15, levelRange: [1776, 1805] },  // 小箭雀
                     { id: 662, weight: 10, levelRange: [1776, 1805] },  // 火箭雀
                     { id: 670, weight: 10, levelRange: [1776, 1805] },  // 花叶蒂（稀有）
+                    { id: 668, weight: 20, levelRange: [1776, 1805] },  // 火炎狮
+                    { id: 673, weight: 20, levelRange: [1776, 1805] },  // 坐骑山羊
+                    { id: 663, weight: 10, levelRange: [1776, 1805] },  // 烈箭鹰
+                    { id: 671, weight: 10, levelRange: [1776, 1805] },  // 花洁夫人
+                
                 ]
             },
             {
@@ -1882,6 +2675,14 @@ const REGIONS = {
                     { id: 661, weight: 15, levelRange: [1806, 1835] },  // 小箭雀
                     { id: 660, weight: 15, levelRange: [1806, 1835] },  // 掘地兔
                     { id: 650, weight: 10, levelRange: [1806, 1835] },  // 哈力栗（稀有）
+                    { id: 675, weight: 22, levelRange: [1806, 1835] },  // 霸道熊猫
+                    { id: 668, weight: 18, levelRange: [1806, 1835] },  // 火炎狮
+                    { id: 662, weight: 15, levelRange: [1806, 1835] },  // 火箭雀
+                    { id: 651, weight: 10, levelRange: [1806, 1835] },  // 胖胖哈力
+                
+                
+                    { id: 663, weight: 15, levelRange: [1806, 1835] },  // 烈箭鹰
+                    { id: 652, weight: 10, levelRange: [1806, 1835] },  // 布里卡隆
                 ]
             },
             {
@@ -1897,6 +2698,13 @@ const REGIONS = {
                     { id: 678, weight: 12, levelRange: [1836, 1865] },  // 超能妙喵
                     { id: 677, weight: 12, levelRange: [1836, 1865] },  // 妙喵
                     { id: 656, weight: 5, levelRange: [1836, 1865] },   // 呱呱泡蛙（稀有）
+                    { id: 673, weight: 18, levelRange: [1836, 1865] },  // 坐骑山羊
+                    { id: 675, weight: 18, levelRange: [1836, 1865] },  // 霸道熊猫
+                    { id: 663, weight: 15, levelRange: [1836, 1865] },  // 烈箭鹰
+                    { id: 657, weight: 5, levelRange: [1836, 1865] },  // 呱头蛙
+                
+                
+                    { id: 658, weight: 5, levelRange: [1836, 1865] },  // 甲贺忍蛙
                 ]
             },
             {
@@ -1911,6 +2719,11 @@ const REGIONS = {
                     { id: 694, weight: 15, levelRange: [1866, 1895] },  // 伞电蜥
                     { id: 680, weight: 14, levelRange: [1866, 1895] },  // 双剑鞘（稀有）
                     { id: 695, weight: 10, levelRange: [1866, 1895] },  // 光电伞蜥（稀有）
+                    { id: 42, weight: 18, levelRange: [1866, 1895] },  // 大嘴蝠
+                    { id: 681, weight: 14, levelRange: [1866, 1895] },  // 坚盾剑怪
+                
+                
+                    { id: 169, weight: 18, levelRange: [1866, 1895] },  // 叉字蝠
                 ]
             },
             {
@@ -1926,6 +2739,8 @@ const REGIONS = {
                     { id: 689, weight: 12, levelRange: [1896, 1925] },  // 龟足巨铠（稀有）
                     { id: 693, weight: 8, levelRange: [1896, 1925] },   // 钢炮臂虾（稀有）
                     { id: 687, weight: 5, levelRange: [1896, 1925] },   // 乌贼王（稀有）
+                    { id: 691, weight: 20, levelRange: [1896, 1925] },  // 毒藻龙
+                
                 ]
             },
             {
@@ -1955,6 +2770,14 @@ const REGIONS = {
                     { id: 694, weight: 12, levelRange: [1956, 1985] },  // 伞电蜥
                     { id: 680, weight: 8, levelRange: [1956, 1985] },   // 双剑鞘（稀有）
                     { id: 704, weight: 5, levelRange: [1956, 1985] },   // 黏黏宝（稀有）
+                    { id: 697, weight: 15, levelRange: [1956, 1985] },  // 怪颚龙
+                    { id: 699, weight: 15, levelRange: [1956, 1985] },  // 冰雪巨龙
+                    { id: 695, weight: 12, levelRange: [1956, 1985] },  // 光电伞蜥
+                    { id: 681, weight: 8, levelRange: [1956, 1985] },  // 坚盾剑怪
+                    { id: 705, weight: 5, levelRange: [1956, 1985] },  // 黏美儿
+                
+                
+                    { id: 706, weight: 5, levelRange: [1956, 1985] },  // 黏美龙
                 ]
             },
             {
@@ -1987,6 +2810,8 @@ const REGIONS = {
                     { id: 684, weight: 15, levelRange: [2016, 2045] },  // 绵绵泡芙
                     { id: 668, weight: 12, levelRange: [2016, 2045] },  // 火炎狮
                     { id: 683, weight: 5, levelRange: [2016, 2045] },   // 芳香精（稀有）
+                    { id: 685, weight: 15, levelRange: [2016, 2045] },  // 胖甜妮
+                
                 ]
             },
             {
@@ -2002,6 +2827,9 @@ const REGIONS = {
                     { id: 686, weight: 15, levelRange: [2046, 2075] },  // 好啦鱿
                     { id: 693, weight: 10, levelRange: [2046, 2075] },  // 钢炮臂虾（稀有）
                     { id: 685, weight: 5, levelRange: [2046, 2075] },   // 胖甜妮（稀有）
+                    { id: 689, weight: 17, levelRange: [2046, 2075] },  // 龟足巨铠
+                    { id: 687, weight: 15, levelRange: [2046, 2075] },  // 乌贼王
+                
                 ]
             },
             {
@@ -2032,6 +2860,8 @@ const REGIONS = {
                     { id: 710, weight: 15, levelRange: [2106, 2135] },  // 南瓜精
                     { id: 709, weight: 10, levelRange: [2106, 2135] },  // 朽木妖（稀有）
                     { id: 711, weight: 8, levelRange: [2106, 2135] },   // 南瓜怪人（稀有）
+                    { id: 706, weight: 15, levelRange: [2106, 2135] },  // 黏美龙
+                
                 ]
             },
             {
@@ -2125,6 +2955,8 @@ const REGIONS = {
                     { id: 668, weight: 10, levelRange: [2286, 2315] },  // 火炎狮
                     { id: 706, weight: 8, levelRange: [2286, 2315] },   // 黏美龙
                     { id: 714, weight: 4, levelRange: [2315, 2315] },   // 嗡蝠（稀有）
+                    { id: 715, weight: 4, levelRange: [2315, 2320] },  // 音波龙
+                
                 ]
             },
             {
@@ -2197,6 +3029,17 @@ const REGIONS = {
                     { id: 728, weight: 25, levelRange: [2411, 2460] },  // 球球海狮
                     { id: 731, weight: 15, levelRange: [2411, 2460] },  // 小笃儿
                     { id: 734, weight: 10, levelRange: [2411, 2460] },  // 猫鼬少
+                    { id: 723, weight: 25, levelRange: [2411, 2460] },  // 投羽枭
+                    { id: 726, weight: 25, levelRange: [2411, 2460] },  // 炎热喵
+                    { id: 729, weight: 25, levelRange: [2411, 2460] },  // 花漾海狮
+                    { id: 732, weight: 15, levelRange: [2411, 2460] },  // 喇叭啄鸟
+                    { id: 735, weight: 10, levelRange: [2411, 2460] },  // 猫鼬探长
+                
+                
+                    { id: 724, weight: 25, levelRange: [2411, 2460] },  // 狙射树枭
+                    { id: 727, weight: 25, levelRange: [2411, 2460] },  // 炽焰咆哮虎
+                    { id: 730, weight: 25, levelRange: [2411, 2460] },  // 西狮海壬
+                    { id: 733, weight: 15, levelRange: [2411, 2460] },  // 铳嘴大鸟
                 ]
             },
             {
@@ -2210,6 +3053,13 @@ const REGIONS = {
                     { id: 739, weight: 20, levelRange: [2461, 2520] },  // 好胜蟹
                     { id: 742, weight: 20, levelRange: [2461, 2520] },  // 萌虻
                     { id: 741, weight: 15, levelRange: [2461, 2520] },  // 花舞鸟
+                    { id: 745, weight: 25, levelRange: [2461, 2520] },  // 鬃岩狼人
+                    { id: 737, weight: 20, levelRange: [2461, 2520] },  // 虫电宝
+                    { id: 740, weight: 20, levelRange: [2461, 2520] },  // 好胜毛蟹
+                    { id: 743, weight: 20, levelRange: [2461, 2520] },  // 蝶结萌虻
+                
+                
+                    { id: 738, weight: 20, levelRange: [2461, 2520] },  // 锹农炮虫
                 ]
             },
             {
@@ -2223,6 +3073,11 @@ const REGIONS = {
                     { id: 751, weight: 20, levelRange: [2521, 2580] },  // 滴蛛
                     { id: 753, weight: 20, levelRange: [2521, 2580] },  // 伪螳草
                     { id: 746, weight: 15, levelRange: [2521, 2580] },  // 弱丁鱼
+                    { id: 750, weight: 25, levelRange: [2521, 2580] },  // 重泥挽马
+                    { id: 748, weight: 20, levelRange: [2521, 2580] },  // 超坏星
+                    { id: 752, weight: 20, levelRange: [2521, 2580] },  // 滴蛛霸
+                    { id: 754, weight: 20, levelRange: [2521, 2580] },  // 兰螳花
+                
                 ]
             },
             {
@@ -2236,6 +3091,13 @@ const REGIONS = {
                     { id: 759, weight: 20, levelRange: [2581, 2640] },  // 童偶熊
                     { id: 761, weight: 20, levelRange: [2581, 2640] },  // 甜竹竹
                     { id: 764, weight: 20, levelRange: [2581, 2640] },  // 花疗环环
+                    { id: 756, weight: 20, levelRange: [2581, 2640] },  // 灯罩夜菇
+                    { id: 758, weight: 20, levelRange: [2581, 2640] },  // 焰后蜥
+                    { id: 760, weight: 20, levelRange: [2581, 2640] },  // 穿着熊
+                    { id: 762, weight: 20, levelRange: [2581, 2640] },  // 甜舞妮
+                
+                
+                    { id: 763, weight: 20, levelRange: [2581, 2640] },  // 甜冷美后
                 ]
             },
             {
@@ -2251,6 +3113,10 @@ const REGIONS = {
                     { id: 766, weight: 15, levelRange: [2641, 2700] },  // 投掷猴
                     { id: 735, weight: 15, levelRange: [2641, 2700] },  // 猫鼬探长
                     { id: 740, weight: 10, levelRange: [2641, 2700] },  // 好胜毛蟹
+                    { id: 724, weight: 15, levelRange: [2641, 2700] },  // 狙射树枭
+                    { id: 727, weight: 15, levelRange: [2641, 2700] },  // 炽焰咆哮虎
+                    { id: 730, weight: 15, levelRange: [2641, 2700] },  // 西狮海壬
+                
                 ]
             },
             {
@@ -2265,6 +3131,9 @@ const REGIONS = {
                     { id: 732, weight: 15, levelRange: [2701, 2800] },  // 喇叭啄鸟
                     { id: 767, weight: 15, levelRange: [2701, 2800] },  // 宇宙乌贼
                     { id: 768, weight: 10, levelRange: [2701, 2800] },  // 具甲武者
+                    { id: 738, weight: 20, levelRange: [2701, 2800] },  // 锹农炮虫
+                    { id: 733, weight: 15, levelRange: [2701, 2800] },  // 铳嘴大鸟
+                
                 ]
             },
             {
@@ -2294,6 +3163,8 @@ const REGIONS = {
                     { id: 770, weight: 15, levelRange: [2901, 3000] },  // 噬沙堡爷
                     { id: 771, weight: 15, levelRange: [2901, 3000] },  // 拳海参
                     { id: 772, weight: 10, levelRange: [2901, 3000] },  // 属性：空
+                    { id: 773, weight: 10, levelRange: [2901, 3000] },  // 银伴战兽
+                
                 ]
             },
             {
@@ -2326,6 +3197,8 @@ const REGIONS = {
                     { id: 781, weight: 15, levelRange: [3101, 3200] },  // 破破舵轮
                     { id: 782, weight: 15, levelRange: [3101, 3200] },  // 心鳞宝
                     { id: 783, weight: 10, levelRange: [3101, 3200] },  // 鳞甲龙
+                    { id: 784, weight: 10, levelRange: [3101, 3200] },  // 杖尾鳞甲龙
+                
                 ]
             },
             {
@@ -2408,6 +3281,20 @@ const REGIONS = {
                     { id: 821, weight: 15, levelRange: [3601, 3800] },  // 稚山雀
                     { id: 824, weight: 15, levelRange: [3601, 3700] },  // 索侦虫
                     { id: 827, weight: 10, levelRange: [3601, 3800] },  // 偷儿狐
+                    { id: 811, weight: 15, levelRange: [3601, 3800] },  // 啪咚猴
+                    { id: 814, weight: 15, levelRange: [3601, 3800] },  // 腾蹴小将
+                    { id: 817, weight: 15, levelRange: [3601, 3800] },  // 变涩蜥
+                    { id: 820, weight: 15, levelRange: [3601, 3800] },  // 藏饱栗鼠
+                    { id: 822, weight: 15, levelRange: [3601, 3800] },  // 蓝鸦
+                    { id: 825, weight: 15, levelRange: [3601, 3700] },  // 天罩虫
+                    { id: 828, weight: 10, levelRange: [3601, 3800] },  // 狐大盗
+                
+                
+                    { id: 812, weight: 15, levelRange: [3601, 3800] },  // 轰擂金刚猩
+                    { id: 815, weight: 15, levelRange: [3601, 3800] },  // 闪焰王牌
+                    { id: 818, weight: 15, levelRange: [3601, 3800] },  // 千面避役
+                    { id: 823, weight: 15, levelRange: [3601, 3800] },  // 钢铠鸦
+                    { id: 826, weight: 15, levelRange: [3601, 3700] },  // 以欧路普
                 ]
             },
             {
@@ -2423,6 +3310,12 @@ const REGIONS = {
                     { id: 825, weight: 12, levelRange: [3801, 4000] },  // 天罩虫
                     { id: 828, weight: 12, levelRange: [3801, 4000] },  // 狐大盗
                     { id: 833, weight: 12, levelRange: [3801, 4000] },  // 咬咬龟
+                    { id: 830, weight: 15, levelRange: [3801, 4000] },  // 白蓬蓬
+                    { id: 832, weight: 15, levelRange: [3801, 4000] },  // 毛毛角羊
+                    { id: 823, weight: 12, levelRange: [3801, 4000] },  // 钢铠鸦
+                    { id: 826, weight: 12, levelRange: [3801, 4000] },  // 以欧路普
+                    { id: 834, weight: 12, levelRange: [3801, 4000] },  // 暴噬龟
+                
                 ]
             },
             {
@@ -2438,6 +3331,14 @@ const REGIONS = {
                     { id: 817, weight: 12, levelRange: [4001, 4200] },  // 变涩蜥
                     { id: 830, weight: 12, levelRange: [4001, 4200] },  // 白蓬蓬
                     { id: 832, weight: 12, levelRange: [4001, 4200] },  // 毛毛角羊
+                    { id: 836, weight: 15, levelRange: [4001, 4200] },  // 逐电犬
+                    { id: 838, weight: 15, levelRange: [4001, 4200] },  // 大炭车
+                    { id: 812, weight: 12, levelRange: [4001, 4200] },  // 轰擂金刚猩
+                    { id: 815, weight: 12, levelRange: [4001, 4200] },  // 闪焰王牌
+                    { id: 818, weight: 12, levelRange: [4001, 4200] },  // 千面避役
+                
+                
+                    { id: 839, weight: 15, levelRange: [4001, 4200] },  // 巨炭山
                 ]
             },
             {
@@ -2453,6 +3354,9 @@ const REGIONS = {
                     { id: 838, weight: 12, levelRange: [4201, 4400] },  // 大炭车
                     { id: 823, weight: 10, levelRange: [4201, 4400] },  // 钢铠鸦
                     { id: 826, weight: 10, levelRange: [4201, 4400] },  // 以欧路普
+                    { id: 844, weight: 15, levelRange: [4201, 4400] },  // 沙螺蟒
+                    { id: 839, weight: 12, levelRange: [4201, 4400] },  // 巨炭山
+                
                 ]
             },
             {
@@ -2528,6 +3432,8 @@ const REGIONS = {
                     { id: 871, weight: 12, levelRange: [5201, 5400] },  // 啪嚓海胆
                     { id: 869, weight: 10, levelRange: [5201, 5400] },  // 霜奶仙
                     { id: 870, weight: 10, levelRange: [5201, 5400] },  // 列阵兵
+                    { id: 873, weight: 15, levelRange: [5201, 5400] },  // 雪绒蛾
+                
                 ]
             },
             {
@@ -2557,6 +3463,11 @@ const REGIONS = {
                     { id: 882, weight: 12, levelRange: [5601, 5800] },  // 鳃鱼龙
                     { id: 883, weight: 12, levelRange: [5601, 5800] },  // 鳃鱼海兽
                     { id: 884, weight: 8, levelRange: [5601, 5800] },   // 铝钢龙
+                    { id: 886, weight: 15, levelRange: [5601, 5800] },  // 多龙奇
+                    { id: 1018, weight: 8, levelRange: [5601, 5800] },  // 铝钢桥龙
+                
+                
+                    { id: 887, weight: 15, levelRange: [5601, 5800] },  // 多龙巴鲁托
                 ]
             },
             {
@@ -2570,6 +3481,8 @@ const REGIONS = {
                     { id: 887, weight: 10, levelRange: [5801, 6000] },  // 多龙巴鲁托
                     { id: 894, weight: 10, levelRange: [6001, 6200] },  // 雷吉艾勒奇
                     { id: 895, weight: 8, levelRange: [6001, 6200] },   // 雷吉铎拉戈
+                    { id: 892, weight: 12, levelRange: [5801, 6000] },  // 武道熊师
+                
                 ]
             },
             {
@@ -2637,6 +3550,21 @@ const REGIONS = {
                     { id: 921, weight: 12, levelRange: [6601, 6850] },  // 布拨
                     { id: 924, weight: 8, levelRange: [6601, 7100] },   // 一对鼠
                     { id: 926, weight: 8, levelRange: [6601, 7100] },   // 狗仔包
+                    { id: 907, weight: 12, levelRange: [6601, 7100] },  // 蒂蕾喵
+                    { id: 910, weight: 12, levelRange: [6601, 7100] },  // 炙烫鳄
+                    { id: 913, weight: 12, levelRange: [6601, 7100] },  // 涌跃鸭
+                    { id: 916, weight: 12, levelRange: [6601, 6850] },  // 飘香豚
+                    { id: 918, weight: 12, levelRange: [6601, 6850] },  // 操陷蛛
+                    { id: 920, weight: 12, levelRange: [6601, 6850] },  // 烈腿蝗
+                    { id: 922, weight: 12, levelRange: [6601, 6850] },  // 布土拨
+                    { id: 925, weight: 8, levelRange: [6601, 7100] },  // 一家鼠
+                    { id: 927, weight: 8, levelRange: [6601, 7100] },  // 麻花犬
+                
+                
+                    { id: 908, weight: 12, levelRange: [6601, 7100] },  // 魔幻假面喵
+                    { id: 911, weight: 12, levelRange: [6601, 7100] },  // 骨纹巨声鳄
+                    { id: 914, weight: 12, levelRange: [6601, 7100] },  // 狂欢浪舞鸭
+                    { id: 923, weight: 12, levelRange: [6601, 6850] },  // 巴布土拨
                 ]
             },
             {
@@ -2654,6 +3582,12 @@ const REGIONS = {
                     { id: 927, weight: 10, levelRange: [7101, 7600] },  // 麻花犬
                     { id: 931, weight: 10, levelRange: [7101, 7600] },  // 怒鹦哥
                     { id: 932, weight: 8, levelRange: [7101, 7600] },   // 盐石宝
+                    { id: 923, weight: 12, levelRange: [7101, 7600] },  // 巴布土拨
+                    { id: 930, weight: 12, levelRange: [7101, 7600] },  // 奥利瓦
+                    { id: 933, weight: 8, levelRange: [7101, 7600] },  // 盐石垒
+                
+                
+                    { id: 934, weight: 8, levelRange: [7101, 7600] },  // 盐石巨灵
                 ]
             },
             {
@@ -2671,6 +3605,13 @@ const REGIONS = {
                     { id: 923, weight: 10, levelRange: [7601, 8100] },  // 巴布土拨
                     { id: 930, weight: 10, levelRange: [7601, 8100] },  // 奥利瓦
                     { id: 933, weight: 10, levelRange: [7601, 8100] },  // 盐石垒
+                    { id: 936, weight: 12, levelRange: [7601, 8100] },  // 红莲铠骑
+                    { id: 939, weight: 12, levelRange: [7601, 8100] },  // 电肚蛙
+                    { id: 908, weight: 10, levelRange: [7601, 8100] },  // 魔幻假面喵
+                    { id: 911, weight: 10, levelRange: [7601, 8100] },  // 骨纹巨声鳄
+                    { id: 914, weight: 10, levelRange: [7601, 8100] },  // 狂欢浪舞鸭
+                    { id: 934, weight: 10, levelRange: [7601, 8100] },  // 盐石巨灵
+                
                 ]
             },
             {
@@ -2688,6 +3629,8 @@ const REGIONS = {
                     { id: 934, weight: 8, levelRange: [8101, 8600] },   // 盐石巨灵
                     { id: 941, weight: 8, levelRange: [8101, 8600] },   // 大电海燕
                     { id: 943, weight: 8, levelRange: [8101, 8600] },   // 獒教父
+                    { id: 945, weight: 12, levelRange: [8101, 8600] },  // 涂标客
+                
                 ]
             },
             {
@@ -2773,6 +3716,9 @@ const REGIONS = {
                     { id: 979, weight: 8, levelRange: [10601, 11100] },   // 弃世猴
                     { id: 983, weight: 8, levelRange: [10601, 11100] },   // 仆刀将军
                     { id: 997, weight: 8, levelRange: [10601, 11100] },   // 冻脊龙
+                    { id: 1000, weight: 10, levelRange: [10601, 11100] },  // 赛富豪
+                    { id: 998, weight: 8, levelRange: [10601, 11100] },  // 戟脊龙
+                
                 ]
             },
             {
