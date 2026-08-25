@@ -91,6 +91,25 @@ function saveFriendRequests() {
 // 聊天历史
 const chatHistory = [];
 const MAX_CHAT = 100;
+const CHAT_FILE = path.join(__dirname, 'data/chat_history.json');
+
+function loadChatHistory() {
+  try {
+    if (fs.existsSync(CHAT_FILE)) {
+      const data = JSON.parse(fs.readFileSync(CHAT_FILE, 'utf-8'));
+      chatHistory.push(...data);
+      console.log(`[聊天] 已加载 ${data.length} 条历史消息`);
+    }
+  } catch (e) { console.error('[聊天] 加载失败:', e.message); }
+}
+
+function saveChatHistory() {
+  try {
+    const dir = path.dirname(CHAT_FILE);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(CHAT_FILE, JSON.stringify(chatHistory), 'utf-8');
+  } catch (e) { console.error('[聊天] 保存失败:', e.message); }
+}
 
 // ============ 合作 Boss 系统 ============
 const BOSS_TYPES = [
@@ -861,6 +880,8 @@ function addChatMessage(name, text, type = 'chat') {
   const msg = { name, text, type, time: Date.now() };
   chatHistory.push(msg);
   if (chatHistory.length > MAX_CHAT) chatHistory.shift();
+  // 节流：每10条消息存一次盘
+  if (chatHistory.length % 10 === 0) saveChatHistory();
   return msg;
 }
 
@@ -1120,6 +1141,25 @@ server.listen(PORT, '0.0.0.0', () => {
   loadFriendships();
 loadTeams();
 loadFriendRequests();
+loadChatHistory();
   // 生成第一个世界 Boss
   spawnBoss();
+});
+
+// 优雅关闭：保存所有数据
+process.on('SIGTERM', () => {
+  console.log('[关闭] 保存数据...');
+  saveFriendships();
+  saveTeams();
+  saveFriendRequests();
+  saveChatHistory();
+  process.exit(0);
+});
+process.on('SIGINT', () => {
+  console.log('[关闭] 保存数据...');
+  saveFriendships();
+  saveTeams();
+  saveFriendRequests();
+  saveChatHistory();
+  process.exit(0);
 });
