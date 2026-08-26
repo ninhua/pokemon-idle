@@ -171,6 +171,10 @@ class MultiplayerClient {
           }
           if (typeof showMPToast === 'function') showMPToast(`离线挂机 Boss 获得 ${total.toLocaleString()} 金币!`);
         }
+        // 如果服务器记录了 Boss 参战状态，通知客户端恢复
+        if (msg.data.bossJoined && this.onBossJoined) {
+          this.onBossJoined({ playerId: this.playerId });
+        }
         break;
       
       case 'offline_rewards':

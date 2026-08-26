@@ -124,6 +124,25 @@ const BOSS_TYPES = [
 let currentBoss = null;
 let bossLevel = 0;
 const bossJoined = new Set(); // playerName -> 已明确加入当前 Boss
+const BOSS_JOINED_FILE = path.join(__dirname, 'data/boss_joined.json');
+
+function loadBossJoined() {
+  try {
+    if (fs.existsSync(BOSS_JOINED_FILE)) {
+      const data = JSON.parse(fs.readFileSync(BOSS_JOINED_FILE, 'utf-8'));
+      data.forEach(id => bossJoined.add(id));
+      console.log(`[BOSS] 已加载 ${bossJoined.size} 个参战玩家`);
+    }
+  } catch (e) { console.error('[BOSS] 加载失败:', e.message); }
+}
+
+function saveBossJoined() {
+  try {
+    const dir = path.dirname(BOSS_JOINED_FILE);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(BOSS_JOINED_FILE, JSON.stringify([...bossJoined]), 'utf-8');
+  } catch (e) { console.error('[BOSS] 保存失败:', e.message); }
+}
 const offlineAttackers = new Map(); // playerName -> { playerId, lastDamage, timer, disconnectTime }
 const offlineRewards = new Map(); // playerName -> [{ reward, bossName, time }]
 const playerLastAttackDmg = new Map(); // playerName -> last per-attack damage
@@ -218,6 +237,7 @@ function bossDefeated() {
   }
   offlineAttackers.clear();
   bossJoined.clear();
+  saveBossJoined();
   
   currentBoss = null;
   // 30秒后刷新下一个 Boss
@@ -595,7 +615,7 @@ function handleReconnect(ws, msg, playerData) {
   }
   // 发送重连确认
   const friendList = getFriendList(playerData.id);
-  ws.send(JSON.stringify({ type: 'reconnected', data: { playerId: playerData.id, name: playerData.name, friends: friendList, team: myTeam }, time: Date.now() }));
+  ws.send(JSON.stringify({ type: 'reconnected', data: { playerId: playerData.id, name: playerData.name, friends: friendList, team: myTeam, bossJoined: bossJoined.has(playerData.id) }, time: Date.now() }));
 }
 
 function handleMessage(ws, msg, playerData) {
@@ -681,6 +701,7 @@ function handleMessage(ws, msg, playerData) {
     case 'boss_join':
       if (currentBoss && currentBoss.hp > 0) {
         bossJoined.add(playerData.id);
+        saveBossJoined();
         console.log(`[BOSS] ${playerData.name} 加入Boss战`);
         ws.send(JSON.stringify({ type: 'boss_joined', data: { playerId: playerData.id }, time: Date.now() }));
       }
@@ -688,6 +709,7 @@ function handleMessage(ws, msg, playerData) {
 
     case 'boss_leave':
       bossJoined.delete(playerData.id);
+      saveBossJoined();
       console.log(`[BOSS] ${playerData.name} 退出Boss战`);
       break;
 
@@ -1142,6 +1164,7 @@ server.listen(PORT, '0.0.0.0', () => {
 loadTeams();
 loadFriendRequests();
 loadChatHistory();
+loadBossJoined();
   // 生成第一个世界 Boss
   spawnBoss();
 });
@@ -1153,6 +1176,7 @@ process.on('SIGTERM', () => {
   saveTeams();
   saveFriendRequests();
   saveChatHistory();
+  saveBossJoined();
   process.exit(0);
 });
 process.on('SIGINT', () => {

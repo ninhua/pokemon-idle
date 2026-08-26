@@ -704,7 +704,7 @@
     <script src="js/game-config.js?v=3.10"></script>
     <script src="js/game-core.js?v=3.10"></script>
     <script src="js/ui.js?v=3.10"></script>
-    <script src="js/multiplayer.js?v=3.18"></script>
+    <script src="js/multiplayer.js?v=3.19"></script>
     <!-- ============ 联机面板 ============ -->
 <div id="mp-status-bar" style="position:fixed;top:0;left:0;right:0;height:3px;z-index:99999;background:#f44336;transition:background 0.5s;"></div>
 <button id="mp-toggle-btn" title="联机大厅" onclick="toggleMPPanel()">👥<span id="mp-online-badge" style="position:absolute;top:-6px;right:-6px;background:#4caf50;color:#fff;border-radius:10px;padding:1px 5px;font-size:10px;display:none;min-width:16px;text-align:center;">0</span></button>
@@ -831,6 +831,12 @@ window.addEventListener('load', () => {
         if (localStorage.getItem('boss_auto_join') === '1') {
           setTimeout(() => {
             window.multiplayer.getBossInfo();
+            // 延迟自动进入 Boss 战
+            setTimeout(() => {
+              if (bossLastData && bossLastData.hp > 0 && !bossHijackActive) {
+                toggleBossBattle();
+              }
+            }, 2000);
           }, 1000);
         }
       };
